@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T22:05:04.800277+08:00",
+  "generated_at": "2026-11-28T22:05:05.025544+08:00",
   "goals": {
     "calories": 1965,
     "water": 2000,
@@ -30,8 +30,8 @@
     "avg_water": 1768,
     "avg_carbs": 221,
     "avg_fat": 68,
-    "total_training_calories": 16432,
-    "training_days": 62,
+    "total_training_calories": 17064,
+    "training_days": 63,
     "compliance": {
       "calorie": 78,
       "protein": 22,
@@ -2379,31 +2379,31 @@
   "status": {
     "has_today": false,
     "has_yesterday": false,
-    "today": "2026-11-27",
+    "today": "2026-11-28",
     "is_active": false,
     "is_training_day": true
   },
   "health_score": {
     "today": {
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "nutrition_score": 0,
       "nutrition_detail": "热量 0/1965 kcal (0/20); 蛋白 0/150g (0/15); 饮水 0/2000ml (0/15)",
-      "exercise_score": 8,
-      "exercise_detail": "训练量 736kg (4/20); 组数 3 (4/10)",
+      "exercise_score": 30,
+      "exercise_detail": "训练量 9191kg (20/20); 组数 24 (10/10)",
       "bonus_score": 9,
       "bonus_detail": "数据完整性 (2/10); 体脂趋势 -1.2% (7/10)",
-      "total_score": 17,
-      "grade": "💀 D",
+      "total_score": 39,
+      "grade": "⚠️ C",
       "calories_in": 0,
       "calories_target": 1965,
       "protein_in": 0,
       "protein_target": 150,
       "water_in": 0,
       "water_target": 2000,
-      "training_sets": 3,
-      "training_volume": 736.1,
-      "training_cal": 19,
-      "training_duration_min": 3.0,
+      "training_sets": 24,
+      "training_volume": 9190.6,
+      "training_cal": 632,
+      "training_duration_min": 118.0,
       "bodyfat_pct": 20.7,
       "is_training_day": true,
       "bmr_floor": 1720,
@@ -2444,11 +2444,18 @@
         "grade": "💀 D",
         "nutrition": "热量 0/1965 kcal (0/20); 蛋白 0/150g (0/15); 饮水 0/2000ml (0/15)",
         "exercise": "训练量 736kg (4/20); 组数 3 (4/10)"
+      },
+      {
+        "date": "2026-11-28",
+        "score": 39,
+        "grade": "⚠️ C",
+        "nutrition": "热量 0/1965 kcal (0/20); 蛋白 0/150g (0/15); 饮水 0/2000ml (0/15)",
+        "exercise": "训练量 9191kg (20/20); 组数 24 (10/10)"
       }
     ],
-    "range_start": "2026-11-14",
-    "range_end": "2026-11-27",
-    "exported_at": "2026-11-27T22:05:04.784694"
+    "range_start": "2026-11-15",
+    "range_end": "2026-11-28",
+    "exported_at": "2026-11-28T22:05:05.010875"
   },
   "food_library": {
     "items": [
