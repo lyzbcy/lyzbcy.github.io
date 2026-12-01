@@ -4500,19 +4500,19 @@
     "recent": []
   },
   "cardio": {
-    "total_sessions": 130,
-    "total_minutes": 3975.0,
-    "total_kcal": 24548.7,
-    "total_km": 200.54,
+    "total_sessions": 135,
+    "total_minutes": 4158.0,
+    "total_kcal": 25692.7,
+    "total_km": 201.74,
     "first_date": "2023-08-31",
     "last_date": "2026-09-13",
     "by_type": [
       {
         "type": "游泳",
-        "count": 44,
-        "minutes": 1268.0,
-        "kcal": 7142.3,
-        "km": 79.48
+        "count": 47,
+        "minutes": 1344.0,
+        "kcal": 7447.1,
+        "km": 80.68
       },
       {
         "type": "HIIT",
@@ -4544,9 +4544,9 @@
       },
       {
         "type": "其他",
-        "count": 5,
-        "minutes": 144.0,
-        "kcal": 904.1,
+        "count": 6,
+        "minutes": 183.0,
+        "kcal": 1201.3,
         "km": 0.0
       },
       {
@@ -4558,9 +4558,9 @@
       },
       {
         "type": "爬楼",
-        "count": 3,
-        "minutes": 94.0,
-        "kcal": 631.6,
+        "count": 4,
+        "minutes": 162.0,
+        "kcal": 1173.6,
         "km": 0.0
       },
       {
@@ -4624,6 +4624,56 @@
         "strokes": null
       },
       {
+        "date": "2026-09-08",
+        "exercise": "游泳",
+        "duration_min": 19,
+        "distance_km": 0.5,
+        "avg_hr": 106,
+        "intensity": "低",
+        "active_kcal": 99.9,
+        "strokes": 193
+      },
+      {
+        "date": "2026-09-07",
+        "exercise": "其他",
+        "duration_min": 39,
+        "distance_km": null,
+        "avg_hr": 128,
+        "intensity": "中",
+        "active_kcal": 297.2,
+        "strokes": null
+      },
+      {
+        "date": "2026-09-06",
+        "exercise": "爬楼",
+        "duration_min": 68,
+        "distance_km": null,
+        "avg_hr": 120,
+        "intensity": "中",
+        "active_kcal": 542.0,
+        "strokes": null
+      },
+      {
+        "date": "2026-08-30",
+        "exercise": "游泳",
+        "duration_min": 19,
+        "distance_km": 0.45,
+        "avg_hr": 112,
+        "intensity": "中",
+        "active_kcal": 128.0,
+        "strokes": 259
+      },
+      {
+        "date": "2026-08-29",
+        "exercise": "游泳",
+        "duration_min": 38,
+        "distance_km": 0.25,
+        "avg_hr": 103,
+        "intensity": "低",
+        "active_kcal": 76.9,
+        "strokes": 99
+      },
+      {
         "date": "2026-08-23",
         "exercise": "爬楼",
         "duration_min": 37.0,
@@ -4662,56 +4712,6 @@
         "intensity": "中",
         "active_kcal": 205.38,
         "strokes": 440
-      },
-      {
-        "date": "2026-08-15",
-        "exercise": "游泳",
-        "duration_min": 36.0,
-        "distance_km": 0.75,
-        "avg_hr": 119,
-        "intensity": "中",
-        "active_kcal": 245.8,
-        "strokes": 478
-      },
-      {
-        "date": "2026-08-09",
-        "exercise": "游泳",
-        "duration_min": 15.0,
-        "distance_km": 0.33,
-        "avg_hr": 110,
-        "intensity": "中",
-        "active_kcal": 104.8,
-        "strokes": 213
-      },
-      {
-        "date": "2026-07-26",
-        "exercise": "游泳",
-        "duration_min": 22.0,
-        "distance_km": 0.55,
-        "avg_hr": 111,
-        "intensity": "中",
-        "active_kcal": 133.02,
-        "strokes": 241
-      },
-      {
-        "date": "2026-07-19",
-        "exercise": "游泳",
-        "duration_min": 29.0,
-        "distance_km": 0.65,
-        "avg_hr": 112,
-        "intensity": "中",
-        "active_kcal": 161.66,
-        "strokes": 305
-      },
-      {
-        "date": "2026-07-12",
-        "exercise": "游泳",
-        "duration_min": 28.0,
-        "distance_km": 0.53,
-        "avg_hr": 116,
-        "intensity": "中",
-        "active_kcal": 152.66,
-        "strokes": 286
       }
     ],
     "vo2max": {
