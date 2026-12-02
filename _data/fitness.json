@@ -18,7 +18,7 @@
       "currentStatus": "上班后训练频率和强度下降，训练前无补剂（肌酸/氮泵/咖啡均已停用）",
       "adjustmentNote": "训练状态比PR数据弱，推荐重量需适当下调"
     },
-    "muscle_groups_count": 26,
+    "muscle_groups_count": 18,
     "exercises_count": 203,
     "fun_fact": "相当于举起了 1.6 头蓝鲸 🐋"
   },
@@ -2179,7 +2179,7 @@
       "group": "chest",
       "label": "胸",
       "total_volume": 49077.5,
-      "percentage": 20.0
+      "percentage": 20.1
     },
     {
       "group": "quads",
@@ -2200,22 +2200,22 @@
       "percentage": 7.8
     },
     {
+      "group": "back",
+      "label": "背",
+      "total_volume": 17460.9,
+      "percentage": 7.2
+    },
+    {
       "group": "lateral_delt",
       "label": "肩中束",
-      "total_volume": 14972.1,
-      "percentage": 6.2
+      "total_volume": 15391.7,
+      "percentage": 6.3
     },
     {
       "group": "lats",
       "label": "背阔",
       "total_volume": 14965.0,
       "percentage": 6.2
-    },
-    {
-      "group": "back",
-      "label": "背",
-      "total_volume": 14766.1,
-      "percentage": 6.1
     },
     {
       "group": "hamstrings",
@@ -2226,26 +2226,26 @@
     {
       "group": "triceps",
       "label": "肱三头肌",
-      "total_volume": 11008.8,
-      "percentage": 4.5
+      "total_volume": 12523.9,
+      "percentage": 5.2
     },
     {
       "group": "shoulders",
       "label": "肩前束",
-      "total_volume": 10544.0,
-      "percentage": 4.3
+      "total_volume": 11785.5,
+      "percentage": 4.9
+    },
+    {
+      "group": "biceps",
+      "label": "肱二头肌",
+      "total_volume": 9562.9,
+      "percentage": 3.9
     },
     {
       "group": "core",
       "label": "核心",
       "total_volume": 8857.4,
       "percentage": 3.7
-    },
-    {
-      "group": "biceps",
-      "label": "肱二头肌",
-      "total_volume": 8646.3,
-      "percentage": 3.6
     },
     {
       "group": "rear_delt",
@@ -2266,12 +2266,6 @@
       "percentage": 1.2
     },
     {
-      "group": "背",
-      "label": "背",
-      "total_volume": 2694.8,
-      "percentage": 1.1
-    },
-    {
       "group": "legs",
       "label": "legs",
       "total_volume": 1620.0,
@@ -2282,48 +2276,6 @@
       "label": "上胸",
       "total_volume": 1423.0,
       "percentage": 0.6
-    },
-    {
-      "group": "肩",
-      "label": "肩",
-      "total_volume": 1128.2,
-      "percentage": 0.5
-    },
-    {
-      "group": "肱三头肌",
-      "label": "肱三头肌",
-      "total_volume": 1099.3,
-      "percentage": 0.5
-    },
-    {
-      "group": "肱二头肌",
-      "label": "肱二头肌",
-      "total_volume": 916.6,
-      "percentage": 0.4
-    },
-    {
-      "group": "肩中束",
-      "label": "肩中束",
-      "total_volume": 419.6,
-      "percentage": 0.2
-    },
-    {
-      "group": "三头",
-      "label": "三头",
-      "total_volume": 415.8,
-      "percentage": 0.2
-    },
-    {
-      "group": "肩前束",
-      "label": "肩前束",
-      "total_volume": 113.4,
-      "percentage": 0.0
-    },
-    {
-      "group": "abs",
-      "label": "abs",
-      "total_volume": 0.0,
-      "percentage": 0.0
     },
     {
       "group": "腹肌",
