@@ -1154,12 +1154,22 @@
   ],
   "personal_records": [
     {
+      "exercise": "自重引体向上（自重）",
+      "muscle_group": "back",
+      "weight": 0,
+      "reps": 10,
+      "note": "历史自重组，体重仅作原始记录",
+      "detail": "自重 × 10次",
+      "date": "2026-11-25",
+      "volume": 0
+    },
+    {
       "exercise": "双头绳绳索面拉",
       "muscle_group": "rear_delt",
       "weight": 40.95,
       "reps": 11.0,
       "note": "",
-      "detail": "6.5片 × 11次",
+      "detail": "约40.95 kg × 11次",
       "date": "2026-11-09",
       "volume": 450.45000000000005
     },
@@ -1169,7 +1179,7 @@
       "weight": 40.95,
       "reps": 11.0,
       "note": "",
-      "detail": "6.5片 × 11次",
+      "detail": "约40.95 kg × 11次",
       "date": "2026-11-09",
       "volume": 450.45000000000005
     },
@@ -1179,7 +1189,7 @@
       "weight": 18.1436948,
       "reps": 14.0,
       "note": "",
-      "detail": "每手 40 lb × 14次",
+      "detail": "每手 18.14 kg × 14次",
       "date": "2026-11-02",
       "volume": 254.0117272
     },
