@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-02T17:11:47.770293+08:00",
+  "generated_at": "2026-12-02T17:55:01.438733+08:00",
   "goals": {
-    "calories": 1944,
+    "calories": 1950,
     "water": 2000,
     "protein": 150
   },
   "goals_meta": {
     "dynamic": true,
-    "bmr": 1705,
+    "bmr": 1709,
     "bmr_formulas": {
-      "mifflin": 1705,
-      "harris": 1773,
-      "katch": 1611
+      "mifflin": 1709,
+      "harris": 1778,
+      "katch": 1616
     },
-    "tdee": 2344,
-    "bmr_floor": 1705,
+    "tdee": 2350,
+    "bmr_floor": 1709,
     "below_bmr": false,
     "is_training_day": true,
     "deficit": 400
@@ -30,7 +30,7 @@
     "avg_water": 1790,
     "avg_carbs": 220,
     "avg_fat": 68,
-    "total_training_calories": 16854,
+    "total_training_calories": 16950,
     "training_days": 65,
     "compliance": {
       "calorie": 82,
@@ -40,11 +40,11 @@
   },
   "weight": {
     "latest": {
-      "date": "2026-11-30",
-      "weight": 73.0,
+      "date": "2026-12-01",
+      "weight": 73.4,
       "unit": "kg"
     },
-    "change": 1.0,
+    "change": 1.4,
     "history": [
       {
         "date": "2023-08-26",
@@ -185,6 +185,11 @@
         "date": "2026-11-30",
         "weight": 73.0,
         "unit": "kg"
+      },
+      {
+        "date": "2026-12-01",
+        "weight": 73.4,
+        "unit": "kg"
       }
     ]
   },
@@ -227,8 +232,13 @@
       },
       {
         "date": "2026-11-30",
-        "bodyfat_pct": 21.3,
-        "note": "晚间；QQ吃饭记录群 11/30"
+        "bodyfat_pct": 21.4,
+        "note": "日记审定的围度模型估算；体重为晨晚均值。"
+      },
+      {
+        "date": "2026-12-01",
+        "bodyfat_pct": 21.4,
+        "note": "日记审定的围度模型估算；体重为晨晚均值。"
       }
     ]
   },
@@ -478,20 +488,20 @@
       },
       {
         "date": "2026-11-30",
-        "weight": 73.0,
+        "weight": 73,
         "neck": 36.4,
         "waist": 85.2,
-        "hip": 99.0,
+        "hip": 99,
         "whr": 0.861,
         "whtr": 0.495,
-        "bodyfat_pct": 21.3,
+        "bodyfat_pct": 21.4,
         "ffm": {
           "formulas": {
             "boer": 56.4,
             "hume": 52.8,
-            "katch": 57.5
+            "katch": 57.4
           },
-          "avg": 55.6
+          "avg": 55.5
         },
         "smm": {
           "formulas": {
@@ -505,44 +515,78 @@
           "formulas": {
             "watson": 43.2,
             "mellits": 43.6,
-            "pace": 40.7
+            "pace": 40.6
           },
           "avg": 42.5
+        }
+      },
+      {
+        "date": "2026-12-01",
+        "weight": 73.4,
+        "neck": 36.5,
+        "waist": 85.3,
+        "hip": 98.3,
+        "chest": 97.7,
+        "arm": 33.3,
+        "bodyfat_pct": 21.4,
+        "ffm": {
+          "formulas": {
+            "boer": 56.6,
+            "hume": 52.9,
+            "katch": 57.7
+          },
+          "avg": 55.7
+        },
+        "smm": {
+          "formulas": {
+            "lee": 32.2,
+            "heymsfield": 27.2,
+            "janmahasatian": 32.0
+          },
+          "avg": 30.5
+        },
+        "tbw": {
+          "formulas": {
+            "watson": 43.3,
+            "mellits": 43.8,
+            "pace": 40.8
+          },
+          "avg": 42.6
         }
       }
     ],
     "latest": {
-      "date": "2026-11-30",
-      "weight": 73.0,
-      "neck": 36.4,
-      "waist": 85.2,
-      "hip": 99.0,
-      "whr": 0.861,
-      "whtr": 0.495,
-      "bodyfat_pct": 21.3,
+      "date": "2026-12-01",
+      "weight": 73.4,
+      "neck": 36.5,
+      "waist": 85.3,
+      "hip": 98.3,
+      "chest": 97.7,
+      "arm": 33.3,
+      "bodyfat_pct": 21.4,
       "ffm": {
         "formulas": {
-          "boer": 56.4,
-          "hume": 52.8,
-          "katch": 57.5
+          "boer": 56.6,
+          "hume": 52.9,
+          "katch": 57.7
         },
-        "avg": 55.6
+        "avg": 55.7
       },
       "smm": {
         "formulas": {
-          "lee": 32.1,
-          "heymsfield": 27.1,
-          "janmahasatian": 31.9
+          "lee": 32.2,
+          "heymsfield": 27.2,
+          "janmahasatian": 32.0
         },
-        "avg": 30.4
+        "avg": 30.5
       },
       "tbw": {
         "formulas": {
-          "watson": 43.2,
-          "mellits": 43.6,
-          "pace": 40.7
+          "watson": 43.3,
+          "mellits": 43.8,
+          "pace": 40.8
         },
-        "avg": 42.5
+        "avg": 42.6
       }
     }
   },
@@ -580,7 +624,7 @@
       "carbs": 168.0,
       "fat": 95.0,
       "water": 1290,
-      "net_calories": 1333,
+      "net_calories": 1330,
       "has_fitness": true
     },
     {
@@ -610,7 +654,7 @@
       "carbs": 207,
       "fat": 57,
       "water": 1600,
-      "net_calories": 1719,
+      "net_calories": 1718,
       "has_fitness": true
     }
   ],
@@ -630,7 +674,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 64.5,
+      "calorie_pct": 64.3,
       "protein_pct": 27.3,
       "water_pct": 80.0,
       "has_data": true
@@ -642,7 +686,7 @@
       "total_protein": 58.1,
       "total_fat": 56.6,
       "total_water": 1680,
-      "net_calories": 1096,
+      "net_calories": 1094,
       "meal_count": 2,
       "water_entries": 5,
       "supplements": {
@@ -650,7 +694,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 75.0,
+      "calorie_pct": 74.8,
       "protein_pct": 38.7,
       "water_pct": 84.0,
       "has_data": true,
@@ -659,18 +703,18 @@
         "sets": 14,
         "estimated_min": 67.2,
         "active_min": 8.2,
-        "calories_burned": 362,
-        "calories_net": 264,
+        "calories_burned": 364,
+        "calories_net": 265,
         "by_type": {
           "compound": {
             "sets": 4,
             "min": 19.2,
-            "cal": 140
+            "cal": 141
           },
           "isolation": {
             "sets": 7,
             "min": 33.6,
-            "cal": 143
+            "cal": 144
           },
           "unknown": {
             "sets": 3,
@@ -696,7 +740,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 87.8,
+      "calorie_pct": 87.5,
       "protein_pct": 71.0,
       "water_pct": 87.5,
       "has_data": true,
@@ -732,7 +776,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 85.8,
+      "calorie_pct": 85.5,
       "protein_pct": 59.5,
       "water_pct": 104.5,
       "has_data": true,
@@ -760,7 +804,7 @@
       "total_protein": 93.3,
       "total_fat": 48.35,
       "total_water": 2250,
-      "net_calories": 1592,
+      "net_calories": 1590,
       "meal_count": 5,
       "water_entries": 8,
       "supplements": {
@@ -768,7 +812,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 94.2,
+      "calorie_pct": 93.9,
       "protein_pct": 62.2,
       "water_pct": 112.5,
       "has_data": true,
@@ -777,8 +821,8 @@
         "sets": 11,
         "estimated_min": 42.0,
         "active_min": 7.1,
-        "calories_burned": 239,
-        "calories_net": 178,
+        "calories_burned": 241,
+        "calories_net": 179,
         "by_type": {
           "compound": {
             "sets": 4,
@@ -814,7 +858,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 110.1,
+      "calorie_pct": 109.8,
       "protein_pct": 59.9,
       "water_pct": 90.5,
       "has_data": true
@@ -826,7 +870,7 @@
       "total_protein": 116.1,
       "total_fat": 64.3,
       "total_water": 3230,
-      "net_calories": 1642,
+      "net_calories": 1640,
       "meal_count": 7,
       "water_entries": 7,
       "supplements": {
@@ -834,7 +878,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 104.0,
+      "calorie_pct": 103.7,
       "protein_pct": 77.4,
       "water_pct": 161.5,
       "has_data": true,
@@ -843,13 +887,13 @@
         "sets": 17,
         "estimated_min": 63.0,
         "active_min": 9.4,
-        "calories_burned": 379,
-        "calories_net": 287,
+        "calories_burned": 381,
+        "calories_net": 288,
         "by_type": {
           "compound": {
             "sets": 9,
             "min": 33.4,
-            "cal": 243
+            "cal": 245
           },
           "isolation": {
             "sets": 6,
@@ -880,7 +924,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 51.4,
+      "calorie_pct": 51.3,
       "protein_pct": 27.4,
       "water_pct": 110.0,
       "has_data": true
@@ -892,7 +936,7 @@
       "total_protein": 105.9,
       "total_fat": 65.4,
       "total_water": 1700,
-      "net_calories": 1206,
+      "net_calories": 1204,
       "meal_count": 4,
       "water_entries": 4,
       "supplements": {
@@ -900,7 +944,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 80.3,
+      "calorie_pct": 80.1,
       "protein_pct": 70.6,
       "water_pct": 85.0,
       "has_data": true,
@@ -909,18 +953,18 @@
         "sets": 15,
         "estimated_min": 72.0,
         "active_min": 8.3,
-        "calories_burned": 356,
-        "calories_net": 251,
+        "calories_burned": 358,
+        "calories_net": 252,
         "by_type": {
           "compound": {
             "sets": 3,
             "min": 14.4,
-            "cal": 105
+            "cal": 106
           },
           "isolation": {
             "sets": 11,
             "min": 52.8,
-            "cal": 225
+            "cal": 226
           },
           "unknown": {
             "sets": 1,
@@ -946,7 +990,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 126.3,
+      "calorie_pct": 125.9,
       "protein_pct": 73.8,
       "water_pct": 87.0,
       "has_data": true
@@ -958,7 +1002,7 @@
       "total_protein": 95.8,
       "total_fat": 58.55,
       "total_water": 2500,
-      "net_calories": 1558,
+      "net_calories": 1556,
       "meal_count": 4,
       "water_entries": 9,
       "supplements": {
@@ -966,7 +1010,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 90.7,
+      "calorie_pct": 90.4,
       "protein_pct": 63.9,
       "water_pct": 125.0,
       "has_data": true,
@@ -975,8 +1019,8 @@
         "sets": 12,
         "estimated_min": 36.1,
         "active_min": 7.7,
-        "calories_burned": 205,
-        "calories_net": 152,
+        "calories_burned": 206,
+        "calories_net": 153,
         "by_type": {
           "compound": {
             "sets": 4,
@@ -991,7 +1035,7 @@
           "isolation": {
             "sets": 4,
             "min": 12.0,
-            "cal": 51
+            "cal": 52
           }
         },
         "method": "MET-endTime"
@@ -1012,7 +1056,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 100.2,
+      "calorie_pct": 99.8,
       "protein_pct": 75.7,
       "water_pct": 90.5,
       "has_data": true
@@ -1032,7 +1076,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 96.2,
+      "calorie_pct": 95.9,
       "protein_pct": 80.3,
       "water_pct": 113.5,
       "has_data": true
@@ -1052,7 +1096,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 123.2,
+      "calorie_pct": 122.8,
       "protein_pct": 99.4,
       "water_pct": 90.0,
       "has_data": true
@@ -1064,7 +1108,7 @@
       "total_protein": 110.6,
       "total_fat": 89.4,
       "total_water": 2130,
-      "net_calories": 1592,
+      "net_calories": 1589,
       "meal_count": 3,
       "water_entries": 9,
       "supplements": {
@@ -1072,7 +1116,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 106.7,
+      "calorie_pct": 106.4,
       "protein_pct": 73.7,
       "water_pct": 106.5,
       "has_data": true,
@@ -1081,23 +1125,23 @@
         "sets": 14,
         "estimated_min": 89.6,
         "active_min": 8.4,
-        "calories_burned": 483,
-        "calories_net": 352,
+        "calories_burned": 486,
+        "calories_net": 354,
         "by_type": {
           "compound": {
             "sets": 4,
             "min": 25.6,
-            "cal": 187
+            "cal": 188
           },
           "unknown": {
             "sets": 3,
             "min": 19.2,
-            "cal": 105
+            "cal": 106
           },
           "isolation": {
             "sets": 7,
             "min": 44.8,
-            "cal": 191
+            "cal": 192
           }
         },
         "method": "MET-endTime"
@@ -1110,7 +1154,7 @@
       "total_protein": 84.1,
       "total_fat": 68.9,
       "total_water": 1930,
-      "net_calories": 1415,
+      "net_calories": 1412,
       "meal_count": 4,
       "water_entries": 6,
       "supplements": {
@@ -1118,7 +1162,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 97.3,
+      "calorie_pct": 97.0,
       "protein_pct": 56.1,
       "water_pct": 96.5,
       "has_data": true,
@@ -1127,23 +1171,23 @@
         "sets": 14,
         "estimated_min": 86.5,
         "active_min": 8.7,
-        "calories_burned": 477,
-        "calories_net": 351,
+        "calories_burned": 480,
+        "calories_net": 353,
         "by_type": {
           "compound": {
             "sets": 3,
             "min": 18.5,
-            "cal": 135
+            "cal": 136
           },
           "unknown": {
             "sets": 7,
             "min": 43.2,
-            "cal": 237
+            "cal": 238
           },
           "isolation": {
             "sets": 4,
             "min": 24.7,
-            "cal": 105
+            "cal": 106
           }
         },
         "method": "MET-endTime"
@@ -1164,7 +1208,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 109.3,
+      "calorie_pct": 108.9,
       "protein_pct": 65.5,
       "water_pct": 102.0,
       "has_data": true
@@ -1184,7 +1228,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 107.7,
+      "calorie_pct": 107.3,
       "protein_pct": 75.9,
       "water_pct": 101.0,
       "has_data": true
@@ -1204,7 +1248,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 117.1,
+      "calorie_pct": 116.7,
       "protein_pct": 89.9,
       "water_pct": 92.5,
       "has_data": true
@@ -1216,7 +1260,7 @@
       "total_protein": 105.3,
       "total_fat": 69.2,
       "total_water": 2150,
-      "net_calories": 1568,
+      "net_calories": 1564,
       "meal_count": 5,
       "water_entries": 8,
       "supplements": {
@@ -1224,7 +1268,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 106.8,
+      "calorie_pct": 106.5,
       "protein_pct": 70.2,
       "water_pct": 107.5,
       "has_data": true,
@@ -1233,13 +1277,13 @@
         "sets": 15,
         "estimated_min": 89.0,
         "active_min": 8.2,
-        "calories_burned": 509,
-        "calories_net": 379,
+        "calories_burned": 512,
+        "calories_net": 381,
         "by_type": {
           "compound": {
             "sets": 6,
             "min": 35.6,
-            "cal": 260
+            "cal": 261
           },
           "unknown": {
             "sets": 3,
@@ -1249,7 +1293,7 @@
           "isolation": {
             "sets": 6,
             "min": 35.6,
-            "cal": 152
+            "cal": 153
           }
         },
         "method": "MET-endTime"
@@ -1262,7 +1306,7 @@
       "total_protein": 112.4,
       "total_fat": 76.2,
       "total_water": 2816,
-      "net_calories": 1832,
+      "net_calories": 1830,
       "meal_count": 7,
       "water_entries": 9,
       "supplements": {
@@ -1270,7 +1314,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 111.4,
+      "calorie_pct": 111.0,
       "protein_pct": 74.9,
       "water_pct": 140.8,
       "has_data": true,
@@ -1279,13 +1323,13 @@
         "sets": 14,
         "estimated_min": 56.7,
         "active_min": 7.8,
-        "calories_burned": 333,
-        "calories_net": 250,
+        "calories_burned": 335,
+        "calories_net": 251,
         "by_type": {
           "compound": {
             "sets": 7,
             "min": 28.4,
-            "cal": 207
+            "cal": 208
           },
           "isolation": {
             "sets": 6,
@@ -1316,7 +1360,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 133.7,
+      "calorie_pct": 133.3,
       "protein_pct": 75.3,
       "water_pct": 85.0,
       "has_data": true
@@ -1328,7 +1372,7 @@
       "total_protein": 125.0,
       "total_fat": 74.0,
       "total_water": 2050,
-      "net_calories": 2098,
+      "net_calories": 2097,
       "meal_count": 5,
       "water_entries": 5,
       "supplements": {
@@ -1336,7 +1380,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 118.5,
+      "calorie_pct": 118.2,
       "protein_pct": 83.3,
       "water_pct": 102.5,
       "has_data": true,
@@ -1345,8 +1389,8 @@
         "sets": 8,
         "estimated_min": 41.8,
         "active_min": 4.5,
-        "calories_burned": 206,
-        "calories_net": 145,
+        "calories_burned": 207,
+        "calories_net": 146,
         "by_type": {
           "compound": {
             "sets": 1,
@@ -1361,7 +1405,7 @@
           "isolation": {
             "sets": 5,
             "min": 26.1,
-            "cal": 111
+            "cal": 112
           }
         },
         "method": "MET-endTime"
@@ -1382,7 +1426,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 116.9,
+      "calorie_pct": 116.6,
       "protein_pct": 65.6,
       "water_pct": 102.5,
       "has_data": true
@@ -1394,7 +1438,7 @@
       "total_protein": 128.9,
       "total_fat": 46.9,
       "total_water": 2330,
-      "net_calories": 1872,
+      "net_calories": 1871,
       "meal_count": 6,
       "water_entries": 6,
       "supplements": {
@@ -1402,7 +1446,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 106.8,
+      "calorie_pct": 106.5,
       "protein_pct": 85.9,
       "water_pct": 116.5,
       "has_data": true,
@@ -1411,13 +1455,13 @@
         "sets": 6,
         "estimated_min": 27.9,
         "active_min": 3.8,
-        "calories_burned": 204,
-        "calories_net": 163,
+        "calories_burned": 205,
+        "calories_net": 164,
         "by_type": {
           "compound": {
             "sets": 6,
             "min": 27.9,
-            "cal": 204
+            "cal": 205
           }
         },
         "method": "MET-endTime"
@@ -1430,7 +1474,7 @@
       "total_protein": 103.9,
       "total_fat": 55.8,
       "total_water": 2330,
-      "net_calories": 1648,
+      "net_calories": 1646,
       "meal_count": 7,
       "water_entries": 6,
       "supplements": {
@@ -1438,7 +1482,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 95.9,
+      "calorie_pct": 95.6,
       "protein_pct": 69.3,
       "water_pct": 116.5,
       "has_data": true,
@@ -1447,13 +1491,13 @@
         "sets": 3,
         "estimated_min": 29.8,
         "active_min": 1.8,
-        "calories_burned": 217,
-        "calories_net": 174,
+        "calories_burned": 219,
+        "calories_net": 175,
         "by_type": {
           "compound": {
             "sets": 3,
             "min": 29.8,
-            "cal": 217
+            "cal": 219
           }
         },
         "method": "MET-endTime"
@@ -1474,7 +1518,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 129.1,
+      "calorie_pct": 128.7,
       "protein_pct": 69.2,
       "water_pct": 91.0,
       "has_data": true
@@ -1494,7 +1538,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 54.0,
+      "calorie_pct": 53.8,
       "protein_pct": 33.7,
       "water_pct": 52.5,
       "has_data": true
@@ -1514,7 +1558,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 133.8,
+      "calorie_pct": 133.4,
       "protein_pct": 51.4,
       "water_pct": 97.5,
       "has_data": true
@@ -1526,7 +1570,7 @@
       "total_protein": 131.5,
       "total_fat": 91.2,
       "total_water": 2590,
-      "net_calories": 2008,
+      "net_calories": 2007,
       "meal_count": 6,
       "water_entries": 8,
       "supplements": {
@@ -1534,7 +1578,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 117.0,
+      "calorie_pct": 116.7,
       "protein_pct": 87.7,
       "water_pct": 129.5,
       "has_data": true,
@@ -1543,8 +1587,8 @@
         "sets": 10,
         "estimated_min": 51.0,
         "active_min": 6.2,
-        "calories_burned": 267,
-        "calories_net": 192,
+        "calories_burned": 268,
+        "calories_net": 193,
         "by_type": {
           "unknown": {
             "sets": 3,
@@ -1554,7 +1598,7 @@
           "compound": {
             "sets": 2,
             "min": 10.2,
-            "cal": 74
+            "cal": 75
           },
           "isolation": {
             "sets": 5,
@@ -1580,7 +1624,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 104.4,
+      "calorie_pct": 104.1,
       "protein_pct": 58.2,
       "water_pct": 106.5,
       "has_data": true
@@ -1592,7 +1636,7 @@
       "total_protein": 136.1,
       "total_fat": 64.3,
       "total_water": 2410,
-      "net_calories": 1887,
+      "net_calories": 1885,
       "meal_count": 5,
       "water_entries": 7,
       "supplements": {
@@ -1600,7 +1644,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 114.1,
+      "calorie_pct": 113.8,
       "protein_pct": 90.7,
       "water_pct": 120.5,
       "has_data": true,
@@ -1609,8 +1653,8 @@
         "sets": 5,
         "estimated_min": 65.0,
         "active_min": 3.0,
-        "calories_burned": 332,
-        "calories_net": 237,
+        "calories_burned": 334,
+        "calories_net": 239,
         "by_type": {
           "compound": {
             "sets": 1,
@@ -1620,12 +1664,12 @@
           "isolation": {
             "sets": 3,
             "min": 39.0,
-            "cal": 166
+            "cal": 167
           },
           "unknown": {
             "sets": 1,
             "min": 13.0,
-            "cal": 71
+            "cal": 72
           }
         },
         "method": "MET-endTime"
@@ -1646,7 +1690,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 129.1,
+      "calorie_pct": 128.7,
       "protein_pct": 79.6,
       "water_pct": 114.5,
       "has_data": true
@@ -1666,7 +1710,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 75.5,
+      "calorie_pct": 75.3,
       "protein_pct": 37.7,
       "water_pct": 38.6,
       "has_data": true
@@ -1678,7 +1722,7 @@
       "total_protein": 134.0,
       "total_fat": 80.4,
       "total_water": 1820,
-      "net_calories": 2786,
+      "net_calories": 2785,
       "meal_count": 9,
       "water_entries": 8,
       "supplements": {
@@ -1686,7 +1730,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 143.6,
+      "calorie_pct": 143.1,
       "protein_pct": 89.3,
       "water_pct": 91.0,
       "has_data": true,
@@ -1695,13 +1739,13 @@
         "sets": 1,
         "estimated_min": 1.0,
         "active_min": 0.7,
-        "calories_burned": 5,
+        "calories_burned": 6,
         "calories_net": 4,
         "by_type": {
           "unknown": {
             "sets": 1,
             "min": 1.0,
-            "cal": 5
+            "cal": 6
           }
         },
         "method": "MET-endTime"
@@ -1714,7 +1758,7 @@
       "total_protein": 72.0,
       "total_fat": 56.2,
       "total_water": 2280,
-      "net_calories": 1336,
+      "net_calories": 1335,
       "meal_count": 5,
       "water_entries": 5,
       "supplements": {
@@ -1722,7 +1766,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 83.3,
+      "calorie_pct": 83.1,
       "protein_pct": 48.0,
       "water_pct": 114.0,
       "has_data": true,
@@ -1731,13 +1775,13 @@
         "sets": 6,
         "estimated_min": 38.9,
         "active_min": 3.7,
-        "calories_burned": 284,
-        "calories_net": 227,
+        "calories_burned": 285,
+        "calories_net": 228,
         "by_type": {
           "compound": {
             "sets": 6,
             "min": 38.9,
-            "cal": 284
+            "cal": 285
           }
         },
         "method": "MET-endTime"
@@ -1758,7 +1802,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 144.4,
+      "calorie_pct": 144.0,
       "protein_pct": 97.5,
       "water_pct": 82.5,
       "has_data": true
@@ -1778,7 +1822,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 115.3,
+      "calorie_pct": 114.9,
       "protein_pct": 87.7,
       "water_pct": 70.0,
       "has_data": true
@@ -1790,7 +1834,7 @@
       "total_protein": 134.8,
       "total_fat": 72.6,
       "total_water": 1000,
-      "net_calories": 2043,
+      "net_calories": 2041,
       "meal_count": 6,
       "water_entries": 3,
       "supplements": {
@@ -1798,7 +1842,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 115.3,
+      "calorie_pct": 114.9,
       "protein_pct": 89.9,
       "water_pct": 50.0,
       "has_data": true,
@@ -1807,18 +1851,18 @@
         "sets": 7,
         "estimated_min": 43.1,
         "active_min": 4.3,
-        "calories_burned": 198,
+        "calories_burned": 200,
         "calories_net": 136,
         "by_type": {
           "isolation": {
             "sets": 5,
             "min": 30.8,
-            "cal": 131
+            "cal": 132
           },
           "unknown": {
             "sets": 2,
             "min": 12.3,
-            "cal": 67
+            "cal": 68
           }
         },
         "method": "MET-endTime"
@@ -1831,7 +1875,7 @@
       "total_protein": 81.4,
       "total_fat": 39.3,
       "total_water": 630,
-      "net_calories": 656,
+      "net_calories": 652,
       "meal_count": 5,
       "water_entries": 3,
       "supplements": {
@@ -1839,7 +1883,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 71.9,
+      "calorie_pct": 71.7,
       "protein_pct": 54.3,
       "water_pct": 31.5,
       "has_data": true,
@@ -1848,23 +1892,23 @@
         "sets": 12,
         "estimated_min": 122.0,
         "active_min": 7.8,
-        "calories_burned": 742,
-        "calories_net": 564,
+        "calories_burned": 746,
+        "calories_net": 567,
         "by_type": {
           "compound": {
             "sets": 6,
             "min": 61.0,
-            "cal": 445
+            "cal": 448
           },
           "unknown": {
             "sets": 3,
             "min": 30.5,
-            "cal": 167
+            "cal": 168
           },
           "isolation": {
             "sets": 3,
             "min": 30.5,
-            "cal": 130
+            "cal": 131
           }
         },
         "method": "MET-endTime"
@@ -1885,7 +1929,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 151.4,
+      "calorie_pct": 150.9,
       "protein_pct": 96.0,
       "water_pct": 89.0,
       "has_data": true,
@@ -1921,7 +1965,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 101.9,
+      "calorie_pct": 101.6,
       "protein_pct": 79.3,
       "water_pct": 70.0,
       "has_data": true
@@ -1941,7 +1985,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 106.8,
+      "calorie_pct": 106.5,
       "protein_pct": 75.5,
       "water_pct": 95.0,
       "has_data": true
@@ -1961,7 +2005,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 101.6,
+      "calorie_pct": 101.3,
       "protein_pct": 68.7,
       "water_pct": 92.5,
       "has_data": true
@@ -1981,7 +2025,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 86.6,
+      "calorie_pct": 86.4,
       "protein_pct": 89.9,
       "water_pct": 40.0,
       "has_data": true
@@ -2001,7 +2045,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 149.6,
+      "calorie_pct": 149.2,
       "protein_pct": 91.5,
       "water_pct": 90.0,
       "has_data": true
@@ -2021,7 +2065,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 24.8,
+      "calorie_pct": 24.7,
       "protein_pct": 32.8,
       "water_pct": 25.0,
       "has_data": true
@@ -2041,7 +2085,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 105.5,
+      "calorie_pct": 105.2,
       "protein_pct": 61.7,
       "water_pct": 55.0,
       "has_data": true
@@ -2061,7 +2105,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 104.3,
+      "calorie_pct": 104.0,
       "protein_pct": 55.5,
       "water_pct": 50.0,
       "has_data": true
@@ -2073,7 +2117,7 @@
       "total_protein": 114.2,
       "total_fat": 78.0,
       "total_water": 2030,
-      "net_calories": 1955,
+      "net_calories": 1953,
       "meal_count": 5,
       "water_entries": 6,
       "supplements": {
@@ -2081,7 +2125,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 116.5,
+      "calorie_pct": 116.2,
       "protein_pct": 76.1,
       "water_pct": 101.5,
       "has_data": true,
@@ -2090,18 +2134,18 @@
         "sets": 8,
         "estimated_min": 46.9,
         "active_min": 5.3,
-        "calories_burned": 310,
-        "calories_net": 242,
+        "calories_burned": 312,
+        "calories_net": 243,
         "by_type": {
           "compound": {
             "sets": 5,
             "min": 29.3,
-            "cal": 214
+            "cal": 215
           },
           "unknown": {
             "sets": 3,
             "min": 17.6,
-            "cal": 96
+            "cal": 97
           }
         },
         "method": "MET-endTime"
@@ -2122,7 +2166,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 94.5,
+      "calorie_pct": 94.2,
       "protein_pct": 70.9,
       "water_pct": 30.0,
       "has_data": true,
@@ -2158,7 +2202,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 94.2,
+      "calorie_pct": 93.9,
       "protein_pct": 48.9,
       "water_pct": 60.0,
       "has_data": true
@@ -2178,7 +2222,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 74.4,
+      "calorie_pct": 74.2,
       "protein_pct": 54.1,
       "water_pct": 19.5,
       "has_data": true
@@ -2198,7 +2242,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 87.3,
+      "calorie_pct": 87.0,
       "protein_pct": 49.3,
       "water_pct": 86.0,
       "has_data": true
@@ -2218,7 +2262,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 75.5,
+      "calorie_pct": 75.3,
       "protein_pct": 43.8,
       "water_pct": 87.5,
       "has_data": true,
@@ -2254,7 +2298,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 95.1,
+      "calorie_pct": 94.8,
       "protein_pct": 73.6,
       "water_pct": 67.5,
       "has_data": true
@@ -2266,7 +2310,7 @@
       "total_protein": 93.3,
       "total_fat": 62.9,
       "total_water": 1630,
-      "net_calories": 1478,
+      "net_calories": 1477,
       "meal_count": 5,
       "water_entries": 4,
       "supplements": {
@@ -2274,7 +2318,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 92.6,
+      "calorie_pct": 92.4,
       "protein_pct": 62.2,
       "water_pct": 81.5,
       "has_data": true,
@@ -2283,18 +2327,18 @@
         "sets": 10,
         "estimated_min": 57.6,
         "active_min": 6.7,
-        "calories_burned": 323,
-        "calories_net": 238,
+        "calories_burned": 324,
+        "calories_net": 240,
         "by_type": {
           "unknown": {
             "sets": 6,
             "min": 34.6,
-            "cal": 189
+            "cal": 190
           },
           "compound": {
             "sets": 2,
             "min": 11.5,
-            "cal": 84
+            "cal": 85
           },
           "isolation": {
             "sets": 2,
@@ -2320,7 +2364,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 99.0,
+      "calorie_pct": 98.7,
       "protein_pct": 77.5,
       "water_pct": 63.6,
       "has_data": true
@@ -2352,7 +2396,7 @@
       "total_protein": 83.6,
       "total_fat": 73.1,
       "total_water": 2130,
-      "net_calories": -288,
+      "net_calories": -298,
       "meal_count": 2,
       "water_entries": 4,
       "supplements": {
@@ -2360,7 +2404,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 77.7,
+      "calorie_pct": 77.5,
       "protein_pct": 55.7,
       "water_pct": 106.5,
       "has_data": true,
@@ -2369,23 +2413,23 @@
         "sets": 87,
         "estimated_min": 316.4,
         "active_min": 56.3,
-        "calories_burned": 1799,
-        "calories_net": 1337,
+        "calories_burned": 1809,
+        "calories_net": 1344,
         "by_type": {
           "isolation": {
             "sets": 30,
             "min": 109.1,
-            "cal": 465
+            "cal": 467
           },
           "compound": {
             "sets": 30,
             "min": 109.1,
-            "cal": 797
+            "cal": 801
           },
           "unknown": {
             "sets": 27,
             "min": 98.2,
-            "cal": 538
+            "cal": 541
           }
         },
         "method": "MET-endTime"
@@ -2406,7 +2450,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 28.4,
+      "calorie_pct": 28.3,
       "protein_pct": 44.8,
       "water_pct": 108.0,
       "has_data": true
@@ -2426,7 +2470,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 85.0,
+      "calorie_pct": 84.8,
       "protein_pct": 72.4,
       "water_pct": 116.5,
       "has_data": true
@@ -2446,7 +2490,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 96.3,
+      "calorie_pct": 96.1,
       "protein_pct": 78.3,
       "water_pct": 135.5,
       "has_data": true
@@ -2466,7 +2510,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 126.7,
+      "calorie_pct": 126.3,
       "protein_pct": 115.8,
       "water_pct": 127.7,
       "has_data": true
@@ -2486,7 +2530,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 65.0,
+      "calorie_pct": 64.8,
       "protein_pct": 52.5,
       "water_pct": 27.6,
       "has_data": true
@@ -2506,7 +2550,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 94.3,
+      "calorie_pct": 94.0,
       "protein_pct": 65.4,
       "water_pct": 100.0,
       "has_data": true
@@ -2526,7 +2570,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 113.1,
+      "calorie_pct": 112.8,
       "protein_pct": 75.4,
       "water_pct": 107.5,
       "has_data": true
@@ -2546,7 +2590,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 100.1,
+      "calorie_pct": 99.7,
       "protein_pct": 68.6,
       "water_pct": 84.0,
       "has_data": true
@@ -2595,23 +2639,23 @@
         "sets": 16,
         "estimated_min": 95.0,
         "active_min": 9.8,
-        "calories_burned": 527,
-        "calories_net": 389,
+        "calories_burned": 530,
+        "calories_net": 391,
         "by_type": {
           "unknown": {
             "sets": 7,
             "min": 41.6,
-            "cal": 228
+            "cal": 229
           },
           "isolation": {
             "sets": 5,
             "min": 29.7,
-            "cal": 126
+            "cal": 127
           },
           "compound": {
             "sets": 4,
             "min": 23.8,
-            "cal": 173
+            "cal": 174
           }
         },
         "method": "MET-endTime"
@@ -2632,7 +2676,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 81.8,
+      "calorie_pct": 81.5,
       "protein_pct": 63.3,
       "water_pct": 162.5,
       "has_data": true
@@ -2652,7 +2696,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 90.5,
+      "calorie_pct": 90.3,
       "protein_pct": 49.6,
       "water_pct": 160.0,
       "has_data": true,
@@ -2662,7 +2706,7 @@
         "estimated_min": 3.0,
         "active_min": 1.6,
         "calories_burned": 19,
-        "calories_net": 14,
+        "calories_net": 15,
         "by_type": {
           "isolation": {
             "sets": 1,
@@ -2685,7 +2729,7 @@
       "total_protein": 102.0,
       "total_fat": 95.0,
       "total_water": 1290,
-      "net_calories": 1333,
+      "net_calories": 1330,
       "meal_count": 3,
       "water_entries": 3,
       "supplements": {
@@ -2693,7 +2737,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 99.8,
+      "calorie_pct": 99.5,
       "protein_pct": 68.0,
       "water_pct": 64.5,
       "has_data": true,
@@ -2702,18 +2746,18 @@
         "sets": 24,
         "estimated_min": 118.0,
         "active_min": 15.5,
-        "calories_burned": 607,
-        "calories_net": 435,
+        "calories_burned": 610,
+        "calories_net": 437,
         "by_type": {
           "compound": {
             "sets": 7,
             "min": 34.4,
-            "cal": 251
+            "cal": 253
           },
           "isolation": {
             "sets": 17,
             "min": 83.6,
-            "cal": 356
+            "cal": 358
           }
         },
         "method": "MET-endTime"
@@ -2734,7 +2778,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 85.4,
+      "calorie_pct": 85.1,
       "protein_pct": 75.3,
       "water_pct": 60.0,
       "has_data": true
@@ -2754,7 +2798,7 @@
         "has_creatine": true,
         "has_protein": false
       },
-      "calorie_pct": 87.2,
+      "calorie_pct": 87.0,
       "protein_pct": 84.0,
       "water_pct": 82.5,
       "has_data": true
@@ -2766,7 +2810,7 @@
       "total_protein": 112,
       "total_fat": 57,
       "total_water": 1600,
-      "net_calories": 1719,
+      "net_calories": 1718,
       "meal_count": 5,
       "water_entries": 1,
       "supplements": {
@@ -2774,7 +2818,7 @@
         "has_creatine": true,
         "has_protein": false
       },
-      "calorie_pct": 92.1,
+      "calorie_pct": 91.8,
       "protein_pct": 74.7,
       "water_pct": 80.0,
       "has_data": true,
@@ -2783,7 +2827,7 @@
         "sets": 8,
         "estimated_min": 13.0,
         "active_min": 4.2,
-        "calories_burned": 72,
+        "calories_burned": 73,
         "calories_net": 53,
         "by_type": {
           "isolation": {
@@ -2817,15 +2861,15 @@
     "today": {
       "date": "2026-12-02",
       "nutrition_score": 0,
-      "nutrition_detail": "热量 0/1944 kcal (0/20); 蛋白 0/150g (0/15); 饮水 0/2000ml (0/15)",
+      "nutrition_detail": "热量 0/1950 kcal (0/20); 蛋白 0/150g (0/15); 饮水 0/2000ml (0/15)",
       "exercise_score": 17,
       "exercise_detail": "训练量 2018kg (10/20); 组数 7 (7/10)",
       "bonus_score": 7,
-      "bonus_detail": "数据完整性 (2/10); 体脂趋势 -0.6% (5/10)",
+      "bonus_detail": "数据完整性 (2/10); 体脂趋势 -0.5% (5/10)",
       "total_score": 24,
       "grade": "💀 D",
       "calories_in": 0,
-      "calories_target": 1944,
+      "calories_target": 1950,
       "protein_in": 0,
       "protein_target": 150,
       "water_in": 0,
@@ -2834,9 +2878,9 @@
       "training_volume": 2017.5,
       "training_cal": 89,
       "training_duration_min": 17.0,
-      "bodyfat_pct": 21.3,
+      "bodyfat_pct": 21.4,
       "is_training_day": true,
-      "bmr_floor": 1705,
+      "bmr_floor": 1709,
       "below_bmr": false
     },
     "history": [
@@ -2893,20 +2937,20 @@
         "date": "2026-12-01",
         "score": 84,
         "grade": "😊 A",
-        "nutrition": "热量 1791/1944 kcal (20/20); 蛋白 112/150g (11/15); 饮水 1600/2000ml (12/15)",
+        "nutrition": "热量 1791/1950 kcal (20/20); 蛋白 112/150g (11/15); 饮水 1600/2000ml (12/15)",
         "exercise": "训练量 3226kg (16/20); 组数 8 (10/10)"
       },
       {
         "date": "2026-12-02",
         "score": 24,
         "grade": "💀 D",
-        "nutrition": "热量 0/1944 kcal (0/20); 蛋白 0/150g (0/15); 饮水 0/2000ml (0/15)",
+        "nutrition": "热量 0/1950 kcal (0/20); 蛋白 0/150g (0/15); 饮水 0/2000ml (0/15)",
         "exercise": "训练量 2018kg (10/20); 组数 7 (7/10)"
       }
     ],
     "range_start": "2026-11-19",
     "range_end": "2026-12-02",
-    "exported_at": "2026-12-02T17:11:47.754664"
+    "exported_at": "2026-12-02T17:55:01.413801"
   },
   "food_library": {
     "items": [
