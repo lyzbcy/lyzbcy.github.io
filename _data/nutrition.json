@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-02T22:05:05.247319+08:00",
+  "generated_at": "2026-12-03T22:05:04.521737+08:00",
   "goals": {
-    "calories": 1950,
+    "calories": 1651,
     "water": 2000,
     "protein": 150
   },
@@ -13,10 +13,10 @@
       "harris": 1778,
       "katch": 1616
     },
-    "tdee": 2350,
+    "tdee": 2051,
     "bmr_floor": 1709,
-    "below_bmr": false,
-    "is_training_day": true,
+    "below_bmr": true,
+    "is_training_day": false,
     "deficit": 400
   },
   "overview": {
@@ -33,7 +33,7 @@
     "total_training_calories": 16950,
     "training_days": 65,
     "compliance": {
-      "calorie": 82,
+      "calorie": 91,
       "protein": 22,
       "water": 74
     }
@@ -250,7 +250,7 @@
     "carbs_pct": 42,
     "protein_pct": 24,
     "fat_pct": 34,
-    "total_cal": 1732
+    "total_cal": 1769
   },
   "trend": [
     {
@@ -330,7 +330,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 64.3,
+      "calorie_pct": 75.9,
       "protein_pct": 27.3,
       "water_pct": 80.0,
       "has_data": true
@@ -350,7 +350,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 74.8,
+      "calorie_pct": 88.3,
       "protein_pct": 38.7,
       "water_pct": 84.0,
       "has_data": true,
@@ -396,7 +396,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 87.5,
+      "calorie_pct": 103.4,
       "protein_pct": 71.0,
       "water_pct": 87.5,
       "has_data": true,
@@ -432,7 +432,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 85.5,
+      "calorie_pct": 101.0,
       "protein_pct": 59.5,
       "water_pct": 104.5,
       "has_data": true,
@@ -468,7 +468,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 93.9,
+      "calorie_pct": 110.9,
       "protein_pct": 62.2,
       "water_pct": 112.5,
       "has_data": true,
@@ -514,7 +514,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 109.8,
+      "calorie_pct": 129.7,
       "protein_pct": 59.9,
       "water_pct": 90.5,
       "has_data": true
@@ -534,7 +534,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 103.7,
+      "calorie_pct": 122.4,
       "protein_pct": 77.4,
       "water_pct": 161.5,
       "has_data": true,
@@ -580,7 +580,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 51.3,
+      "calorie_pct": 60.6,
       "protein_pct": 27.4,
       "water_pct": 110.0,
       "has_data": true
@@ -600,7 +600,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 80.1,
+      "calorie_pct": 94.6,
       "protein_pct": 70.6,
       "water_pct": 85.0,
       "has_data": true,
@@ -646,7 +646,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 125.9,
+      "calorie_pct": 148.7,
       "protein_pct": 73.8,
       "water_pct": 87.0,
       "has_data": true
@@ -666,7 +666,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 90.4,
+      "calorie_pct": 106.8,
       "protein_pct": 63.9,
       "water_pct": 125.0,
       "has_data": true,
@@ -712,7 +712,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 99.8,
+      "calorie_pct": 117.9,
       "protein_pct": 75.7,
       "water_pct": 90.5,
       "has_data": true
@@ -732,7 +732,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 95.9,
+      "calorie_pct": 113.3,
       "protein_pct": 80.3,
       "water_pct": 113.5,
       "has_data": true
@@ -752,7 +752,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 122.8,
+      "calorie_pct": 145.0,
       "protein_pct": 99.4,
       "water_pct": 90.0,
       "has_data": true
@@ -772,7 +772,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 106.4,
+      "calorie_pct": 125.7,
       "protein_pct": 73.7,
       "water_pct": 106.5,
       "has_data": true,
@@ -818,7 +818,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 97.0,
+      "calorie_pct": 114.6,
       "protein_pct": 56.1,
       "water_pct": 96.5,
       "has_data": true,
@@ -864,7 +864,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 108.9,
+      "calorie_pct": 128.6,
       "protein_pct": 65.5,
       "water_pct": 102.0,
       "has_data": true
@@ -884,7 +884,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 107.3,
+      "calorie_pct": 126.8,
       "protein_pct": 75.9,
       "water_pct": 101.0,
       "has_data": true
@@ -904,7 +904,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 116.7,
+      "calorie_pct": 137.9,
       "protein_pct": 89.9,
       "water_pct": 92.5,
       "has_data": true
@@ -924,7 +924,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 106.5,
+      "calorie_pct": 125.8,
       "protein_pct": 70.2,
       "water_pct": 107.5,
       "has_data": true,
@@ -970,7 +970,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 111.0,
+      "calorie_pct": 131.1,
       "protein_pct": 74.9,
       "water_pct": 140.8,
       "has_data": true,
@@ -1016,7 +1016,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 133.3,
+      "calorie_pct": 157.5,
       "protein_pct": 75.3,
       "water_pct": 85.0,
       "has_data": true
@@ -1036,7 +1036,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 118.2,
+      "calorie_pct": 139.6,
       "protein_pct": 83.3,
       "water_pct": 102.5,
       "has_data": true,
@@ -1082,7 +1082,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 116.6,
+      "calorie_pct": 137.7,
       "protein_pct": 65.6,
       "water_pct": 102.5,
       "has_data": true
@@ -1102,7 +1102,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 106.5,
+      "calorie_pct": 125.7,
       "protein_pct": 85.9,
       "water_pct": 116.5,
       "has_data": true,
@@ -1138,7 +1138,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 95.6,
+      "calorie_pct": 113.0,
       "protein_pct": 69.3,
       "water_pct": 116.5,
       "has_data": true,
@@ -1174,7 +1174,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 128.7,
+      "calorie_pct": 152.0,
       "protein_pct": 69.2,
       "water_pct": 91.0,
       "has_data": true
@@ -1194,7 +1194,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 53.8,
+      "calorie_pct": 63.5,
       "protein_pct": 33.7,
       "water_pct": 52.5,
       "has_data": true
@@ -1214,7 +1214,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 133.4,
+      "calorie_pct": 157.5,
       "protein_pct": 51.4,
       "water_pct": 97.5,
       "has_data": true
@@ -1234,7 +1234,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 116.7,
+      "calorie_pct": 137.8,
       "protein_pct": 87.7,
       "water_pct": 129.5,
       "has_data": true,
@@ -1280,7 +1280,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 104.1,
+      "calorie_pct": 123.0,
       "protein_pct": 58.2,
       "water_pct": 106.5,
       "has_data": true
@@ -1300,7 +1300,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 113.8,
+      "calorie_pct": 134.4,
       "protein_pct": 90.7,
       "water_pct": 120.5,
       "has_data": true,
@@ -1346,7 +1346,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 128.7,
+      "calorie_pct": 152.0,
       "protein_pct": 79.6,
       "water_pct": 114.5,
       "has_data": true
@@ -1366,7 +1366,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 75.3,
+      "calorie_pct": 88.9,
       "protein_pct": 37.7,
       "water_pct": 38.6,
       "has_data": true
@@ -1386,7 +1386,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 143.1,
+      "calorie_pct": 169.0,
       "protein_pct": 89.3,
       "water_pct": 91.0,
       "has_data": true,
@@ -1422,7 +1422,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 83.1,
+      "calorie_pct": 98.1,
       "protein_pct": 48.0,
       "water_pct": 114.0,
       "has_data": true,
@@ -1458,7 +1458,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 144.0,
+      "calorie_pct": 170.1,
       "protein_pct": 97.5,
       "water_pct": 82.5,
       "has_data": true
@@ -1478,7 +1478,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 114.9,
+      "calorie_pct": 135.7,
       "protein_pct": 87.7,
       "water_pct": 70.0,
       "has_data": true
@@ -1498,7 +1498,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 114.9,
+      "calorie_pct": 135.7,
       "protein_pct": 89.9,
       "water_pct": 50.0,
       "has_data": true,
@@ -1539,7 +1539,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 71.7,
+      "calorie_pct": 84.7,
       "protein_pct": 54.3,
       "water_pct": 31.5,
       "has_data": true,
@@ -1585,7 +1585,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 150.9,
+      "calorie_pct": 178.3,
       "protein_pct": 96.0,
       "water_pct": 89.0,
       "has_data": true,
@@ -1621,7 +1621,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 101.6,
+      "calorie_pct": 120.0,
       "protein_pct": 79.3,
       "water_pct": 70.0,
       "has_data": true
@@ -1641,7 +1641,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 106.5,
+      "calorie_pct": 125.7,
       "protein_pct": 75.5,
       "water_pct": 95.0,
       "has_data": true
@@ -1661,7 +1661,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 101.3,
+      "calorie_pct": 119.7,
       "protein_pct": 68.7,
       "water_pct": 92.5,
       "has_data": true
@@ -1681,7 +1681,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 86.4,
+      "calorie_pct": 102.0,
       "protein_pct": 89.9,
       "water_pct": 40.0,
       "has_data": true
@@ -1701,7 +1701,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 149.2,
+      "calorie_pct": 176.2,
       "protein_pct": 91.5,
       "water_pct": 90.0,
       "has_data": true
@@ -1721,7 +1721,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 24.7,
+      "calorie_pct": 29.2,
       "protein_pct": 32.8,
       "water_pct": 25.0,
       "has_data": true
@@ -1741,7 +1741,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 105.2,
+      "calorie_pct": 124.2,
       "protein_pct": 61.7,
       "water_pct": 55.0,
       "has_data": true
@@ -1761,7 +1761,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 104.0,
+      "calorie_pct": 122.8,
       "protein_pct": 55.5,
       "water_pct": 50.0,
       "has_data": true
@@ -1781,7 +1781,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 116.2,
+      "calorie_pct": 137.2,
       "protein_pct": 76.1,
       "water_pct": 101.5,
       "has_data": true,
@@ -1822,7 +1822,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 94.2,
+      "calorie_pct": 111.3,
       "protein_pct": 70.9,
       "water_pct": 30.0,
       "has_data": true,
@@ -1858,7 +1858,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 93.9,
+      "calorie_pct": 110.9,
       "protein_pct": 48.9,
       "water_pct": 60.0,
       "has_data": true
@@ -1878,7 +1878,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 74.2,
+      "calorie_pct": 87.6,
       "protein_pct": 54.1,
       "water_pct": 19.5,
       "has_data": true
@@ -1898,7 +1898,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 87.0,
+      "calorie_pct": 102.8,
       "protein_pct": 49.3,
       "water_pct": 86.0,
       "has_data": true
@@ -1918,7 +1918,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 75.3,
+      "calorie_pct": 88.9,
       "protein_pct": 43.8,
       "water_pct": 87.5,
       "has_data": true,
@@ -1954,7 +1954,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 94.8,
+      "calorie_pct": 112.0,
       "protein_pct": 73.6,
       "water_pct": 67.5,
       "has_data": true
@@ -1974,7 +1974,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 92.4,
+      "calorie_pct": 109.1,
       "protein_pct": 62.2,
       "water_pct": 81.5,
       "has_data": true,
@@ -2020,7 +2020,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 98.7,
+      "calorie_pct": 116.5,
       "protein_pct": 77.5,
       "water_pct": 63.6,
       "has_data": true
@@ -2060,7 +2060,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 77.5,
+      "calorie_pct": 91.5,
       "protein_pct": 55.7,
       "water_pct": 106.5,
       "has_data": true,
@@ -2106,7 +2106,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 28.3,
+      "calorie_pct": 33.4,
       "protein_pct": 44.8,
       "water_pct": 108.0,
       "has_data": true
@@ -2126,7 +2126,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 84.8,
+      "calorie_pct": 100.1,
       "protein_pct": 72.4,
       "water_pct": 116.5,
       "has_data": true
@@ -2146,7 +2146,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 96.1,
+      "calorie_pct": 113.4,
       "protein_pct": 78.3,
       "water_pct": 135.5,
       "has_data": true
@@ -2166,7 +2166,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 126.3,
+      "calorie_pct": 149.2,
       "protein_pct": 115.8,
       "water_pct": 127.7,
       "has_data": true
@@ -2186,7 +2186,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 64.8,
+      "calorie_pct": 76.5,
       "protein_pct": 52.5,
       "water_pct": 27.6,
       "has_data": true
@@ -2206,7 +2206,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 94.0,
+      "calorie_pct": 111.0,
       "protein_pct": 65.4,
       "water_pct": 100.0,
       "has_data": true
@@ -2226,7 +2226,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 112.8,
+      "calorie_pct": 133.2,
       "protein_pct": 75.4,
       "water_pct": 107.5,
       "has_data": true
@@ -2246,7 +2246,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 99.7,
+      "calorie_pct": 117.8,
       "protein_pct": 68.6,
       "water_pct": 84.0,
       "has_data": true
@@ -2266,7 +2266,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 18.4,
+      "calorie_pct": 21.7,
       "protein_pct": 14.0,
       "water_pct": 15.0,
       "has_data": true
@@ -2332,7 +2332,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 81.5,
+      "calorie_pct": 96.3,
       "protein_pct": 63.3,
       "water_pct": 162.5,
       "has_data": true
@@ -2352,7 +2352,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 90.3,
+      "calorie_pct": 106.6,
       "protein_pct": 49.6,
       "water_pct": 160.0,
       "has_data": true,
@@ -2393,7 +2393,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 99.5,
+      "calorie_pct": 117.5,
       "protein_pct": 68.0,
       "water_pct": 64.5,
       "has_data": true,
@@ -2434,7 +2434,7 @@
         "has_creatine": false,
         "has_protein": false
       },
-      "calorie_pct": 85.1,
+      "calorie_pct": 100.5,
       "protein_pct": 75.3,
       "water_pct": 60.0,
       "has_data": true
@@ -2454,7 +2454,7 @@
         "has_creatine": true,
         "has_protein": false
       },
-      "calorie_pct": 87.0,
+      "calorie_pct": 102.7,
       "protein_pct": 84.0,
       "water_pct": 82.5,
       "has_data": true
@@ -2474,7 +2474,7 @@
         "has_creatine": true,
         "has_protein": false
       },
-      "calorie_pct": 91.8,
+      "calorie_pct": 108.5,
       "protein_pct": 74.7,
       "water_pct": 80.0,
       "has_data": true,
@@ -2508,37 +2508,13 @@
   ],
   "status": {
     "has_today": false,
-    "has_yesterday": true,
-    "today": "2026-12-02",
-    "is_active": true,
-    "is_training_day": true
+    "has_yesterday": false,
+    "today": "2026-12-03",
+    "is_active": false,
+    "is_training_day": false
   },
   "health_score": {
-    "today": {
-      "date": "2026-12-02",
-      "nutrition_score": 0,
-      "nutrition_detail": "热量 0/1950 kcal (0/20); 蛋白 0/150g (0/15); 饮水 0/2000ml (0/15)",
-      "exercise_score": 17,
-      "exercise_detail": "训练量 2018kg (10/20); 组数 7 (7/10)",
-      "bonus_score": 7,
-      "bonus_detail": "数据完整性 (2/10); 体脂趋势 -0.5% (5/10)",
-      "total_score": 24,
-      "grade": "💀 D",
-      "calories_in": 0,
-      "calories_target": 1950,
-      "protein_in": 0,
-      "protein_target": 150,
-      "water_in": 0,
-      "water_target": 2000,
-      "training_sets": 7,
-      "training_volume": 2017.5,
-      "training_cal": 89,
-      "training_duration_min": 17.0,
-      "bodyfat_pct": 21.4,
-      "is_training_day": true,
-      "bmr_floor": 1709,
-      "below_bmr": false
-    },
+    "today": null,
     "history": [
       {
         "date": "2026-11-23",
@@ -2604,9 +2580,9 @@
         "exercise": "训练量 2018kg (10/20); 组数 7 (7/10)"
       }
     ],
-    "range_start": "2026-11-19",
-    "range_end": "2026-12-02",
-    "exported_at": "2026-12-02T22:05:05.230745"
+    "range_start": "2026-11-20",
+    "range_end": "2026-12-03",
+    "exported_at": "2026-12-03T22:05:04.506947"
   },
   "food_library": {
     "items": [
