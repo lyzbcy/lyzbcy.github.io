@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T22:05:04.521737+08:00",
+  "generated_at": "2026-12-04T22:05:05.070479+08:00",
   "goals": {
     "calories": 1651,
     "water": 2000,
@@ -247,10 +247,10 @@
     "latest": null
   },
   "macros": {
-    "carbs_pct": 42,
-    "protein_pct": 24,
-    "fat_pct": 34,
-    "total_cal": 1769
+    "carbs_pct": 38,
+    "protein_pct": 26,
+    "fat_pct": 36,
+    "total_cal": 1771
   },
   "trend": [
     {
@@ -2509,7 +2509,7 @@
   "status": {
     "has_today": false,
     "has_yesterday": false,
-    "today": "2026-12-03",
+    "today": "2026-12-04",
     "is_active": false,
     "is_training_day": false
   },
@@ -2580,9 +2580,9 @@
         "exercise": "训练量 2018kg (10/20); 组数 7 (7/10)"
       }
     ],
-    "range_start": "2026-11-20",
-    "range_end": "2026-12-03",
-    "exported_at": "2026-12-03T22:05:04.506947"
+    "range_start": "2026-11-21",
+    "range_end": "2026-12-04",
+    "exported_at": "2026-12-04T22:05:05.054244"
   },
   "food_library": {
     "items": [
