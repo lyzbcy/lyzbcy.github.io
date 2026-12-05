@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T10:20:30+08:00",
+  "generated_at": "2026-12-05T10:20:32+08:00",
   "contents": [
     {
       "id": "hot100-004",
@@ -519,12 +519,26 @@
                 "shares": 0,
                 "views": 316
               }
+            },
+            {
+              "publication_id": "hot100-004:douyin",
+              "observed_at": "2026-12-05T10:20:32+08:00",
+              "data_as_of": "2026-12-05T10:20:32+08:00",
+              "source": "douyin-creator-export",
+              "metrics": {
+                "comments": 0,
+                "favorites": 2,
+                "follower_gain": 0,
+                "likes": 2,
+                "shares": 0,
+                "views": 316
+              }
             }
           ],
           "latest": {
             "publication_id": "hot100-004:douyin",
-            "observed_at": "2026-12-04T10:20:30+08:00",
-            "data_as_of": "2026-12-04T10:20:30+08:00",
+            "observed_at": "2026-12-05T10:20:32+08:00",
+            "data_as_of": "2026-12-05T10:20:32+08:00",
             "source": "douyin-creator-export",
             "metrics": {
               "comments": 0,
@@ -1614,12 +1628,26 @@
                 "shares": 2,
                 "views": 2315
               }
+            },
+            {
+              "publication_id": "hot100-003:douyin",
+              "observed_at": "2026-12-05T10:20:32+08:00",
+              "data_as_of": "2026-12-05T10:20:32+08:00",
+              "source": "douyin-creator-export",
+              "metrics": {
+                "comments": 0,
+                "favorites": 4,
+                "follower_gain": 1,
+                "likes": 22,
+                "shares": 2,
+                "views": 2316
+              }
             }
           ],
           "latest": {
             "publication_id": "hot100-003:douyin",
-            "observed_at": "2026-12-04T10:20:30+08:00",
-            "data_as_of": "2026-12-04T10:20:30+08:00",
+            "observed_at": "2026-12-05T10:20:32+08:00",
+            "data_as_of": "2026-12-05T10:20:32+08:00",
             "source": "douyin-creator-export",
             "metrics": {
               "comments": 0,
@@ -1627,7 +1655,7 @@
               "follower_gain": 1,
               "likes": 22,
               "shares": 2,
-              "views": 2315
+              "views": 2316
             }
           },
           "windows": {}
@@ -2649,12 +2677,26 @@
                 "shares": 0,
                 "views": 879
               }
+            },
+            {
+              "publication_id": "hot100-002:douyin",
+              "observed_at": "2026-12-05T10:20:32+08:00",
+              "data_as_of": "2026-12-05T10:20:32+08:00",
+              "source": "douyin-creator-export",
+              "metrics": {
+                "comments": 0,
+                "favorites": 3,
+                "follower_gain": 2,
+                "likes": 9,
+                "shares": 0,
+                "views": 879
+              }
             }
           ],
           "latest": {
             "publication_id": "hot100-002:douyin",
-            "observed_at": "2026-12-04T10:20:30+08:00",
-            "data_as_of": "2026-12-04T10:20:30+08:00",
+            "observed_at": "2026-12-05T10:20:32+08:00",
+            "data_as_of": "2026-12-05T10:20:32+08:00",
             "source": "douyin-creator-export",
             "metrics": {
               "comments": 0,
@@ -3840,12 +3882,26 @@
                 "shares": 5,
                 "views": 1975
               }
+            },
+            {
+              "publication_id": "hot100-001:douyin",
+              "observed_at": "2026-12-05T10:20:32+08:00",
+              "data_as_of": "2026-12-05T10:20:32+08:00",
+              "source": "douyin-creator-export",
+              "metrics": {
+                "comments": 2,
+                "favorites": 10,
+                "follower_gain": 2,
+                "likes": 28,
+                "shares": 5,
+                "views": 1976
+              }
             }
           ],
           "latest": {
             "publication_id": "hot100-001:douyin",
-            "observed_at": "2026-12-04T10:20:30+08:00",
-            "data_as_of": "2026-12-04T10:20:30+08:00",
+            "observed_at": "2026-12-05T10:20:32+08:00",
+            "data_as_of": "2026-12-05T10:20:32+08:00",
             "source": "douyin-creator-export",
             "metrics": {
               "comments": 2,
@@ -3853,7 +3909,7 @@
               "follower_gain": 2,
               "likes": 28,
               "shares": 5,
-              "views": 1975
+              "views": 1976
             }
           },
           "windows": {
@@ -4719,12 +4775,26 @@
                 "shares": 0,
                 "views": 289
               }
+            },
+            {
+              "publication_id": "gpt-fireman-20261031:douyin",
+              "observed_at": "2026-12-05T10:20:32+08:00",
+              "data_as_of": "2026-12-05T10:20:32+08:00",
+              "source": "douyin-creator-export",
+              "metrics": {
+                "comments": 5,
+                "favorites": 1,
+                "follower_gain": 0,
+                "likes": 8,
+                "shares": 0,
+                "views": 289
+              }
             }
           ],
           "latest": {
             "publication_id": "gpt-fireman-20261031:douyin",
-            "observed_at": "2026-12-04T10:20:30+08:00",
-            "data_as_of": "2026-12-04T10:20:30+08:00",
+            "observed_at": "2026-12-05T10:20:32+08:00",
+            "data_as_of": "2026-12-05T10:20:32+08:00",
             "source": "douyin-creator-export",
             "metrics": {
               "comments": 5,
@@ -5196,12 +5266,26 @@
                 "shares": 1,
                 "views": 549
               }
+            },
+            {
+              "publication_id": "fitness-20261102:douyin",
+              "observed_at": "2026-12-05T10:20:32+08:00",
+              "data_as_of": "2026-12-05T10:20:32+08:00",
+              "source": "douyin-creator-export",
+              "metrics": {
+                "comments": 0,
+                "favorites": 1,
+                "follower_gain": 0,
+                "likes": 7,
+                "shares": 1,
+                "views": 549
+              }
             }
           ],
           "latest": {
             "publication_id": "fitness-20261102:douyin",
-            "observed_at": "2026-12-04T10:20:30+08:00",
-            "data_as_of": "2026-12-04T10:20:30+08:00",
+            "observed_at": "2026-12-05T10:20:32+08:00",
+            "data_as_of": "2026-12-05T10:20:32+08:00",
             "source": "douyin-creator-export",
             "metrics": {
               "comments": 0,
@@ -6031,12 +6115,26 @@
                 "shares": 2,
                 "views": 2198
               }
+            },
+            {
+              "publication_id": "ai-town-20261101:douyin",
+              "observed_at": "2026-12-05T10:20:32+08:00",
+              "data_as_of": "2026-12-05T10:20:32+08:00",
+              "source": "douyin-creator-export",
+              "metrics": {
+                "comments": 1,
+                "favorites": 8,
+                "follower_gain": 1,
+                "likes": 23,
+                "shares": 2,
+                "views": 2198
+              }
             }
           ],
           "latest": {
             "publication_id": "ai-town-20261101:douyin",
-            "observed_at": "2026-12-04T10:20:30+08:00",
-            "data_as_of": "2026-12-04T10:20:30+08:00",
+            "observed_at": "2026-12-05T10:20:32+08:00",
+            "data_as_of": "2026-12-05T10:20:32+08:00",
             "source": "douyin-creator-export",
             "metrics": {
               "comments": 1,
