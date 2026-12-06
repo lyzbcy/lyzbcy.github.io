@@ -18,7 +18,7 @@
       "currentStatus": "上班后训练频率和强度下降，训练前无补剂（肌酸/氮泵/咖啡均已停用）",
       "adjustmentNote": "训练状态比PR数据弱，推荐重量需适当下调"
     },
-    "muscle_groups_count": 23,
+    "muscle_groups_count": 17,
     "exercises_count": 204,
     "fun_fact": "相当于举起了 1.6 头蓝鲸 🐋"
   },
@@ -2206,20 +2206,20 @@
     {
       "group": "chest",
       "label": "胸",
-      "total_volume": 49077.5,
-      "percentage": 20.2
+      "total_volume": 49857.5,
+      "percentage": 20.5
     },
     {
       "group": "quads",
       "label": "股四头肌",
-      "total_volume": 31406.0,
-      "percentage": 12.8
+      "total_volume": 32206.0,
+      "percentage": 13.1
     },
     {
       "group": "glutes",
       "label": "臀",
-      "total_volume": 19465.0,
-      "percentage": 7.9
+      "total_volume": 19825.0,
+      "percentage": 8.1
     },
     {
       "group": "mid_back",
@@ -2230,20 +2230,20 @@
     {
       "group": "back",
       "label": "背",
-      "total_volume": 16864.0,
+      "total_volume": 16984.0,
       "percentage": 6.9
+    },
+    {
+      "group": "lats",
+      "label": "背阔",
+      "total_volume": 15445.0,
+      "percentage": 6.3
     },
     {
       "group": "lateral_delt",
       "label": "肩中束",
       "total_volume": 15391.7,
       "percentage": 6.3
-    },
-    {
-      "group": "lats",
-      "label": "背阔",
-      "total_volume": 14965.0,
-      "percentage": 6.1
     },
     {
       "group": "hamstrings",
@@ -2260,8 +2260,8 @@
     {
       "group": "shoulders",
       "label": "肩前束",
-      "total_volume": 11785.5,
-      "percentage": 4.8
+      "total_volume": 12085.5,
+      "percentage": 4.9
     },
     {
       "group": "biceps",
@@ -2278,8 +2278,8 @@
     {
       "group": "rear_delt",
       "label": "肩后束",
-      "total_volume": 7975.2,
-      "percentage": 3.3
+      "total_volume": 8455.2,
+      "percentage": 3.4
     },
     {
       "group": "unknown",
@@ -2304,42 +2304,6 @@
       "label": "上胸",
       "total_volume": 1423.0,
       "percentage": 0.6
-    },
-    {
-      "group": "腿",
-      "label": "腿",
-      "total_volume": 800.0,
-      "percentage": 0.3
-    },
-    {
-      "group": "肩",
-      "label": "肩",
-      "total_volume": 780.0,
-      "percentage": 0.3
-    },
-    {
-      "group": "胸",
-      "label": "胸",
-      "total_volume": 780.0,
-      "percentage": 0.3
-    },
-    {
-      "group": "背",
-      "label": "背",
-      "total_volume": 600.0,
-      "percentage": 0.2
-    },
-    {
-      "group": "臀",
-      "label": "臀",
-      "total_volume": 360.0,
-      "percentage": 0.1
-    },
-    {
-      "group": "腹肌",
-      "label": "腹肌",
-      "total_volume": 0.0,
-      "percentage": 0.0
     }
   ],
   "volume_trend": [
@@ -4562,9 +4526,9 @@
     }
   ],
   "nutrition_link": {
-    "avg_calories": 1744,
-    "avg_protein": 119,
-    "days": 2,
+    "avg_calories": 1875,
+    "avg_protein": 102,
+    "days": 5,
     "targets": {
       "calories": 1800,
       "protein": 150
@@ -4579,6 +4543,21 @@
         "date": "2026-12-01",
         "calories": 1791,
         "protein": 112
+      },
+      {
+        "date": "2026-12-02",
+        "calories": 1885,
+        "protein": 95
+      },
+      {
+        "date": "2026-12-03",
+        "calories": 1694,
+        "protein": 73
+      },
+      {
+        "date": "2026-12-04",
+        "calories": 2307,
+        "protein": 106
       }
     ]
   },

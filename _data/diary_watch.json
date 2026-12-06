@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-12-04",
+    "steps": null,
+    "exercise_minutes": null,
+    "sleep_minutes": null,
+    "sleep_score": 98,
+    "strength_minutes": null
+  },
+  {
+    "date": "2026-12-03",
+    "steps": null,
+    "exercise_minutes": null,
+    "sleep_minutes": null,
+    "sleep_score": 90,
+    "strength_minutes": null
+  },
+  {
+    "date": "2026-12-02",
+    "steps": null,
+    "exercise_minutes": 21,
+    "sleep_minutes": 410,
+    "sleep_score": 94,
+    "strength_minutes": 21
+  },
+  {
     "date": "2026-12-01",
     "steps": 4322,
     "exercise_minutes": 20,
