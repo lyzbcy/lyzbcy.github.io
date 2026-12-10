@@ -1,5 +1,45 @@
 [
   {
+    "date": "2026-12-09",
+    "steps": null,
+    "exercise_minutes": null,
+    "sleep_minutes": 373,
+    "sleep_score": 80,
+    "strength_minutes": null
+  },
+  {
+    "date": "2026-12-08",
+    "steps": null,
+    "exercise_minutes": null,
+    "sleep_minutes": 374,
+    "sleep_score": 79,
+    "strength_minutes": null
+  },
+  {
+    "date": "2026-12-07",
+    "steps": null,
+    "exercise_minutes": null,
+    "sleep_minutes": 428,
+    "sleep_score": 90,
+    "strength_minutes": null
+  },
+  {
+    "date": "2026-12-06",
+    "steps": null,
+    "exercise_minutes": 119,
+    "sleep_minutes": 394,
+    "sleep_score": 78,
+    "strength_minutes": 119
+  },
+  {
+    "date": "2026-12-05",
+    "steps": null,
+    "exercise_minutes": null,
+    "sleep_minutes": 445,
+    "sleep_score": 93,
+    "strength_minutes": null
+  },
+  {
     "date": "2026-12-04",
     "steps": null,
     "exercise_minutes": null,

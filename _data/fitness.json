@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T13:30:09+08:00",
+  "generated_at": "2026-12-09",
   "overview": {
     "total_sessions": 67,
     "total_sessions_recent_4w": 11,
@@ -4547,28 +4547,43 @@
     }
   ],
   "nutrition_link": {
-    "avg_calories": 1962,
-    "avg_protein": 91,
-    "days": 3,
+    "avg_calories": 1807,
+    "avg_protein": 87,
+    "days": 6,
     "targets": {
       "calories": 1800,
       "protein": 150
     },
     "recent": [
       {
-        "date": "2026-12-02",
-        "calories": 1885,
-        "protein": 95
-      },
-      {
-        "date": "2026-12-03",
-        "calories": 1694,
-        "protein": 73
-      },
-      {
         "date": "2026-12-04",
         "calories": 2307,
         "protein": 106
+      },
+      {
+        "date": "2026-12-05",
+        "calories": 1548,
+        "protein": 42
+      },
+      {
+        "date": "2026-12-06",
+        "calories": 1755,
+        "protein": 90
+      },
+      {
+        "date": "2026-12-07",
+        "calories": 1955,
+        "protein": 106
+      },
+      {
+        "date": "2026-12-08",
+        "calories": 1554,
+        "protein": 89
+      },
+      {
+        "date": "2026-12-09",
+        "calories": 1724,
+        "protein": 87
       }
     ]
   },
