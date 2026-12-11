@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-09",
+  "generated_at": "2026-12-11T13:20:26+08:00",
   "overview": {
-    "total_sessions": 67,
+    "total_sessions": 68,
     "total_sessions_recent_4w": 11,
     "avg_sessions_per_week": 2.5,
-    "total_sets": 708,
-    "total_volume": 245421.6,
+    "total_sets": 714,
+    "total_volume": 245557.7,
     "date_range": {
       "first": "2026-05-31",
-      "last": "2026-12-08"
+      "last": "2026-12-11"
     },
     "preferences": {
       "warmupSets": 2,
@@ -23,6 +23,21 @@
     "fun_fact": "相当于举起了 1.6 头蓝鲸 🐋"
   },
   "sessions": [
+    {
+      "date": "2026-12-11",
+      "split": "pull",
+      "split_label": "拉日",
+      "total_sets": 6,
+      "total_volume": 136.1,
+      "exercises": [
+        "哑铃飞鸟（肩中束）",
+        "绳索下压",
+        "自重引体向上",
+        "高位下拉"
+      ],
+      "duration_min": 15,
+      "note": ""
+    },
     {
       "date": "2026-12-08",
       "split": "pull",
@@ -2250,7 +2265,7 @@
     {
       "group": "lateral_delt",
       "label": "肩中束",
-      "total_volume": 15663.9,
+      "total_volume": 15799.9,
       "percentage": 6.4
     },
     {
@@ -2498,8 +2513,8 @@
     },
     {
       "week": "2026-W50",
-      "volume": 272.2,
-      "sessions": 5,
+      "volume": 408.2,
+      "sessions": 11,
       "is_current": true,
       "is_latest": true
     }
@@ -2516,6 +2531,16 @@
       "total_volume": 10665.0
     },
     {
+      "name": "自重引体向上",
+      "total_sets": 23,
+      "max_weight": 74.61,
+      "max_reps": 10.0,
+      "last_date": "2026-12-11",
+      "last_weight": 0,
+      "last_reps": 8.0,
+      "total_volume": 1119.2
+    },
+    {
       "name": "坐姿器械推肩",
       "total_sets": 21,
       "max_weight": 45,
@@ -2524,16 +2549,6 @@
       "last_weight": 30.0,
       "last_reps": 10.0,
       "total_volume": 4763.5
-    },
-    {
-      "name": "自重引体向上",
-      "total_sets": 20,
-      "max_weight": 74.61,
-      "max_reps": 10.0,
-      "last_date": "2026-12-08",
-      "last_weight": 0,
-      "last_reps": 8.0,
-      "total_volume": 1119.2
     },
     {
       "name": "坐姿腿弯举",
@@ -2676,6 +2691,16 @@
       "total_volume": 5750.0
     },
     {
+      "name": "高位下拉",
+      "total_sets": 9,
+      "max_weight": 75,
+      "max_reps": 15,
+      "last_date": "2026-12-11",
+      "last_weight": 0,
+      "last_reps": 15.0,
+      "total_volume": 4595.5
+    },
+    {
       "name": "坐姿推胸",
       "total_sets": 9,
       "max_weight": 60,
@@ -2684,6 +2709,16 @@
       "last_weight": 60,
       "last_reps": 6,
       "total_volume": 2885.0
+    },
+    {
+      "name": "哑铃飞鸟（肩中束）",
+      "total_sets": 9,
+      "max_weight": 22.6796185,
+      "max_reps": 17,
+      "last_date": "2026-12-11",
+      "last_weight": 11.33980925,
+      "last_reps": 12.0,
+      "total_volume": 1882.2
     },
     {
       "name": "坐姿髋外展",
@@ -2696,16 +2731,6 @@
       "total_volume": 3310.0
     },
     {
-      "name": "高位下拉",
-      "total_sets": 8,
-      "max_weight": 75,
-      "max_reps": 15,
-      "last_date": "2026-12-06",
-      "last_weight": 40.0,
-      "last_reps": 12.0,
-      "total_volume": 4595.5
-    },
-    {
       "name": "哑铃弯举",
       "total_sets": 8,
       "max_weight": 12.5,
@@ -2714,16 +2739,6 @@
       "last_weight": 12.5,
       "last_reps": 20,
       "total_volume": 690.0
-    },
-    {
-      "name": "哑铃飞鸟（肩中束）",
-      "total_sets": 8,
-      "max_weight": 22.6796185,
-      "max_reps": 17,
-      "last_date": "2026-12-08",
-      "last_weight": 11.33980925,
-      "last_reps": 12.0,
-      "total_volume": 1746.1
     },
     {
       "name": "罗马椅侧腹",
@@ -2816,6 +2831,16 @@
       "total_volume": 596.9
     },
     {
+      "name": "绳索下压",
+      "total_sets": 6,
+      "max_weight": 55,
+      "max_reps": 12,
+      "last_date": "2026-12-11",
+      "last_weight": 0,
+      "last_reps": 9.0,
+      "total_volume": 1095.0
+    },
+    {
       "name": "辅助引体向上",
       "total_sets": 6,
       "max_weight": 55.0,
@@ -2864,16 +2889,6 @@
       "last_weight": 82,
       "last_reps": 15,
       "total_volume": 3735.0
-    },
-    {
-      "name": "绳索下压",
-      "total_sets": 5,
-      "max_weight": 55,
-      "max_reps": 12,
-      "last_date": "2026-12-08",
-      "last_weight": 0,
-      "last_reps": 12.0,
-      "total_volume": 1095.0
     },
     {
       "name": "龙门架绳索二头弯举",
@@ -4547,19 +4562,14 @@
     }
   ],
   "nutrition_link": {
-    "avg_calories": 1807,
-    "avg_protein": 87,
-    "days": 6,
+    "avg_calories": 1707,
+    "avg_protein": 83,
+    "days": 5,
     "targets": {
       "calories": 1800,
       "protein": 150
     },
     "recent": [
-      {
-        "date": "2026-12-04",
-        "calories": 2307,
-        "protein": 106
-      },
       {
         "date": "2026-12-05",
         "calories": 1548,
