@@ -1,0 +1,87 @@
+---
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>捞鱼的个人主页 · 捞鱼工作室、软件中心与笔记{% if paginator.page > 1 %} · 第 {{ paginator.page }} 页{% endif %}</title>
+<meta name="description" content="我是捞鱼（lyzbcy），捞鱼工作室的独立开发者。在这里下载捞鱼软件中心，逛捞鱼星球，读我的开发笔记、健身记录和美食排名。">
+<link rel="canonical" href="https://lyzbcy.github.io{{ page.url | replace: 'index.html','' }}">
+<link rel="icon" href="/assets/portal/celebrate.webp">
+<meta name="theme-color" content="#0b0c1e">
+<meta property="og:title" content="捞鱼的个人主页 · 捞鱼工作室">
+<meta property="og:image" content="https://lyzbcy.github.io/assets/portal/celebrate.webp">
+<link rel="alternate" type="application/atom+xml" title="捞鱼的笔记" href="/feed.xml">
+<link rel="stylesheet" href="/assets/portal/home.css?v={{ site.time | date: '%s' }}">
+<script defer src="/assets/portal/home.js?v={{ site.time | date: '%s' }}"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"捞鱼","alternateName":"lyzbcy","url":"https://lyzbcy.github.io/","sameAs":["https://github.com/lyzbcy","https://space.bilibili.com/523537443"],"worksFor":{"@type":"Organization","name":"捞鱼工作室","url":"https://lyzbcy.github.io/corporate-website/"}}}
+</script>
+</head>
+<body>
+{% assign catalog = site.data.software %}
+<header class="wrap">
+ <a class="brand" href="/"><img src="/assets/portal/celebrate.webp" alt="">捞鱼的主页</a>
+ <nav aria-label="主导航"><a href="/software/">软件中心</a><a href="/corporate-website/">工作室</a><a href="/world/">捞鱼星球</a><a href="#notes">笔记</a><a href="/about/">关于我</a></nav>
+ <button id="find" aria-label="搜索软件和笔记"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span>搜索软件和笔记</span><kbd>/</kbd></button>
+ <a class="github" href="https://github.com/lyzbcy" aria-label="GitHub"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.16-.89-1.16-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.72 1.23 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.13 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.93.08 2.13.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.54.74.54 1.5v2.22c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>
+</header>
+<main class="wrap">
+ <div class="intro">
+  <section class="hero panel">
+   <div class="art" aria-hidden="true"><b></b><img class="boy" src="/assets/portal/celebrate.webp" alt=""><img class="girl" src="/assets/portal/cheer.webp" alt=""><i>✦</i><i>✦</i></div>
+   <div class="copy">
+    <div class="label">LYZBCY &nbsp; / &nbsp; INDEPENDENT DEVELOPER</div>
+    <h1>你好，我是<em>捞鱼</em></h1>
+    <p>我在捞鱼工作室做软件，<br>也写开发笔记、记训练日志，给吃过的泡面排名。</p>
+    <div class="actions"><a class="cta" href="{{ catalog.center.downloadUrl }}"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>下载软件中心</a><a href="/corporate-website/">捞鱼工作室 ↗</a></div>
+   </div>
+  </section>
+  <a class="planet panel" href="/world/">
+   <div class="label">3D WORLD</div>
+   <img class="orb" src="/assets/portal/orbit.svg" alt="">
+   <div class="landing"><h2>捞鱼星球</h2><span>在 3D 世界里逛我的博客</span></div><b aria-hidden="true">↗</b>
+  </a>
+ </div>
+ <section id="tools">
+  <div class="row"><h2><img src="/assets/portal/peek.webp" alt="">捞鱼软件中心</h2><a href="https://lyzbcy.top/">全部工具 ↗</a></div>
+  <div class="tools">
+  {% assign picks = 'airpods-buddy,xuhuohua,laoyu-sync,laoyu-usage-sprite,laoyu-video-quality,handdrawn-kline' | split: ',' %}
+  {% assign blurbs = '连接耳机，查看电量|管理抖音火花|多设备同步文件|查看 AI 剩余额度|复盘短视频表现|画行情，让 AI 交易' | split: '|' %}
+  {% for key in picks %}
+   {% assign tool = catalog.products | where: 'id', key | first %}
+   {% if tool %}<a class="tool panel" href="{{ tool.siteUrl }}"><img src="/assets/portal/{{ key }}.webp" alt=""><b>{% if key == 'handdrawn-kline' %}手绘 K 线{% else %}{{ tool.name }}{% endif %}</b><small>{{ blurbs[forloop.index0] }}</small></a>{% endif %}
+  {% endfor %}
+  </div>
+ </section>
+ <div class="columns">
+  <section id="notes">
+   <div class="row"><h2><img src="/assets/portal/desk.webp" alt="">捞鱼的笔记</h2>
+    <select id="sort" aria-label="笔记排序"><option value="updated">最近更新</option><option value="published">最近发布</option></select>
+   </div>
+   <div class="panel list" id="list" data-page="{{ paginator.page | default: 1 }}" data-size="{{ site.paginate }}">
+    {% for post in site.posts %}{% unless post.hidden %}
+    {% assign changed = post.last_modified_at | default: post.date %}
+    <a class="note" href="{{ post.url | escape }}" data-tags="{{ post.tags | join: ' ' | escape }}" data-updated="{{ changed | date: '%Y-%m-%d' }}" data-published="{{ post.date | date: '%Y-%m-%d' }}">
+      <span>{{ post.categories | first | default: '随笔' | escape }}</span><strong>{{ post.title | escape }}{% if post.encrypted %} · 已加密{% endif %}</strong><time>{{ changed | date: '%Y-%m-%d' }}</time>
+    </a>{% endunless %}{% endfor %}
+   </div>
+   <div class="pages"><button id="prev">← 上一页</button><span id="position" aria-live="polite"></span><button id="next">下一页 →</button><a href="/archives/">归档 ↗</a></div>
+  </section>
+  <aside>
+   <div class="row"><h2><img src="/assets/portal/lucky.webp" alt="">随便逛逛</h2></div>
+   <div class="panel shortcuts"><a href="/categories/">文章分类</a><a href="/tags/">标签索引</a><a href="/calendar/">捞鱼日历</a><a href="/ar/">AR 体验</a><a href="/aicoding/">AI Coding</a><a href="/corporate-website/projects/">作品档案</a></div>
+   <a class="panel guide" href="/software/"><img src="/assets/portal/hello.webp" alt=""><span>软件中心指南<small>Windows 和 macOS 下载说明</small></span>↗</a>
+  </aside>
+ </div>
+ {{ content }}
+</main>
+<footer class="wrap"><span>© {{ site.time | date: '%Y' }} 捞鱼 · lyzbcy</span><a href="https://space.bilibili.com/523537443">哔哩哔哩</a><a href="/feed.xml">RSS</a><a href="/about/">联系我</a></footer>
+<dialog id="search" aria-label="搜索"><form method="dialog"><input type="search" id="query" placeholder="输入软件名、用途、文章或标签" aria-label="搜索词" autofocus><button>关闭</button></form>
+ <div id="results" aria-live="polite">
+ {% for tool in catalog.products %}<a href="{{ tool.siteUrl }}" data-tags="{{ tool.summary | escape }} {{ tool.platform }}">{{ tool.name }}<small>{{ tool.category }}</small></a>{% endfor %}
+ </div><p hidden id="empty">没找到匹配项，试试“火花”或“健身”。</p>
+</dialog>
+</body>
+</html>

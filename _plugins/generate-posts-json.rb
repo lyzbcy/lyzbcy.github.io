@@ -5,11 +5,14 @@
 Jekyll::Hooks.register :site, :post_write do |site|
   require 'json'
 
-  posts_data = site.posts.docs.map do |post|
+  posts_data = site.posts.docs.reject do |post|
+    post.data['hidden'] || post.data['encrypted'] || post.data['published'] == false
+  end.map do |post|
     {
       title: post.data['title'] || post.basename_without_ext,
       category: (post.data['categories'] || []).first || '未分类',
       date: post.date.strftime('%Y-%m-%d'),
+      updated: (post.data['last_modified_at'] || post.date).to_s[0, 10],
       url: post.url
     }
   end

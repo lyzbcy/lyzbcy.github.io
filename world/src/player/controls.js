@@ -116,7 +116,7 @@ export class PlayerControls {
    * outside one (e.g. after Esc) it falls back to waiting for the next click.
    */
   requestLock() {
-    if (this._anyOverlayOpen()) return;
+    if (this._anyOverlayOpen() || matchMedia('(pointer:coarse)').matches) return;
     if (document.pointerLockElement === this.domElement) return;
     try {
       const p = this.domElement.requestPointerLock();
@@ -149,7 +149,8 @@ export class PlayerControls {
       e.preventDefault();
       if (!this.joystickActive) return;
 
-      const touch = e.touches[0];
+      const touch = e.targetTouches[0];
+      if (!touch) return;
       let dx = touch.clientX - joystickCenter.x;
       let dy = touch.clientY - joystickCenter.y;
 
@@ -163,30 +164,36 @@ export class PlayerControls {
       this.joystickDirection = { x: dx / maxDist, y: dy / maxDist };
     }, { passive: false });
 
-    zone.addEventListener('touchend', () => {
+    const stopMoving = () => {
       this.joystickActive = false;
       this.joystickDirection = { x: 0, y: 0 };
       thumb.style.transform = 'translate(-50%, -50%)';
+    };
+    zone.addEventListener('touchend', stopMoving);
+    zone.addEventListener('touchcancel', stopMoving);
+    window.addEventListener('blur', () => {
+      stopMoving();
+      for (const key in this.keys) this.keys[key] = false;
     });
 
     // Touch look (right side of screen)
     let lastTouch = null;
     this.domElement.addEventListener('touchstart', (e) => {
       if (e.target.closest('#joystick-zone') || e.target.closest('#dialog-overlay')) return;
-      if (e.touches.length === 1) {
-        lastTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      if (e.targetTouches.length === 1) {
+        lastTouch = { x: e.targetTouches[0].clientX, y: e.targetTouches[0].clientY };
       }
     }, { passive: true });
 
     this.domElement.addEventListener('touchmove', (e) => {
       if (e.target.closest('#joystick-zone') || e.target.closest('#dialog-overlay')) return;
-      if (lastTouch && e.touches.length === 1) {
-        const dx = e.touches[0].clientX - lastTouch.x;
-        const dy = e.touches[0].clientY - lastTouch.y;
+      if (lastTouch && e.targetTouches.length === 1) {
+        const dx = e.targetTouches[0].clientX - lastTouch.x;
+        const dy = e.targetTouches[0].clientY - lastTouch.y;
         this.yaw -= dx * 0.004;
         this.pitch -= dy * 0.004;
         this.pitch = Math.max(-Math.PI / 3, Math.min(Math.PI / 3, this.pitch));
-        lastTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        lastTouch = { x: e.targetTouches[0].clientX, y: e.targetTouches[0].clientY };
       }
     }, { passive: true });
 
@@ -259,7 +266,7 @@ export class PlayerControls {
     const lookDir = fwd2.clone().applyAxisAngle(right2, this.pitch);
     const lookTarget = this.position.clone().add(lookDir);
 
-    this.camera.lookAt(lookTarget);
     this.camera.up.copy(normalAtPlayer);
+    this.camera.lookAt(lookTarget);
   }
 }

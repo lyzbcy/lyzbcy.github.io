@@ -19,22 +19,22 @@ export class InteractionManager {
   }
 
   _init() {
-    // Click to interact
-    this.domElement.addEventListener('click', () => {
-      this._checkInteraction();
-    });
-
-    // Touch tap to interact
-    this.domElement.addEventListener('touchend', (e) => {
-      if (e.target.closest('#joystick-zone') || e.target.closest('#dialog-overlay')) return;
-      if (e.changedTouches.length === 1) {
-        this._checkInteraction();
-      }
+    // A tap uses the touch position. Ignore drags and synthetic clicks.
+    let start;
+    this.domElement.addEventListener('pointerdown', e => { start = e; });
+    this.domElement.addEventListener('pointerup', e => {
+      if (this.dialog.isOpen || !start || e.pointerId !== start.pointerId) return;
+      const locked = document.pointerLockElement === this.domElement;
+      if (!locked && Math.hypot(e.clientX-start.clientX, e.clientY-start.clientY)>9) return;
+      const point = locked ? new THREE.Vector2() :
+        new THREE.Vector2(2*e.clientX/innerWidth-1, 1-2*e.clientY/innerHeight);
+      this._checkInteraction(point);
+      start = null;
     });
   }
 
-  _checkInteraction() {
-    this.raycaster.setFromCamera(new THREE.Vector2(0, 0), this.camera);
+  _checkInteraction(point) {
+    this.raycaster.setFromCamera(point, this.camera);
     const intersects = this._getIntersections();
 
     if (intersects.length > 0) {

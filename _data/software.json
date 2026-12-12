@@ -1,0 +1,271 @@
+{
+  "source": "捞鱼软件中心公开产品目录",
+  "updated": "2026-12-13",
+  "center": {
+    "downloadUrl": "https://lyzbcy.top/#download/launcher",
+    "releaseUrl": "https://github.com/lyzbcy/laoyu-software-center-downloads/releases/latest"
+  },
+  "products": [
+    {
+      "id": "laoyu-code-equity",
+      "name": "捞鱼代码平权",
+      "summary": "用中文积木阅读和修改已有源码，沿着关系图追到定义和跨文件调用。",
+      "category": "开发工具",
+      "kind": "desktop",
+      "stage": "正式版",
+      "siteUrl": "https://github.com/lyzbcy/laoyu-code-equity",
+      "platform": "Windows / macOS",
+      "iconImage": "assets/img/software-center/laoyu-code-equity.png"
+    },
+    {
+      "id": "laoyu-video-quality",
+      "name": "捞鱼视频质量分析",
+      "summary": "导入自己的作品快照，查看留存、收藏与涨粉，用 Agent 生成带证据的创作报告。",
+      "category": "桌面效率",
+      "kind": "desktop",
+      "stage": "正式版",
+      "siteUrl": "https://lyzbcy.top/#project/laoyu-video-quality",
+      "platform": "Windows",
+      "iconImage": "assets/img/software-center/laoyu-video-quality.png"
+    },
+    {
+      "id": "laoyu-usage-sprite",
+      "name": "捞鱼用量精灵",
+      "summary": "Grok 与 Codex 双圆球悬浮用量组件，随时查看剩余额度与重置时间。",
+      "category": "桌面效率",
+      "kind": "desktop",
+      "stage": "正式版",
+      "siteUrl": "https://lyzbcy.top/#project/laoyu-usage-sprite",
+      "platform": "Windows / macOS",
+      "iconImage": "assets/img/software-center/laoyu-usage-sprite.png"
+    },
+    {
+      "id": "laoyu-whale-deployer",
+      "name": "大肥鲸宠物助手",
+      "summary": "会聊天、记偏好、学习技能的桌面 QQ 宠物，支持 Codex CLI/API；当前 QQ 组件限非商业使用。",
+      "category": "学习与趣味",
+      "kind": "desktop",
+      "stage": "正式版",
+      "siteUrl": "https://lyzbcy.top/#project/laoyu-whale-deployer",
+      "platform": "Windows / macOS",
+      "iconImage": "assets/img/software-center/laoyu-whale-deployer.png"
+    },
+    {
+      "id": "airpods-buddy",
+      "name": "AirPods 小助手",
+      "summary": "在 Windows 上快捷连接和管理 AirPods。",
+      "category": "桌面效率",
+      "kind": "desktop",
+      "stage": "正式版",
+      "siteUrl": "https://lyzbcy.top/#project/airpods-buddy",
+      "platform": "Windows",
+      "iconImage": "assets/img/software-center/airpods-buddy.png"
+    },
+    {
+      "id": "local-run-frontend",
+      "name": "本地运行前端项目",
+      "summary": "集中管理并一键启动本机前端项目。",
+      "category": "开发工具",
+      "kind": "desktop",
+      "stage": "正式版",
+      "siteUrl": "https://lyzbcy.top/#project/local-run-frontend",
+      "platform": "Windows / macOS",
+      "iconImage": "assets/img/software-center/local-run-frontend.png"
+    },
+    {
+      "id": "laoyu-live-desk",
+      "name": "捞鱼直播管家",
+      "summary": "编排直播画面，管理弹幕、人数和待谢礼物，在同一个工作台准备节目。",
+      "category": "内容创作",
+      "kind": "desktop",
+      "stage": "公开预览",
+      "siteUrl": "https://lyzbcy.top/#project/laoyu-live-desk",
+      "platform": "Windows",
+      "iconImage": "assets/img/software-center/laoyu-live-desk.png"
+    },
+    {
+      "id": "xuhuohua",
+      "name": "捞鱼火花管家",
+      "summary": "集中管理续火花任务，让日常互动更轻松。",
+      "category": "桌面效率",
+      "kind": "desktop",
+      "stage": "正式版",
+      "siteUrl": "https://lyzbcy.top/#project/xuhuohua",
+      "platform": "Windows",
+      "iconImage": "assets/img/software-center/xuhuohua.png"
+    },
+    {
+      "id": "sticker-maker",
+      "name": "表情包一键制作",
+      "summary": "把图片变成表情包，让创作、排版和导出更简单。",
+      "category": "内容创作",
+      "kind": "desktop",
+      "stage": "正式版",
+      "siteUrl": "https://lyzbcy.top/#project/sticker-maker",
+      "platform": "Windows / macOS",
+      "iconImage": "assets/img/software-center/sticker-maker.png"
+    },
+    {
+      "id": "yijian-toudi",
+      "name": "一键投递",
+      "summary": "本地求职工作台；Windows 版仍处于测试阶段。",
+      "category": "桌面效率",
+      "kind": "desktop",
+      "stage": "测试版",
+      "siteUrl": "https://lyzbcy.top/#project/yijian-toudi",
+      "platform": "Windows",
+      "iconImage": "assets/img/software-center/yijian-toudi.png"
+    },
+    {
+      "id": "laoyu-tagger",
+      "name": "捞鱼打标工具",
+      "summary": "BGM 与音效素材整理工具；解压后按指南运行 .bat，需 Node.js。",
+      "category": "内容创作",
+      "kind": "desktop",
+      "stage": "正式版",
+      "siteUrl": "https://lyzbcy.top/#project/laoyu-tagger",
+      "platform": "Windows",
+      "iconImage": "assets/img/software-center/laoyu-tagger.png"
+    },
+    {
+      "id": "miaomiao-tools",
+      "name": "捞鱼妙妙工具合集",
+      "summary": "查看已发布的 Agent Skills 与使用说明。",
+      "category": "AI Skills",
+      "kind": "skill",
+      "stage": "使用指南",
+      "siteUrl": "https://lyzbcy.github.io/laoyu-miaomiao-tools/",
+      "platform": "Agent Skill"
+    },
+    {
+      "id": "experiment-report",
+      "name": "实验报告助手",
+      "summary": "自动生成实验报告与可视化展示。",
+      "category": "AI Skills",
+      "kind": "skill",
+      "stage": "可安装 Skill",
+      "siteUrl": "https://lyzbcy.top/#project/experiment-report",
+      "platform": "Agent Skill"
+    },
+    {
+      "id": "fanqie-publisher",
+      "name": "小说与脚本创作",
+      "summary": "从灵感到正文，查看创作与发布工作流。",
+      "category": "AI Skills",
+      "kind": "skill",
+      "stage": "可安装 Skill",
+      "siteUrl": "https://lyzbcy.top/#project/fanqie-publisher",
+      "platform": "Agent Skill"
+    },
+    {
+      "id": "general-knowledge",
+      "name": "通识知识地图",
+      "summary": "按主题探索知识，建立自己的理解框架。",
+      "category": "学习与趣味",
+      "kind": "web",
+      "stage": "在线体验",
+      "siteUrl": "https://lyzbcy.github.io/general-knowledge/",
+      "platform": "网页",
+      "iconImage": "assets/img/software-center/general-knowledge.png"
+    },
+    {
+      "id": "os-study",
+      "name": "操作系统学习",
+      "summary": "梳理操作系统重点，辅助课程学习与复习。",
+      "category": "学习与趣味",
+      "kind": "web",
+      "stage": "在线体验",
+      "siteUrl": "https://lyzbcy.github.io/os-study/",
+      "platform": "网页",
+      "iconImage": "assets/img/software-center/os-study.png"
+    },
+    {
+      "id": "gaokao-time-machine",
+      "name": "高考时光机",
+      "summary": "回到那年高考，体验一段校园时光。",
+      "category": "学习与趣味",
+      "kind": "web",
+      "stage": "在线体验",
+      "siteUrl": "https://lyzbcy.github.io/gaokao-time-machine/#/",
+      "platform": "网页",
+      "iconImage": "assets/img/software-center/gaokao-time-machine.png"
+    },
+    {
+      "id": "jiahao-test",
+      "name": "嘉豪值测试",
+      "summary": "一个轻松有趣的在线小测试。",
+      "category": "学习与趣味",
+      "kind": "web",
+      "stage": "在线体验",
+      "siteUrl": "https://lyzbcy.github.io/jiahao-test/",
+      "platform": "网页",
+      "iconImage": "assets/img/software-center/jiahao-test.png"
+    },
+    {
+      "id": "laoyu-sync",
+      "name": "捞鱼文件夹同步",
+      "summary": "中文引导电脑间同步文件，桌面小鱼实时展示状态。",
+      "category": "桌面效率",
+      "kind": "desktop",
+      "stage": "正式版",
+      "siteUrl": "https://lyzbcy.top/#project/laoyu-sync",
+      "platform": "Windows / macOS",
+      "iconImage": "assets/img/software-center/laoyu-sync.png"
+    },
+    {
+      "id": "laoyu-screen-switch",
+      "name": "捞鱼屏幕开关",
+      "summary": "自定义快捷键关屏与亮屏；系统待机、黑屏遮罩和双击 BAT，电脑继续运行。",
+      "category": "桌面效率",
+      "kind": "desktop",
+      "stage": "正式版",
+      "siteUrl": "https://lyzbcy.top/#project/laoyu-screen-switch",
+      "platform": "Windows / macOS",
+      "iconImage": "assets/img/software-center/laoyu-screen-switch.png"
+    },
+    {
+      "id": "paid-to-watch",
+      "name": "捞鱼桌脚看电视",
+      "summary": "在捞鱼软件推荐卡片中播放本地视频或网页，老板键遮挡并静音。",
+      "category": "桌面效率",
+      "kind": "desktop",
+      "stage": "正式版",
+      "siteUrl": "https://lyzbcy.top/#project/laoyu-desk-tv",
+      "platform": "Windows / macOS",
+      "iconImage": "assets/img/software-center/paid-to-watch.png"
+    },
+    {
+      "id": "nettools",
+      "name": "捞鱼的网络工具",
+      "summary": "检查网络、按故障修复，并按所选间隔保活。",
+      "category": "开发工具",
+      "kind": "desktop",
+      "stage": "正式版",
+      "siteUrl": "https://lyzbcy.top/#project/nettools",
+      "platform": "Windows / macOS",
+      "iconImage": "assets/img/software-center/nettools.png"
+    },
+    {
+      "id": "laoyu-disk-cleaner",
+      "name": "捞鱼C盘清理大师",
+      "summary": "查看真实磁盘占用，审查当前用户缓存后再决定是否清理。",
+      "category": "桌面效率",
+      "kind": "desktop",
+      "stage": "正式版",
+      "siteUrl": "https://github.com/lyzbcy/laoyu-disk-cleaner-downloads/releases",
+      "platform": "Windows / macOS",
+      "iconImage": "assets/img/software-center/laoyu-disk-cleaner.png"
+    },
+    {
+      "id": "handdrawn-kline",
+      "name": "我手绘K线，AI急哭了",
+      "summary": "手绘行情逗逗你的 Agent，看它在积木小镇交易、生活，挑战全款买房。",
+      "category": "学习与趣味",
+      "kind": "desktop",
+      "stage": "正式版",
+      "siteUrl": "https://lyzbcy.top/#project/handdrawn-kline",
+      "platform": "Windows / macOS",
+      "iconImage": "assets/img/software-center/handdrawn-kline.png"
+    }
+  ]
+}

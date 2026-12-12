@@ -11,7 +11,7 @@ import path from 'path';
  * - Avoids the SPA fallback (index.html) swallowing these routes.
  */
 function serveSite() {
-  const siteRoot = path.resolve(__dirname, '..', '_site');
+  const siteRoot = path.resolve(import.meta.dirname, '..', '_site');
   const prefixes = ['/posts/', '/assets/', '/categories/', '/tags/', '/archives/', '/about/', '/calendar/'];
 
   return {

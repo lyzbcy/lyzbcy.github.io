@@ -16,7 +16,7 @@ const CATEGORY_SUMMARIES = {
 };
 
 function getPostDescription(post) {
-  return `${post.category || '未分类'} · ${post.date || '无日期'} · 打开原文继续阅读`;
+  return `${post.category || '未分类'} · ${post.platform || post.date || ''} · 打开原文继续阅读`;
 }
 
 export class NPCDialog {
@@ -55,7 +55,7 @@ export class NPCDialog {
       this.summaryEl.textContent = data.summary || '中心主塔会把这个世界里的文章重新编排成几条易于探索的内容路线。';
     }
 
-    this.metaCountEl.textContent = `${posts.length} Articles`;
+    this.metaCountEl.textContent = posts.length + (posts[0]?.external ? ' 个工具' : ' 篇笔记');
     this.articlesEl.innerHTML = '';
 
     if (posts.length > 0) {
@@ -68,7 +68,10 @@ export class NPCDialog {
         const desc = document.createElement('div');
 
         a.href = post.url || '#';
-        a.addEventListener('click', (e) => {
+        if (post.external) {
+          a.target = '_blank';
+          a.rel = 'noopener';
+        } else a.addEventListener('click', (e) => {
           e.preventDefault();
           if (this.articleViewer) {
             this.articleViewer.open(post);
@@ -80,7 +83,7 @@ export class NPCDialog {
         top.className = 'article-top';
         title.textContent = post.title;
         date.className = 'article-date';
-        date.textContent = post.date || '无日期';
+        date.textContent = post.platform || post.date || '';
         desc.className = 'article-desc';
         desc.textContent = post.description || getPostDescription(post);
 

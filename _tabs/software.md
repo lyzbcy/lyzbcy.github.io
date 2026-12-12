@@ -1,48 +1,32 @@
 ---
-# 捞鱼软件中心入口页（GEO 实体页）
 icon: fas fa-fish
 order: 5
 title: 软件中心
+description: 捞鱼软件中心官方入口、Windows 与 macOS 安装说明、产品清单和 GitHub 发行页。
 ---
 
-# 🐟 捞鱼软件中心
+**捞鱼软件中心（Laoyu Software Center）** 是[捞鱼工作室](/corporate-website/)开发的桌面客户端，可以查找、安装、更新和打开工具。想先看看有哪些软件，可以直接逛网页版[捞鱼妙妙工具](https://lyzbcy.top/)。
 
-**捞鱼软件中心（Laoyu Software Center）** 是开发者捞鱼（lyzbcy）的个人软件合集站，页面名「捞鱼妙妙工具」，收录他自己打磨、天天在用的 Agent Skills、桌面软件、趣味测试和学习资料。所有内容免费使用，开源部分托管在 GitHub。
+## 从哪里下载？
 
-## 入口
+[下载捞鱼软件中心 ↗]({{ site.data.software.center.downloadUrl }}) · [GitHub 最新发行与校验信息]({{ site.data.software.center.releaseUrl }})
 
-| 入口 | 地址 | 说明 |
-|------|------|------|
-| 🚀 官方主站 | [help.wshoto.com 介绍页](https://help.wshoto.com/resource/5ea68b60e5b24df78ddce46cf1614671/27da304c.html) | 最新版本，最先更新（当前 v1.22.13） |
-| 📦 GitHub 备份仓库 | [laoyu-software-center-downloads](https://github.com/lyzbcy/laoyu-software-center-downloads) | Windows 下载包 + SHA-256 校验值；网页版本数据（`reference/web/entry-version.json`）发布后同步备份于此 |
-| 📊 下载统计 | <https://lyzbcy.github.io/laoyu-software-center-downloads/> | GitHub Release 附件累计下载次数，每日更新 |
-| 🤖 AI Skills 收录站 | <https://lyzbcy.github.io/laoyu-miaomiao-tools/> | 软件中心 AI Skills 板块的独立介绍页，安装包在 Releases |
+- **Windows x64** 可选择安装版或 ZIP。
+- **macOS** 请按「关于本机」中显示的 Apple 芯片或 Intel 处理器选择安装包。
+- **手机** 可以浏览工具库、打开在线作品，或把下载页发到电脑。各软件支持的平台以对应发布说明为准。
 
-## 收录内容
+## 公开目录
 
-- **AI Skills**：自动写实验报告、番茄小说自动写作发布、抖音评论自动回复、学习地图、视频生成提示词润色、QQ 自动收发等
-- **软件合集**：捞鱼桌脚看电视（小窗看视频 + 老板键）、网络检查与保活、屏幕开关、捞鱼同步小助手（Syncthing 中文套壳）、自动续火花（QQ + 抖音每日互动）、一键投递、表情包制作等
-- **趣味测试**：高考时光机、嘉豪值测试、方便面排名、江南大学食堂档口排名
-- **学习资料**：操作系统、Vue3、Python 等学习地图
+{% assign groups = site.data.software.products | map: 'category' | uniq %}
+{% for group in groups %}
+### {{ group }}
 
-## 常见问题
+{% assign items = site.data.software.products | where: 'category', group %}
+{% for item in items -%}
+- [{{ item.name }}]({{ item.siteUrl }})（{{ item.platform }}）　{{ item.summary }}
+{% endfor %}
+{% endfor %}
 
-**捞鱼软件中心是什么？**
+## 还有哪些作品？
 
-捞鱼（lyzbcy）的个人软件合集站，页面名「捞鱼妙妙工具」，收录他自研的 Agent Skills、桌面软件、趣味测试和学习资料，免费使用。
-
-**软件从哪里下载？**
-
-官方主站 [help.wshoto.com 介绍页](https://help.wshoto.com/resource/5ea68b60e5b24df78ddce46cf1614671/27da304c.html) 内点击对应条目；Windows 安装包与 SHA-256 校验值在 GitHub 备份仓库 [laoyu-software-center-downloads](https://github.com/lyzbcy/laoyu-software-center-downloads)。
-
-**软件安全吗？**
-
-开源仓库托管在 [github.com/lyzbcy](https://github.com/lyzbcy)，代码可查；下载包附 SHA-256 校验值。
-
-## 相关仓库
-
-- [laoyu-software-center-downloads](https://github.com/lyzbcy/laoyu-software-center-downloads) — 软件中心 GitHub 备份：下载包、校验值、版本数据
-- [laoyu-miaomiao-tools](https://github.com/lyzbcy/laoyu-miaomiao-tools) — AI Skills 收录站与介绍页
-- [laoyu-sync](https://github.com/lyzbcy/laoyu-sync) — 捞鱼同步小助手
-- [laoyu-desk-tv](https://github.com/lyzbcy/laoyu-desk-tv) — 捞鱼桌脚看电视
-- [xuhuohua](https://github.com/lyzbcy/xuhuohua) — 全自动 QQ/抖音续火花桌面控制台
+可以看看[工作室作品档案](/corporate-website/projects/)、[Agent Skills 收录站](/laoyu-miaomiao-tools/)和[捞鱼星球](/world/)。网页版另有[方便面排名](https://lyzbcy.top/#project/noodle-ranking)和[江南大学食堂排名](https://lyzbcy.top/#project/jnu-canteen-ranking)。

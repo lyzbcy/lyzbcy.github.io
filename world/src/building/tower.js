@@ -6,7 +6,7 @@ import { placeOnSphere } from '../world/terrain.js';
  * A cylindrical ring of large vertical screens stacked in tiers,
  * forming a tower-like structure at the north pole.
  */
-export function createTower(noise2D, posts) {
+export function createTower(noise2D, posts, tools) {
   const group = new THREE.Group();
   group.name = 'tower';
   group.userData.screenFrames = [];
@@ -22,13 +22,13 @@ export function createTower(noise2D, posts) {
 
   const allPosts = posts;
   const latestPosts = [...allPosts].sort((a, b) => {
-    const da = new Date(a.date || '2025-01-01');
-    const db = new Date(b.date || '2025-01-01');
+    const da = new Date(a.updated || a.date || '2025-01-01');
+    const db = new Date(b.updated || b.date || '2025-01-01');
     return db - da;
   }).slice(0, 12);
 
   // Group latest posts by topic for different screen tiers
-  const techPosts = allPosts.filter(p => ['Unity开发', '工具', '学习', '微信小游戏'].includes(p.category));
+  const techPosts = allPosts.filter(p => ['Unity开发', '项目', '创作', '工具', '学习', '微信小游戏'].includes(p.category));
   const lifePosts = allPosts.filter(p => ['生活', '写作', '星星布丁', '美食', '旅游'].includes(p.category));
   const fitnessPosts = allPosts.filter(p => ['健身'].includes(p.category));
   // Screen tiers configuration: each tier is a ring of panels
@@ -42,7 +42,7 @@ export function createTower(noise2D, posts) {
       contentSets: [
         { label: '最新文章', summary: '按最近更新时间排列，适合第一次进入这个世界时快速浏览。', posts: latestPosts.slice(0, 4) },
         { label: '热门推荐', summary: '主观精选的高代表性内容，优先体现作者的气质和兴趣。', posts: latestPosts.slice(4, 8) },
-        { label: '必读精选', summary: '适合作为认识站点主人的第一批文章。', posts: latestPosts.slice(8, 12) },
+        { label: '捞鱼软件中心', summary: '从主塔直达工作室的工具库，点击条目查看介绍和支持平台。', posts: tools },
         { label: '健身指南', summary: '围绕训练与补剂经验的集中入口。', posts: fitnessPosts.slice(0, 4) },
         { label: '技术分享', summary: '偏开发、工具和实践方法的内容集合。', posts: techPosts.slice(0, 4) },
         { label: '生活随笔', summary: '更柔和、偏感受层面的文章。', posts: lifePosts.slice(0, 4) },
@@ -91,7 +91,7 @@ export function createTower(noise2D, posts) {
       panelWidth: 1.8,
       panelHeight: 1.8,
       contentSets: [
-        { label: '捞鱼的世界', summary: '从这里抬头，你能理解整个站点为何被做成一颗可以漫游的星球。', posts: allPosts },
+        { label: '捞鱼星球', summary: '从这里抬头，你能理解整个站点为何被做成一颗可以漫游的星球。', posts: allPosts },
         { label: '自由探索', summary: '如果你不想按顺序阅读，就随意走向任何一个节点。', posts: allPosts.slice(0, 4) },
         { label: '点击查看', summary: '主塔的屏幕会把复杂内容拆成更容易进入的入口。', posts: allPosts.slice(4, 8) },
         { label: '文章链接', summary: '所有屏幕都可以直接跳到原文继续深入。', posts: allPosts.slice(8, 12) },
@@ -150,13 +150,7 @@ export function createTower(noise2D, posts) {
 
       // Screen panel geometry — soft warm-backlit panel
       const screenGeo = new THREE.PlaneGeometry(tier.panelWidth, tier.panelHeight);
-      const screenMat = new THREE.MeshStandardMaterial({
-        map: texture,
-        emissive: 0xfff2dc,
-        emissiveIntensity: 0.28,
-        emissiveMap: texture,
-        roughness: 0.5
-      });
+      const screenMat = new THREE.MeshBasicMaterial({ map: texture, toneMapped:false });
 
       const screen = new THREE.Mesh(screenGeo, screenMat);
 
@@ -166,7 +160,7 @@ export function createTower(noise2D, posts) {
       screen.position.y = tier.height;
 
       // Rotate to face outward
-      screen.rotation.y = angle + Math.PI;
+      screen.rotation.y = Math.PI / 2 - angle;
 
       screen.userData = {
         type: 'screen',
@@ -362,6 +356,30 @@ function createScreenCanvas(label, posts) {
   canvas.height = 256;
   const ctx = canvas.getContext('2d');
 
+  if (posts[0]?.external) {
+    const bg = ctx.createLinearGradient(0,0,256,256);
+    bg.addColorStop(0,'#1a163d');
+    bg.addColorStop(1,'#663fb3');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0,0,256,256);
+    ctx.fillStyle = '#e5ff36';
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('///  LAOYU STUDIO',18,30);
+    ctx.font = 'bold 29px sans-serif';
+    ctx.fillStyle = '#fff';
+    ctx.fillText(label,18,78);
+    ctx.font = '17px sans-serif';
+    posts.slice(0,4).forEach((p,i) => ctx.fillText(p.title,18,114+i*25,221));
+    ctx.fillStyle = '#e5ff36';
+    ctx.fillRect(16,207,224,34);
+    ctx.fillStyle = '#191733';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.fillText('浏览全部 '+posts.length+' 个工具  →',30,230);
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    return { canvas, texture };
+  }
+
   // Warm parchment background
   const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
   gradient.addColorStop(0, '#fbf3df');
@@ -437,6 +455,7 @@ function createScreenCanvas(label, posts) {
   ctx.fillText('Click to open archive', 28, canvas.height - 24);
 
   const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
   texture.needsUpdate = true;
 
   return { canvas, texture };

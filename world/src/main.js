@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 
 const ClockClass = THREE.Clock;
@@ -21,6 +22,13 @@ import { InteractionManager } from './player/camera.js';
 import { CollectibleSystem } from './world/collectibles.js';
 import { Minimap } from './ui/minimap.js';
 import posts from './data/posts.json';
+import catalog from '../../_data/software.json';
+const tools = catalog.products.map(p => ({
+  title:p.name, url:p.siteUrl, category:p.category, description:p.summary, platform:p.platform, external:true
+}));
+const lite = matchMedia('(pointer: coarse), (max-width: 760px)').matches;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const maxDPR = Math.min(window.devicePixelRatio, lite ? 1.25 : 1.75);
 
 // --- Setup ---
 const canvas = document.getElementById('canvas');
@@ -28,13 +36,13 @@ const loadBar = document.getElementById('load-bar');
 
 const renderer = new THREE.WebGLRenderer({
   canvas,
-  antialias: true,
+  antialias: !lite,
   powerPreference: 'high-performance'
 });
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setPixelRatio(maxDPR);
+renderer.shadowMap.enabled = !lite;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
 
@@ -47,43 +55,46 @@ const camera = new THREE.PerspectiveCamera(
 );
 
 // --- Post-processing ---
-const composer = new EffectComposer(renderer);
-const renderPass = new RenderPass(scene, camera);
-composer.addPass(renderPass);
+const composer = lite ? null : new EffectComposer(renderer);
+if (composer) {
+  const renderPass = new RenderPass(scene, camera);
+  composer.addPass(renderPass);
 
-// Bloom for glow effects — gentle in daylight, only for sun/screens
-const bloomPass = new UnrealBloomPass(
-  new THREE.Vector2(window.innerWidth, window.innerHeight),
-  0.32,  // strength — soft, not neon
-  0.55,  // radius
-  0.92   // threshold — only bright highlights bloom
-);
-composer.addPass(bloomPass);
+  // Bloom for glow effects — gentle in daylight, only for sun/screens
+  const bloomPass = new UnrealBloomPass(
+    new THREE.Vector2(window.innerWidth, window.innerHeight),
+    0.32,  // strength — soft, not neon
+    0.55,  // radius
+    0.92   // threshold — only bright highlights bloom
+  );
+  composer.addPass(bloomPass);
 
-// Vignette shader — very subtle in daylight
-const vignetteShader = {
-  uniforms: {
-    tDiffuse: { value: null },
-    offset: { value: 1.0 },
-    darkness: { value: 0.45 }
-  },
-  vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-  fragmentShader: `
-    uniform sampler2D tDiffuse;
-    uniform float offset;
-    uniform float darkness;
-    varying vec2 vUv;
-    void main() {
-      vec4 texel = texture2D(tDiffuse, vUv);
-      vec2 uv = (vUv - vec2(0.5)) * vec2(offset);
-      float vig = clamp(1.0 - dot(uv, uv), 0.0, 1.0);
-      texel.rgb *= mix(1.0, vig, darkness);
-      gl_FragColor = texel;
-    }
-  `
-};
-const vignettePass = new ShaderPass(vignetteShader);
-composer.addPass(vignettePass);
+  // Vignette shader — very subtle in daylight
+  const vignetteShader = {
+    uniforms: {
+      tDiffuse: { value: null },
+      offset: { value: 1.0 },
+      darkness: { value: 0.45 }
+    },
+    vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      uniform sampler2D tDiffuse;
+      uniform float offset;
+      uniform float darkness;
+      varying vec2 vUv;
+      void main() {
+        vec4 texel = texture2D(tDiffuse, vUv);
+        vec2 uv = (vUv - vec2(0.5)) * vec2(offset);
+        float vig = clamp(1.0 - dot(uv, uv), 0.0, 1.0);
+        texel.rgb *= mix(1.0, vig, darkness);
+        gl_FragColor = texel;
+      }
+    `
+  };
+  const vignettePass = new ShaderPass(vignetteShader);
+  composer.addPass(vignettePass);
+  composer.addPass(new OutputPass());
+}
 
 // --- Loading progress ---
 let loadProgress = 0;
@@ -140,13 +151,39 @@ updateLoadProgress(40);
 const { mesh: sky, material: skyMat } = createSky();
 scene.add(sky);
 
+// Keep the orbit view separate from the daytime sky at ground level.
+sky.visible = false;
+scene.background = new THREE.Color(0x18143b);
+const orbit = new THREE.Group();
+scene.add(orbit);
+const stars = new Float32Array(3600);
+for (let i=0; i<stars.length; i+=3) {
+  new THREE.Vector3().randomDirection().multiplyScalar(165).toArray(stars,i);
+}
+const field = new THREE.BufferGeometry();
+field.setAttribute('position', new THREE.BufferAttribute(stars,3));
+orbit.add(new THREE.Points(field, new THREE.PointsMaterial({
+  color:0xd7d4ff, size:1.65, sizeAttenuation:false, fog:false, transparent:true, opacity:.82
+})));
+const belt = new THREE.Group();
+belt.rotation.set(Math.PI/2 - .35,.27,-.15);
+orbit.add(belt);
+for (const [radius,width,color] of [[33,.6,0xa6f7ff],[34.2,.3,0xd3baff],[38,.12,0xffdeff]]) {
+  const band = new THREE.RingGeometry(radius,radius+width,160);
+  belt.add(new THREE.Mesh(band,new THREE.MeshBasicMaterial({
+    color,transparent:true,opacity:.67,side:THREE.DoubleSide,toneMapped:false,fog:false
+  })));
+}
+const moon = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7,2), new THREE.MeshStandardMaterial({color:0xc4a6ff,emissive:0x311255}));
+belt.add(moon);
+
 // Ambient particles (fireflies → cosmic dust)
 const { points: fireflies, phases: fireflyPhases } = createFireflies();
 scene.add(fireflies);
 updateLoadProgress(50);
 
 // Tower
-const { group: tower, screenData: towerScreens } = createTower(noise2D, posts);
+const { group: tower, screenData: towerScreens } = createTower(noise2D, posts, tools);
 scene.add(tower);
 updateLoadProgress(65);
 
@@ -178,6 +215,20 @@ const articleViewer = new ArticleViewer();
 
 // --- Dialog ---
 const dialog = new NPCDialog(articleViewer);
+const openGuide = mode => {
+  const software = mode === 'tools';
+  dialog.show({ type:'screen', label:software ? '捞鱼软件中心' : '主塔书架',
+    summary:software ? '点开工具查看详情，星球会留在这个标签页。' : '选一篇笔记阅读，关闭后继续漫游。',
+    posts:software ? tools : posts });
+};
+document.querySelectorAll('[data-guide]').forEach(button => {
+  button.onclick = () => openGuide(button.dataset.guide);
+});
+document.addEventListener('keydown', e => {
+  if (worldEntered && !worldPaused && !dialog.isOpen && !e.repeat && ['KeyB','KeyT'].includes(e.code))
+    openGuide(e.code === 'KeyB' ? 'posts' : 'tools');
+});
+document.getElementById('world-count').textContent = posts.length+' 篇笔记 · '+tools.length+' 个工具';
 
 // --- NPC life system (routines, mood bubbles, freeze-on-approach) ---
 const npcLife = new NPCLife(npcs, camera, noise2D);
@@ -200,6 +251,11 @@ let worldPaused = false;
 
 window.addEventListener('world:enter', () => {
   worldEntered = true;
+  document.body.classList.add('exploring');
+  if (!lite) controls.requestLock();
+  camera.clearViewOffset();
+  sky.visible = true;
+  orbit.visible = false;
   collectibles.showUI();
   minimap.show();
 });
@@ -222,17 +278,17 @@ updateLoadProgress(100);
 
 // --- Resize ---
 window.addEventListener('resize', () => {
+  introDirty = true;
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
-  composer.setSize(window.innerWidth, window.innerHeight);
-  bloomPass.resolution.set(window.innerWidth, window.innerHeight);
+  composer?.setSize(window.innerWidth, window.innerHeight);
 });
 
 // --- Adaptive DPR ---
 let frameCount = 0;
 let lastFpsCheck = performance.now();
-let currentDPR = Math.min(window.devicePixelRatio, 2);
+let currentDPR = maxDPR;
 
 function adaptDPR() {
   frameCount++;
@@ -244,9 +300,11 @@ function adaptDPR() {
     if (fps < 28 && currentDPR > 0.75) {
       currentDPR = Math.max(0.75, currentDPR - 0.25);
       renderer.setPixelRatio(currentDPR);
-    } else if (fps > 50 && currentDPR < Math.min(window.devicePixelRatio, 2)) {
-      currentDPR = Math.min(Math.min(window.devicePixelRatio, 2), currentDPR + 0.25);
+      composer?.setPixelRatio(currentDPR);
+    } else if (fps > 50 && currentDPR < maxDPR) {
+      currentDPR = Math.min(maxDPR, currentDPR + 0.25);
       renderer.setPixelRatio(currentDPR);
+      composer?.setPixelRatio(currentDPR);
     }
   }
 }
@@ -312,22 +370,29 @@ function animateLandmarks(time) {
 }
 
 function updateIntroCamera(elapsed) {
-  const orbitRadius = 38;
-  const orbitHeight = 20 + Math.sin(elapsed * 0.3) * 2.5;
-  const orbitAngle = elapsed * 0.1;
+  moon.position.set(38*Math.cos(elapsed*.28),38*Math.sin(elapsed*.28),0);
+  const orbitRadius = camera.aspect < 1 ? Math.max(90,48 / camera.aspect) : Math.max(67,92 / camera.aspect);
+  const orbitHeight = 38 + Math.sin(elapsed * 0.3) * 2.5;
+  const orbitAngle = elapsed * 0.06 + 1.1;
   camera.position.set(
     Math.cos(orbitAngle) * orbitRadius,
     orbitHeight,
     Math.sin(orbitAngle) * orbitRadius
   );
-  camera.lookAt(0, 10, 0);
+  camera.lookAt(0, 7, 0);
+  const offset = camera.aspect < 1;
+  camera.setViewOffset(innerWidth, innerHeight, offset ? 0 : -innerWidth * .19, offset ? innerHeight * .17 : 0, innerWidth, innerHeight);
 }
 
 // --- Animation loop ---
+let introDirty = true;
 const clock = new ClockClass();
 
 function animate() {
   requestAnimationFrame(animate);
+  if (document.hidden || dialog.isOpen || worldPaused) return;
+  if (!worldEntered && reduced && clock.elapsedTime > 1 && !introDirty) return;
+  introDirty = false;
   const delta = Math.min(clock.getDelta(), 0.1);
   const elapsed = clock.elapsedTime;
 
@@ -340,7 +405,7 @@ function animate() {
     collectibles.update(delta, elapsed);
     minimap.update(camera, controls);
   } else if (!worldEntered) {
-    updateIntroCamera(elapsed);
+    updateIntroCamera(reduced ? 0 : elapsed);
     interaction.crosshair.classList.remove('active');
   }
 
@@ -357,7 +422,8 @@ function animate() {
   adaptDPR();
 
   // Render with post-processing
-  composer.render();
+  if (composer) composer.render();
+  else renderer.render(scene, camera);
 }
 
 animate();
