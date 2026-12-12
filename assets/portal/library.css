@@ -20,4 +20,4 @@ nav a{padding:8px 14px;background:#ffffff0b;border:1px solid var(--line);border-
 .app small{color:#9de9dc}
 .app p{font-size:14px;color:var(--muted);line-height:1.75;margin-top:10px}
 @media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.art{right:0}.copy p{max-width:60%}}
-@media(max-width:690px){.grid{grid-template-columns:1fr}.art{top:13%;height:68%}.copy p{max-width:53%}.hero{min-height:0}.help,.app{padding:16px}.help{font-size:14px}.app img{width:44px;height:44px}.app b{font-size:16px}.app{gap:12px}header>a:last-child{font-size:13px}nav a{padding:9px 11px}.copy h1{font-size:clamp(25px,7vw,38px)}}
+@media(max-width:690px){.grid{grid-template-columns:1fr}.art .girl{width:49%;left:15%}.art{top:13%;height:61%}.copy p{max-width:53%}.hero{min-height:0}.help,.app{padding:16px}.help{font-size:14px}.app img{width:44px;height:44px}.app b{font-size:16px}.app{gap:12px}header>a:last-child{font-size:13px}nav a{padding:9px 11px}.copy h1{font-size:clamp(25px,7vw,38px)}}

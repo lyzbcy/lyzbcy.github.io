@@ -46,3 +46,9 @@ python3 -c "import re; open('/tmp/c.js','w').write(re.search(r'<script>(.*?)</sc
 ```
 
 **别信 IAB/浏览器 count()**——ARIA 树缓存会返回 0(按钮明明在)。读 `textContent` 或用服务器无头浏览器。
+
+## 首页缓存和捞鱼星球（2026-12-13）
+
+- 老访客强刷是新版，普通刷新又回旧版时，检查根路径 /sw.min.js。Chirpy 会生成它，改 assets/js/dist 下的旧副本不会生效。发布工作流在 Jekyll 完成后复制 tools/portal-worker.js，文章、主页和软件目录联网优先，仅清理博客自己按版本命名的缓存。不要清空同域其他项目的缓存。
+- 首页使用 _layouts/portal.html，软件指南使用 _layouts/software.html。两页和星球共用 _data/software.json，产品上架后从工作室仓库运行 scripts/sync-software-catalog.py 并带 --blog 参数，核对两个仓库的数据差异再发布。
+- _config.yml 排除了 world 源码，发布必须保留 Jekyll 生成公开文章索引之后的 npm ci 和 Vite 构建。验证 /world/ 返回 200，主塔软件屏、书架、返回主页能用，文章分享区没有脚本语法错误。

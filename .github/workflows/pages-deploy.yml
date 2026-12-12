@@ -75,6 +75,12 @@ jobs:
           grep -q '捞鱼星球' ../_site/index.html
           grep -q 'lyzbcy.top/#download/launcher' ../_site/software/index.html
 
+      - name: Publish the network-first blog service worker
+        run: |
+          node --check tools/portal-worker.js
+          test -s _site/assets/js/data/swconf.js
+          cp tools/portal-worker.js _site/sw.min.js
+
       - name: Check build output
         run: |
           echo "=== _site 文件数 ==="
