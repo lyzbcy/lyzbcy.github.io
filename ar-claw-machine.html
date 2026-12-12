@@ -361,7 +361,7 @@ body::after{
 <!-- UI Layer -->
 <div id="ui-layer">
   <div class="top-bar">
-    <a href="ar-game-lobby.html" class="back-btn">← 返回大厅</a>
+    <a href="/ar/" class="back-btn">← 返回大厅</a>
     <div class="score-display">
       🪙 <span id="score">0</span>
       <small>捞捞币</small>
@@ -553,6 +553,7 @@ function spawnToys(){
 // Webcam & Motion Detection
 // ═══════════════════════════════════════
 async function startCam(){
+  camVideo.style.display="";
   try{
     const stream = await navigator.mediaDevices.getUserMedia({
       video:{facingMode:'user',width:{ideal:640},height:{ideal:480}}
@@ -564,10 +565,18 @@ async function startCam(){
   }catch(e){
     motionEnabled = false;
     camVideo.style.display = 'none';
-    document.getElementById('mode-btn').style.display = 'none';
+    showToast('没有开启相机，可继续使用触屏或鼠标');
   }
 }
-startCam();
+function closeCamera(){
+ motionEnabled=false;
+ camVideo.srcObject?.getTracks().forEach(t=>t.stop());
+ camVideo.srcObject=null;
+ camVideo.style.display='none';
+}
+closeCamera();
+window.addEventListener('pagehide',closeCamera);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&trackingMode==='motion')toggleMode()});
 
 function detectMotion(){
   if(!motionEnabled || trackingMode !== 'motion' || !camVideo.readyState) {
@@ -628,7 +637,12 @@ function detectMotion(){
   requestAnimationFrame(detectMotion);
 }
 
-function toggleMode(){
+async function toggleMode(){
+  if(trackingMode==='mouse'&&!motionEnabled){
+    const btn=document.getElementById('mode-btn');btn.disabled=true;
+    await startCam();btn.disabled=false;
+    if(document.hidden||!motionEnabled){closeCamera();return}
+  }
   if(!motionEnabled){
     showToast('⚠️ 摄像头不可用，无法切换体感模式');
     return;
@@ -636,12 +650,12 @@ function toggleMode(){
   if(trackingMode === 'mouse'){
     trackingMode = 'motion';
     document.getElementById('mode-btn').textContent = '🖱️ 鼠标模式';
-    document.getElementById('mode-indicator').textContent = '🎥 体感追踪 · 面部移动控制';
+    document.getElementById('mode-indicator').textContent = '🎥 体感追踪 · 移动控制';
     document.getElementById('instruction').textContent = '🎥 在摄像头前移动 · 点击或空格抓取';
-    showToast('🎥 已切换体感模式 · 面部移动控制爪子');
+    showToast('🎥 已切换体感模式 · 移动控制爪子');
     lastFrameData = null; // Reset motion tracking
   } else {
-    trackingMode = 'mouse';
+    trackingMode = 'mouse';closeCamera();
     document.getElementById('mode-btn').textContent = '🎥 体感模式';
     document.getElementById('mode-indicator').textContent = '🖱️ 鼠标模式';
     document.getElementById('instruction').textContent = '🖱️ 鼠标移动控制爪子位置 · 点击或按空格抓取';

@@ -64,14 +64,13 @@ input.onkeydown = event => {
   }
 };
 search.onclick = event => { if (event.target === search) search.close(); };
-get('guest')?.addEventListener('toggle', function () {
-  if (!this.open || this.querySelector('script')) return;
-  const s = document.createElement('script');
-  Object.assign(s.dataset, {repo:'lyzbcy/lyzbcy.github.io',repoId:'R_kgDOQMgcsQ',category:'Announcements',
-    categoryId:'DIC_kwDOQMgcsc4DCIAs',mapping:'specific',term:'首页留言板',strict:'0',reactionsEnabled:'1',
-    emitMetadata:'0',inputPosition:'bottom',theme:'dark',lang:'zh-CN'});
-  s.src = 'https://giscus.app/client.js';
-  s.crossOrigin = 'anonymous';
-  s.async = true;
-  this.querySelector('.giscus').append(s);
-});
+const freq=new Map();
+for(const note of notes)for(const tag of note.dataset.topics.split('|')){
+  if(tag && tag!=='加密文件')freq.set(tag,(freq.get(tag)||0)+1);
+}
+const hot=get('hot');
+for(const [tag] of [...freq].sort((a,b)=>b[1]-a[1]).slice(0,5)){
+ const a=document.createElement('a');a.textContent='# '+tag;a.href='/tags/?tag='+encodeURIComponent(tag);hot.insertBefore(a,hot.lastElementChild);
+}
+
+results.addEventListener('click',event=>{if(event.target.closest('a'))search.close()});

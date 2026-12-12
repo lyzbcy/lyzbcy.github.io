@@ -1,6 +1,11 @@
 # AI Coding 比赛看板 — 更新细则
 
-状态:✅ v2 上线 2026-08-25(多源+筛选+无锡通勤圈)。改前必读。
+## 2026-12-13 更新
+
+- 入口改用 explore 布局。分类、搜索、收藏、地区和排序位于 assets/lib-custom/aicoding-board.js，样式在 assets/portal/explore.css。收藏只存本机。
+- 仍只通过 tools/aicoding/update-aicoding.mjs 生成数据。Starfield Labs 接替 lablab.ai，解析 CollectionPage.mainEntity 的 ItemList，最多读取前六个活动详情。有明确结束时间的才纳入看板。AtCoder 只读取公开 contests 列表，用日本时间和时长换算北京时间。服务器定时任务需要单独核对，页面只显示实际快照日期，三天后提示复核。
+- 运行时不设置 LAOYU_FIXTURES。开发时可设为本机独立临时目录，复用源站页面检查解析器，不提交缓存。若所有源均不可用或没有有效赛事，保留已有快照。
+- 回归时检查纯算法、线上、按时间、按奖金、收藏、筛选地址重载及 320 像素窄屏。以下为旧版的接入背景。
 
 ## 一句话
 
