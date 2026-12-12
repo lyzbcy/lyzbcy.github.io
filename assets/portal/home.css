@@ -42,7 +42,7 @@ em:after{content:"";position:absolute;inset:auto -4% -12% 1%;height:12%;border-t
 .planet:before{background:radial-gradient(#fff9 1px,transparent 1.5px) 0 0/61px 61px,radial-gradient(#b5c6ff8c 1px,transparent 1.5px) 0 0/39px 79px}
 .planet .label{position:absolute;left:25px;top:25px}
 .planet .label:before{background:#8dffde;border-radius:50%;box-shadow:0 0 12px #69ffdb;transform:none;width:8px;height:8px}
-.orb{position:absolute;top:1%;left:0;width:100%;height:74%;animation:float 7s ease-in-out infinite}
+.orb{object-fit:contain;position:absolute;top:1%;left:0;width:100%;height:74%;animation:float 7s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(6px) rotate(3deg)}}
 .landing{position:absolute;left:7%;bottom:7%}.landing span{font-size:14px;color:#d6d0f4}
 .planet b{position:absolute;right:7%;bottom:9%;font-size:23px;width:44px;line-height:42px;text-align:center;border:1px solid #fff5;border-radius:50%;background:#ffffff12}
