@@ -64,7 +64,7 @@ function serveSite() {
 
 export default defineConfig({
   base: '/world/',
-  plugins: [serveSite()],
+  publicDir: false, plugins: [serveSite()],
   build: {
     outDir: '../_site/world',
     emptyOutDir: true,
@@ -72,6 +72,6 @@ export default defineConfig({
   },
   server: {
     port: 5174,
-    open: true
+    open: false
   }
 });

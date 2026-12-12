@@ -1,419 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="/assets/portal/celebrate.webp">
-  <title>捞鱼星球 · 捞鱼工作室</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --bg-deep: #07111b;
-      --bg-mid: #0c1c2e;
-      --panel: rgba(8, 16, 28, 0.76);
-      --panel-strong: rgba(11, 24, 40, 0.92);
-      --line: rgba(116, 165, 201, 0.28);
-      --line-strong: rgba(143, 203, 232, 0.48);
-      --text-main: #edf4f8;
-      --text-soft: rgba(237, 244, 248, 0.68);
-      --text-faint: rgba(237, 244, 248, 0.38);
-      --accent: #84d7ff;
-      --accent-warm: #f2c978;
-      --accent-soft: rgba(132, 215, 255, 0.14);
-    }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #030810; font-family: 'Microsoft YaHei', sans-serif; color: var(--text-main); }
-    #canvas { width: 100%; height: 100%; display: block; }
-
-    #hud {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: var(--text-main);
-      font-size: 13px;
-      text-align: center;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
-      pointer-events: none;
-      z-index: 10;
-      padding: 12px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.08);
-      background: rgba(5, 11, 19, 0.58);
-      backdrop-filter: blur(12px);
-      opacity: 0;
-      transition: opacity 1s ease-in 0.5s;
-    }
-    #hud.visible { opacity: 1; }
-    #interact-pill {
-      position: fixed;
-      left: 50%;
-      bottom: 82px;
-      transform: translateX(-50%) translateY(8px);
-      z-index: 12;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(132, 215, 255, 0.16);
-      background: rgba(7, 14, 24, 0.6);
-      backdrop-filter: blur(12px);
-      color: var(--text-main);
-      font-size: 0.8rem;
-      letter-spacing: 0.05em;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    #interact-pill.visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Controls hint */
-    #controls-hint {
-      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      z-index: 15; pointer-events: none;
-      display: none;
-      text-align: center;
-      color: rgba(255,255,255,0.72);
-      font-size: 1rem;
-      animation: hintFade 4s ease-in-out forwards;
-    }
-    @keyframes hintFade {
-      0% { opacity: 0; }
-      15% { opacity: 1; }
-      70% { opacity: 1; }
-      100% { opacity: 0; display: none; }
-    }
-    .key-icons {
-      display: flex; gap: 4px; justify-content: center; margin-bottom: 8px;
-    }
-    .key-icon {
-      width: 32px; height: 32px;
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 8px;
-      background: rgba(255,255,255,0.06);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.8rem; color: rgba(255,255,255,0.64);
-    }
-
-    /* ========== Mobile joystick ========== */
-    #joystick-zone {
-      position: fixed; bottom: 30px; left: 30px;
-      width: 120px; height: 120px; z-index: 20;
-      display: none;
-    }
-    #joystick-base {
-      width: 100%; height: 100%; border-radius: 50%;
-      background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.24);
-      position: relative;
-      backdrop-filter: blur(8px);
-    }
-    #joystick-thumb {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: rgba(255,255,255,0.42);
-      position: absolute; top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    #dialog-overlay {
-      position: fixed; inset: 0; z-index: 50;
-      display: none; align-items: center; justify-content: center;
-      background: rgba(30, 20, 10, 0.4);
-      backdrop-filter: blur(6px);
-    }
-    #dialog-overlay.visible { display: flex; }
-    #dialog-box {
-      background: linear-gradient(180deg, #fbf3df 0%, #f5ead0 100%);
-      border: 2px solid #e8c98a;
-      border-radius: 28px;
-      padding: 28px;
-      max-width: 560px;
-      width: min(92vw, 560px);
-      color: #5a3a1a;
-      box-shadow: 0 30px 80px rgba(90,60,20,0.28), 0 0 0 6px rgba(255,248,230,0.5);
-      position: relative;
-    }
-    /* decorative curl on top corners */
-    #dialog-box::before, #dialog-box::after {
-      content: '✦'; position: absolute; top: 10px;
-      color: rgba(180,130,60,0.4); font-size: 0.9rem;
-    }
-    #dialog-box::before { left: 16px; }
-    #dialog-box::after { right: 16px; }
-    #dialog-box h2 {
-      font-size: 1.4rem;
-      margin-bottom: 8px;
-      color: #5a3a1a;
-      line-height: 1.5;
-      font-family: 'Georgia', 'Microsoft YaHei', serif;
-      text-align: center;
-    }
-    #dialog-meta {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 18px;
-      color: #8a5a24;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-    }
-    #dialog-tag {
-      padding: 3px 12px; border-radius: 999px;
-      background: rgba(200,140,60,0.18);
-      border: 1px solid rgba(200,140,60,0.35);
-    }
-    #dialog-summary {
-      margin-bottom: 20px;
-      color: #6a4a28;
-      line-height: 1.8;
-      font-size: 0.93rem;
-      text-align: center;
-      border-top: 1px dashed rgba(180,130,60,0.35);
-      border-bottom: 1px dashed rgba(180,130,60,0.35);
-      padding: 12px 6px;
-    }
-    #dialog-box .articles {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-    }
-    #dialog-box .articles li {
-      padding: 0; margin: 0;
-    }
-    #dialog-box .articles li a {
-      color: #4a3520;
-      text-decoration: none;
-      display: block;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.55);
-      border: 1px solid rgba(200,160,80,0.3);
-      transition: background 0.2s, transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-    }
-    #dialog-box .articles li a:hover {
-      background: #fff;
-      border-color: rgba(200,140,60,0.6);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(120,80,30,0.18);
-    }
-    .article-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 6px;
-    }
-    .article-top strong {
-      font-weight: 600;
-      line-height: 1.5;
-      color: #5a3a1a;
-    }
-    .article-date {
-      color: rgba(120,80,30,0.7);
-      font-size: 0.76rem;
-      white-space: nowrap;
-      letter-spacing: 0.06em;
-    }
-    .article-desc {
-      color: #6a4a28;
-      font-size: 0.84rem;
-      line-height: 1.6;
-    }
-    #dialog-box .close-btn {
-      display: block;
-      margin: 20px auto 0;
-      padding: 10px 28px;
-      border: 2px solid rgba(200,140,60,0.5);
-      background: rgba(255,248,230,0.8);
-      color: #8a5a24;
-      font-weight: 600;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-    }
-    #dialog-box .close-btn:hover {
-      background: #fff;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 14px rgba(120,80,30,0.2);
-    }
-
-    #crosshair {
-      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 10px; height: 10px; border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,0.45);
-      pointer-events: none; z-index: 10;
-      box-shadow: 0 0 16px rgba(132, 215, 255, 0.18);
-      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-      display: none;
-    }
-    #crosshair.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 18px rgba(132, 215, 255, 0.34);
-      transform: translate(-50%, -50%) scale(1.5);
-    }
-
-    body:not(.exploring) #back-link {display:none}
-    #back-link {
-      position: fixed;
-      top: 18px;
-      left: 18px;
-      z-index: 20;
-      color: rgba(255,255,255,0.72);
-      text-decoration: none;
-      font-size: 13px;
-      transition: color 0.2s, background 0.2s;
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: rgba(6, 12, 20, 0.42);
-      border: 1px solid rgba(255,255,255,0.06);
-      backdrop-filter: blur(10px);
-    }
-    #back-link:hover { color: #fff; }
-
-
-    #loading{position:fixed;inset:0;display:flex;align-items:center;padding:6vw;z-index:100;overflow:auto;
-      background:linear-gradient(90deg,#0b0b25fa,#161036cf 27%,#26156340 62%,#41278121);
-      transition:opacity .45s}
-    #loading.hidden{opacity:0;pointer-events:none}
-    .intro-panel{width:min(440px,100%);margin-block:auto}
-    .eyebrow{font:800 12px system-ui;letter-spacing:3px;color:#e5ff36}
-    h1{font-size:clamp(42px,6vw,82px);margin:16px 0 12px;letter-spacing:-.04em}
-    .intro-panel p{font-size:16px;color:#e0def6;line-height:1.9;text-wrap:balance}
-    #world-count{display:block;margin-top:16px;color:#b1fff4;font-size:14px}
-    .bar{height:3px;background:#fff2;margin:22px 0 12px;width:min(320px,100%);border-radius:5px}
-    #load-bar{background:#e5ff36;width:0;height:100%}
-    .routes{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
-    #loading a,#loading button,#guide button{font:600 15px system-ui;display:inline-flex;align-items:center;
-      gap:6px;padding:13px 20px;background:#15163288;border:1px solid #fff4;color:white;text-decoration:none;cursor:pointer;border-radius:14px}
-    #loading #enter-btn{background:#e5ff36;color:#101028;border-color:transparent}
-    #loading #enter-btn:disabled{opacity:.6;cursor:progress}
-    #loading .back{position:absolute;top:22px;left:6vw;font-size:14px;border:none}
-    #guide{display:none;position:fixed;top:16px;left:50%;transform:translateX(-50%);gap:6px;z-index:28}
-    .exploring #guide{display:flex}
-    #guide button{padding:11px 15px;background:#151632cc;font-size:14px;white-space:nowrap}
-    #guide button:hover,#loading a:hover{background:#5445ad}
-    #dialog-box{max-height:86dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
-    #dialog-box .close-btn{position:sticky;bottom:0;z-index:1;background:#211a45;color:white;border:1px solid #9887ce;box-shadow:0 4px 12px #20123a40}
-    #dialog-box .close-btn:hover{background:#42338a}
-    #dialog-box .articles{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
-    @media(max-width:480px){#dialog-box{padding:21px 14px} .article-top{gap:5px}}
-    #hud,#controls-hint{pointer-events:none}
-    #canvas,#joystick-zone{touch-action:none}
-    @media(max-width:800px),(pointer:coarse){
-      #hud{left:8px;right:8px;bottom:max(10px,env(safe-area-inset-bottom));transform:none;font-size:11px;text-align:center;padding:10px;white-space:normal}
-      #joystick-zone{left:14px;bottom:75px;width:100px;height:100px}
-      #minimap{transform:scale(.72);transform-origin:right bottom;bottom:75px!important}
-      #controls-hint{display:none!important}
-      #back-link{left:10px;top:16px;padding:10px;font-size:12px}
-      #guide button{font-size:12px;padding:10px}
-      #collectible-counter{right:8px!important;padding:9px 7px!important;font-size:11px!important}
-      #interact-pill{bottom:190px;white-space:nowrap;font-size:12px}
-      .article-top{flex-direction:column;align-items:flex-start}
-    }
-    @media(orientation:portrait){
-      #loading{align-items:flex-end;background:linear-gradient(0deg,#0c0b23 0%,#191137ef 32%,#1c184a22 64%);padding:6vw 7vw}
-      .intro-panel{margin:0 0 2vh;width:100%}
-      .intro-panel p{font-size:14px}
-      h1{margin:8px 0;font-size:44px}
-      #loading a,#loading button{padding:12px 16px;font-size:14px}
-      .bar{margin-top:15px}
-    }
-    @media(max-height:550px){#loading{padding:68px 6vw 10px}.intro-panel p{font-size:13px}h1{font-size:36px;margin:4px 0}.bar{margin:10px 0}.routes{margin:10px 0}#world-count{margin-top:4px}}
-    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-  </style>
-</head>
-<body>
-  <div id="loading">
-    <a class="back" href="/">← 返回首页</a>
-    <section class="intro-panel">
-      <div class="eyebrow">LAOYU PLANET</div>
-      <h1>捞鱼星球</h1>
-      <p>走到主塔，点开一块屏幕。<br>找铁人教练聊健身，或去看看我新做的工具。</p>
-      <strong id="world-count">正在准备星球…</strong>
-      <div class="bar"><div id="load-bar"></div></div>
-      <div class="routes">
-        <button id="enter-btn" disabled>正在加载…</button>
-        <a href="/archives/">文章归档 ↗</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a1132" />
+    <meta
+      name="description"
+      content="骑着鲸鱼环游捞鱼星球，去灯塔读笔记、到天文台挑软件，或给自己留一张星球明信片。"
+    />
+    <title>捞鱼星球 · 捞鱼工作室</title>
+    <link rel="icon" href="/assets/portal/celebrate.webp" />
+    <link rel="canonical" href="https://lyzbcy.github.io/world/" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="space"><canvas id="sky"></canvas><i></i><i></i><i></i></div>
+    <canvas id="sea" aria-label="可拖动旋转的捞鱼星球"></canvas>
+    <div id="markers"></div>
+    <header>
+      <a class="disc" href="/" title="返回主页" aria-label="返回主页" data-icon="back"></a>
+      <div class="brand">
+        <h1>捞鱼星球</h1>
+        <small>LAOYU PLANET</small>
       </div>
-      <p id="hint" role="status">鼠标转动视角，WASD 移动，按 B 打开书架。</p>
-    </section>
-  </div>
-  <div id="guide"><button data-guide="posts">书架</button><button data-guide="tools">软件中心</button></div>
-  <!-- 3D Canvas -->
-  <canvas id="canvas"></canvas>
-  <div id="crosshair"></div>
-  <div id="interact-pill"></div>
-  <a id="back-link" href="/">← 返回首页</a>
-
-  <!-- Controls hint -->
-  <div id="controls-hint">
-    <div class="key-icons">
-      <div class="key-icon">W</div>
-      <div class="key-icon">A</div>
-      <div class="key-icon">S</div>
-      <div class="key-icon">D</div>
-    </div>
-    <div>移动探索 · 鼠标转动视角 · Shift冲刺 · 点击交互</div>
-  </div>
-
-  <div id="hud">WASD 移动 · Shift 冲刺 · B 书架 · T 软件中心 · 按住 Alt 使用鼠标</div>
-
-  <!-- Mobile joystick -->
-  <div id="joystick-zone">
-    <div id="joystick-base">
-      <div id="joystick-thumb"></div>
-    </div>
-  </div>
-
-  <!-- Dialog overlay -->
-  <div id="dialog-overlay">
-    <div id="dialog-box" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
-      <h2 id="dialog-title"></h2>
-      <div id="dialog-meta">
-        <span id="dialog-tag">Node</span>
-        <span id="dialog-count">0 Articles</span>
+      <div class="right">
+        <button class="disc" id="audio" title="开启声音" aria-label="开启声音" data-icon="mute"></button>
+        <button class="disc" id="day" title="切换到白天" aria-label="切换到白天" data-icon="sun"></button>
+        <button class="disc" id="full" title="全屏" aria-label="全屏" data-icon="full"></button>
+        <button class="disc" id="help" title="怎么玩" aria-label="怎么玩" data-icon="help"></button>
       </div>
-      <div id="dialog-summary"></div>
-      <ul class="articles" id="dialog-articles"></ul>
-      <button class="close-btn" id="dialog-close">关闭</button>
-    </div>
-  </div>
-
-  <script>
-    window.__WORLD_STATE = { entered: false };
-    const enter = document.getElementById('enter-btn');
-    const hint = document.getElementById('hint');
-    const loading = document.getElementById('loading');
-    const bar = document.getElementById('load-bar');
-    if (matchMedia('(pointer: coarse)').matches) hint.textContent = '左手摇杆移动，右手滑动转向，轻点人物或屏幕。';
-    function unavailable() {
-      document.getElementById('world-count').textContent = '暂时无法显示 3D 场景，请尝试开启硬件加速。';
-      hint.textContent = '你也可以从文章归档阅读全部公开笔记。';
-      enter.disabled = false;
-      enter.textContent = '重新加载';
-      enter.onclick = () => location.reload();
-    }
-    window.addEventListener('error', () => { if (enter.disabled) unavailable(); });
-    document.getElementById('canvas').addEventListener('webglcontextlost', () => {
-      loading.style.display = 'flex';
-      loading.classList.remove('hidden');
-      unavailable();
-    });
-    const observer = new MutationObserver(() => {
-      if (parseInt(bar.style.width) !== 100) return;
-      observer.disconnect();
-      enter.disabled = false;
-      enter.textContent = '进入星球 →';
-      enter.onclick = () => {
-        window.__WORLD_STATE.entered = true;
-        window.dispatchEvent(new CustomEvent('world:enter'));
-        loading.classList.add('hidden');
-        setTimeout(() => { loading.style.display = 'none'; }, 480);
-        document.getElementById('hud').classList.add('visible');
-      };
-    });
-    observer.observe(bar, {attributes:true,attributeFilter:['style']});
-    setTimeout(() => { if (enter.disabled) unavailable(); }, 20000);
-  </script>
-  <script type="module" src="/src/main.js"></script>
-</body>
+    </header>
+    <main>
+      <div id="mapControls">
+        <button class="pill" id="places" aria-label="岛屿地图" data-icon="map">岛屿地图</button>
+        <div class="pilot">
+          <button id="ride" class="primary" data-icon="whale">骑鲸环游</button>
+          <small id="hint">拖动旋转 · 滚轮缩放 · 点击地标探索</small>
+        </div>
+        <div class="scale">
+          <button class="disc" id="reset" title="返回全景" aria-label="返回全景" data-icon="focus"></button>
+          <div class="pill">
+            <button id="minus" title="拉远" aria-label="拉远" data-icon="minus"></button><span></span
+            ><button id="plus" title="靠近" aria-label="靠近" data-icon="plus"></button>
+          </div>
+        </div>
+      </div>
+      <div id="flying" hidden>
+        <button id="land" class="pill" data-icon="back">返回全景</button>
+        <div class="flightHUD">
+          <b id="counter" aria-live="polite"></b>
+          <div id="gems" aria-hidden="true"></div>
+          <small>上下滑动或按 ↑ ↓，接住星星</small>
+        </div>
+        <div class="steer">
+          <button class="disc" id="down" data-icon="down" aria-label="降低"></button
+          ><button class="disc" id="up" data-icon="up" aria-label="升高"></button>
+        </div>
+      </div>
+      <div id="toast" role="status"></div>
+    </main>
+    <aside id="panel" hidden aria-label="探索岛屿">
+      <button id="close" class="disc" data-icon="close" aria-label="关闭"></button>
+      <div id="inside"></div>
+    </aside>
+    <dialog id="reader">
+      <div>
+        <button class="disc" id="exit" aria-label="关闭文章" data-icon="back"></button><strong></strong
+        ><a class="disc" target="_blank" rel="noopener" aria-label="打开原文" data-icon="external"></a>
+      </div>
+      <iframe title="岛上阅读"></iframe>
+    </dialog>
+    <div id="loading"><span>✦</span> 正在点亮灯塔…</div>
+    <noscript><a href="/archives/">阅读笔记</a> · <a href="/software/">浏览工具</a></noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
