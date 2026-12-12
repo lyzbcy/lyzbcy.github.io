@@ -1,0 +1,113 @@
+#entry:not([hidden]) {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: radial-gradient(ellipse at 56% 33%, #38217b, #10112b 65%);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  overflow: auto;
+}
+#entry section {
+  text-align: center;
+  width: min(430px, 100%);
+  padding: 26px 20px;
+  border-radius: 26px;
+  border: 1px solid #fff3;
+  background: #191936cc;
+  line-height: 1.7;
+}
+#entry img {
+  width: 120px;
+  height: 115px;
+  object-fit: contain;
+}
+#entry h1 {
+  font-size: 25px;
+  color: white;
+}
+#entry p {
+  color: #d5d3ee;
+  font-size: 15px;
+  min-height: 55px;
+  margin: 9px 0 20px;
+}
+#entry button {
+  background: #e5ff36;
+  padding: 13px 23px;
+  color: #17142b;
+  font-weight: 700;
+  font-size: 16px;
+  border-radius: 20px;
+  border: 0;
+  cursor: pointer;
+}
+#entry a {
+  display: block;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #caafff;
+  text-decoration: none;
+}
+#header #back-btn {
+  position: relative;
+  z-index: 500;
+}
+#controls {
+  max-width: 97vw;
+  width: max-content;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#status {
+  max-width: 92vw;
+  white-space: normal;
+}
+#perm {
+  pointer-events: none;
+}
+#loading {
+  visibility: hidden;
+}
+#video,
+video {
+  object-fit: cover;
+}
+#canvas,
+#overlay-canvas,
+#gl-canvas {
+  object-fit: cover;
+}
+@media (max-width: 500px) {
+  #controls .ctrl-btn {
+    font-size: 12px;
+    padding: 10px 9px;
+  }
+  #header #title {
+    font-size: 15px;
+  }
+}
+
+#header {
+  background: linear-gradient(#07112899, transparent);
+}
+#effects,
+#hint {
+  background: #0e142eb8;
+  color: white;
+  border: 1px solid #ffffff25;
+  padding: 7px 13px;
+  border-radius: 16px;
+  opacity: 1;
+}
+#effects .eff.off {
+  opacity: 0.76;
+}
+#hint {
+  width: max-content;
+  max-width: 90vw;
+  line-height: 1.5;
+}
+#status {
+  bottom: 115px;
+}

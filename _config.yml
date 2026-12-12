@@ -236,8 +236,8 @@ exclude:
 jekyll-archives:
   enabled: [categories, tags]
   layouts:
-    category: category
-    tag: tag
+    category: explore
+    tag: explore
   permalinks:
     tag: /tags/:name/
     category: /categories/:name/

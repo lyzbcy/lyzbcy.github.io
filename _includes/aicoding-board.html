@@ -1,168 +1,26 @@
-<!-- AI Coding 比赛看板 — 骨架与样式 v2(多源+筛选)
-     数据: assets/data/aicoding.json(每日由 tools/aicoding/update-aicoding.mjs 多源更新)
-     逻辑: assets/lib-custom/aicoding-board.js(外链,绕开构建链改写;渲染全用 DOM API)
-     教训依据: docs/pitfalls/jekyll-build.md 内联 script 会被构建链丢弃 -->
-
-<style>
-.aic-hero { text-align: center; padding: 36px 16px 12px; }
-.aic-hero h1 {
-  font-size: 2rem; font-weight: 800; letter-spacing: -0.02em;
-  background: linear-gradient(135deg, #7c3aed, #2563eb, #059669);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text; margin-bottom: 10px;
-}
-.aic-hero p { font-size: 0.98rem; opacity: 0.65; max-width: 620px; margin: 0 auto; }
-
-.aic-stats {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
-  margin: 22px 0 10px;
-}
-.aic-stat {
-  border-radius: 14px; padding: 10px 18px; min-width: 110px; text-align: center;
-  border: 1px solid rgba(125, 125, 125, 0.22);
-  background: rgba(125, 125, 125, 0.06);
-}
-.aic-stat b { display: block; font-size: 1.35rem; line-height: 1.2; }
-.aic-stat span { font-size: 0.75rem; opacity: 0.6; }
-
-.aic-toolbar { margin: 18px 0 4px; }
-.aic-toolbar-row {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px;
-}
-.aic-row-label { font-size: 0.78rem; opacity: 0.55; flex-shrink: 0; min-width: 3.2em; }
-.aic-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.aic-chip-btn {
-  padding: 4px 12px; font-size: 0.8rem; cursor: pointer; border-radius: 999px;
-  border: 1px solid rgba(125,125,125,0.3); background: transparent;
-  color: inherit; opacity: 0.7; transition: all .2s;
-}
-.aic-chip-btn:hover { opacity: 1; border-color: rgba(79,113,219,0.5); }
-.aic-chip-btn.active {
-  background: rgba(79,113,219,0.18); opacity: 1; font-weight: 650;
-  border-color: rgba(79,113,219,0.6);
-}
-.aic-chip-btn.wuxi.active {
-  background: rgba(5,150,105,0.15); border-color: rgba(5,150,105,0.55);
-}
-.aic-updated { font-size: 0.78rem; opacity: 0.5; margin-left: auto; }
-.aic-match-count { font-size: 0.78rem; opacity: 0.6; }
-
-.aic-section-title {
-  display: flex; align-items: center; gap: 8px;
-  font-size: 1.12rem; font-weight: 700; margin: 22px 0 4px;
-}
-.aic-section-title small { font-weight: 400; opacity: 0.55; font-size: 0.8rem; }
-
-.aic-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 14px; margin: 12px 0;
-}
-.aic-card {
-  display: flex; flex-direction: column; gap: 8px;
-  border-radius: 14px; padding: 16px 16px 14px;
-  border: 1px solid rgba(125, 125, 125, 0.22);
-  background: rgba(125, 125, 125, 0.05);
-  transition: border-color .25s, transform .25s;
-}
-.aic-card:hover { border-color: rgba(79, 113, 219, 0.55); transform: translateY(-2px); }
-.aic-card.stale { opacity: 0.62; }
-.aic-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-.aic-card h3 { font-size: 0.98rem; font-weight: 650; line-height: 1.35; margin: 0; }
-.aic-card h3 a { color: inherit; text-decoration: none; }
-.aic-card h3 a:hover { text-decoration: underline; }
-.aic-type {
-  flex-shrink: 0; font-size: 0.68rem; font-weight: 700; white-space: nowrap;
-  padding: 3px 9px; border-radius: 999px; border: 1px solid transparent;
-}
-.aic-type.ai_coding { color: #7c3aed; border-color: rgba(124,58,237,.4); background: rgba(124,58,237,.08); }
-.aic-type.pure_coding { color: #0e7490; border-color: rgba(14,116,144,.4); background: rgba(14,116,144,.08); }
-.aic-type.dev { color: #92400e; border-color: rgba(146,64,14,.35); background: rgba(146,64,14,.07); }
-
-.aic-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.74rem; }
-.aic-chip {
-  padding: 2px 9px; border-radius: 999px;
-  border: 1px solid rgba(125,125,125,0.25); opacity: 0.85;
-}
-.aic-chip.prize { color: #b45309; border-color: rgba(180,83,9,.4); background: rgba(180,83,9,.08); font-weight: 650; }
-.aic-chip.cn { color: #b91c1c; border-color: rgba(185,28,28,.35); background: rgba(185,28,28,.06); }
-.aic-chip.commute { color: #059669; border-color: rgba(5,150,105,.4); background: rgba(5,150,105,.08); font-weight: 650; }
-.aic-chip.online { opacity: 0.7; }
-
-.aic-countdown { display: flex; align-items: baseline; gap: 7px; font-size: 0.8rem; }
-.aic-days { font-weight: 800; font-size: 1.05rem; }
-.aic-days.urgent { color: #dc2626; }
-.aic-days.soon { color: #d97706; }
-.aic-days.ok { color: #059669; }
-.aic-dl-text { opacity: 0.55; font-size: 0.72rem; }
-
-.aic-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; font-size: 0.72rem; opacity: 0.55; }
-.aic-empty {
-  text-align: center; padding: 34px 16px; border-radius: 14px;
-  border: 1px dashed rgba(125,125,125,0.3); opacity: 0.7; font-size: 0.9rem;
-}
-.aic-note { font-size: 0.75rem; opacity: 0.45; text-align: center; margin: 26px 0 10px; line-height: 1.7; }
-details.aic-more summary { cursor: pointer; font-weight: 650; padding: 6px 0; }
-</style>
-
-<div class="aic-hero">
-  <h1>🏆 AI Coding 比赛看板</h1>
-  <p>全球正在报名的 AI 辅助编程 &amp; 纯 Coding 竞赛 · 多源聚合每日 9:30 自动更新 · 支持按线上/线下、截止时间、中国城市、无锡通勤圈筛选</p>
+<section class="splash panel compact contest">
+<div class="label">CODE ARENA &nbsp; / &nbsp; 赛事雷达</div>
+<h1>AI Coding <em>比赛</em></h1>
+<p id="updated">正在读取赛程…</p>
+<svg class="portrait" aria-hidden="true" viewBox="0 0 260 200" fill="none">
+<defs><linearGradient id="cup" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#fffbae"/><stop offset=".48" stop-color="#edf75c"/><stop offset="1" stop-color="#adce2b"/></linearGradient></defs>
+<ellipse cx="130" cy="158" rx="101" ry="21" stroke="#e7ddff66" stroke-dasharray="5 6"/><ellipse cx="130" cy="156" rx="67" ry="13" fill="#24195955"/>
+<g transform="rotate(10 130 83)"><path d="M91 51H56Q57 102 107 100M174 51H208Q203 101 161 100" stroke="#d9da5b" stroke-width="12" stroke-linejoin="round"/><path d="M83 36H181L172 85Q165 111 141 117V137H163L169 152H96L101 137H123V117Q97 110 91 86Z" fill="url(#cup)"/><path d="M86 37H179" stroke="white" stroke-width="6" stroke-linecap="round"/><path d="M120 64L108 75L120 86M144 64L156 75L144 86M136 61L128 89" stroke="#382451" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path fill="#ffb2de" d="M45 103l5 15 15 5-15 5-5 15-5-15-15-5 15-5zM214 18l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/><path fill="#71ffe0" d="M203 118l5 13 13 5-13 5-5 13-5-13-13-5 13-5zM75 12l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"/></svg>
+</section>
+<div class="bar">
+<input type="search" id="contest-query" aria-label="搜索赛事" placeholder="比赛名称、平台、城市…">
+<select id="sortby" aria-label="排序"><option value="deadline">按时间</option><option value="prize">按奖金</option><option value="new">新收录</option></select>
 </div>
-
-<div class="aic-stats" id="aic-stats"></div>
-
-<div class="aic-toolbar" id="aic-toolbar">
-  <div class="aic-toolbar-row">
-    <span class="aic-row-label">排序</span>
-    <div class="aic-chips" role="group" aria-label="排序方式">
-      <button class="aic-chip-btn active" data-sort="deadline" type="button">⏳ 按截止</button>
-      <button class="aic-chip-btn" data-sort="prize" type="button">💰 按奖金</button>
-    </div>
-    <span class="aic-updated" id="aic-updated">加载中…</span>
-  </div>
-  <div class="aic-toolbar-row">
-    <span class="aic-row-label">形式</span>
-    <div class="aic-chips" role="group" aria-label="线上或线下">
-      <button class="aic-chip-btn active" data-mode="all" type="button">全部</button>
-      <button class="aic-chip-btn" data-mode="online" type="button">🖥 线上</button>
-      <button class="aic-chip-btn" data-mode="offline" type="button">🏙 线下</button>
-    </div>
-  </div>
-  <div class="aic-toolbar-row">
-    <span class="aic-row-label">截止</span>
-    <div class="aic-chips" role="group" aria-label="截止时间">
-      <button class="aic-chip-btn active" data-deadline="all" type="button">全部</button>
-      <button class="aic-chip-btn" data-deadline="7" type="button">⏰ 7 天内</button>
-      <button class="aic-chip-btn" data-deadline="30" type="button">📅 30 天内</button>
-      <button class="aic-chip-btn" data-deadline="90" type="button">🗓 90 天内</button>
-    </div>
-  </div>
-  <div class="aic-toolbar-row">
-    <span class="aic-row-label">地点</span>
-    <div class="aic-chips" id="aic-city-chips" role="group" aria-label="地点筛选">
-      <button class="aic-chip-btn active" data-city="all" type="button">全部地点</button>
-      <button class="aic-chip-btn wuxi" data-city="wuxi600" type="button">🚄 无锡通勤 ≤600</button>
-    </div>
-    <span class="aic-match-count" id="aic-match-count"></span>
-  </div>
-</div>
-
-<div class="aic-section-title">🤖 AI Coding 精选 <small>vibe coding / AI 辅助编程 / AI 构建赛 / 传统编程赛</small></div>
-<div class="aic-grid" id="aic-main"></div>
-
-<details class="aic-more" id="aic-more-wrap" style="display:none">
-  <summary>🛠️ 更多开发者比赛(点开展开)</summary>
-  <div class="aic-grid" id="aic-dev"></div>
-</details>
-
-<div class="aic-empty" id="aic-empty" style="display:none">
-  当前筛选条件下暂无比赛 — 试试放宽形式/时间/地点筛选 🎯
-</div>
-
-<p class="aic-note">
-  数据来源:<a href="https://www.competehub.dev" target="_blank" rel="noopener">AI赛事通</a> +
-  <a href="https://lablab.ai/ai-hackathons" target="_blank" rel="noopener">lablab.ai</a> 公开页面,仅作引用聚合,每场比赛附原文链接<br>
-  截止时间为抓取日推算的估算值;🚄通勤圈按无锡出发高铁二等座单程估算,报名前请以 12306 及官方页面为准
-</p>
-
-<script src="{{ '/assets/lib-custom/aicoding-board.js' | relative_url }}" defer></script>
+<div class="panel filters">
+<div id="types" class="chips"></div>
+<div class="bar">
+<select id="mode" aria-label="形式"><option value="all">全部形式</option><option value="online">线上</option><option value="offline">线下</option></select>
+<select id="deadline" aria-label="比赛时间"><option value="all">全部时间</option><option value="7">7 天内</option><option value="30">30 天内</option><option value="90">90 天内</option></select>
+<select id="city" aria-label="地区"><option value="all">全部地区</option><option value="china">中国城市</option><option value="wuxi600">无锡通勤圈</option></select>
+</div></div>
+<div class="bar chosen"><strong id="race-count" role="status"></strong><button id="reset-filters">重置筛选</button></div>
+<div id="events"></div>
+<div class="empty panel" hidden id="no-race"></div>
+<p class="sources">赛程来自 <a href="https://www.competehub.dev/en/competitions">CompeteHub ↗</a>、<a href="https://starfieldlabs.ai/ai-hackathons">Starfield Labs ↗</a> 和 <a href="https://atcoder.jp/contests/?lang=en">AtCoder ↗</a>。时间按北京时间展示，标有“约”的日期由来源倒计时推算。比赛结束日期与报名截止日可能不同，请以原文为准。无锡通勤圈按高铁单程估算，收藏仅保存在此浏览器。</p>
+<script src="/assets/lib-custom/aicoding-board.js?v={{site.time | date: '%s'}}" defer></script>

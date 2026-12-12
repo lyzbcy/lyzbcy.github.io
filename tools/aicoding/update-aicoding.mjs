@@ -4,7 +4,8 @@
  *
  * 数据源(均通过合规检查,只抓公开列表/详情页):
  *   1. AI赛事通 competehub.dev — 主源,覆盖中国平台(天池/华为云…)+海外
- *   2. lablab.ai — AI 黑客松垂直站,列表 JSON-LD + 新活动详情页 Event JSON-LD
+ *   2. Starfield Labs (原 lablab.ai) — AI 黑客松活动页
+ *   3. AtCoder — 公开场次与开赛时刻
  *   (Devpost 被 Cloudflare JS 挑战挡,不接;其热门比赛通常被 competehub 转收录)
  *
  * 输出 schema v2(assets/data/aicoding.json):
@@ -41,7 +42,7 @@ const LABLAB_UA = {
   'Accept': 'text/html,*/*',
 };
 
-const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const addDays = (d, n) => { const x = new Date(d); x.setUTCDate(x.getUTCDate() + n); return x; };
 const iso = d => d.toISOString().slice(0, 10);
 
 /* curl 降级通道:node fetch 的 TLS 指纹会被部分 Cloudflare 站点(如 lablab)识别为机器人,
@@ -58,7 +59,18 @@ async function fetchViaCurl(url, headers) {
   return stdout && stdout.length > 500 ? stdout : null;
 }
 
+// Optional local snapshots for parser tests. Production always reads live pages.
 async function fetchPage(url, retries = 3, headers = UA) {
+  const cache = process.env.LAOYU_FIXTURES;
+  if (!cache) return fetchLive(url, retries, headers);
+  const file = path.join(cache, encodeURIComponent(url) + '.html');
+  if (fs.existsSync(file)) return fs.readFileSync(file, 'utf8') || null;
+  const data = await fetchLive(url, retries, headers);
+  fs.writeFileSync(file, data || '');
+  return data;
+}
+
+async function fetchLive(url, retries, headers) {
   for (let i = 0; i < retries; i++) {
     try {
       const res = await fetch(url, { headers });
@@ -281,6 +293,7 @@ async function fetchCompeteHub(today) {
       }
       prev = n;
       console.log(`  [competehub/${e.name}] page ${p}: +${n}(累计 ${comps.size})`);
+      if (e.name === "首页") break;
       if (n) await new Promise(r => setTimeout(r, 800));
     }
   }
@@ -300,18 +313,20 @@ function extractJsonLd(html) {
   return out;
 }
 
-async function fetchLablab(today, knownIds) {
-  const BASE = 'https://lablab.ai';
+async function fetchLablab(today) {
+  const BASE = 'https://starfieldlabs.ai';
   const comps = new Map();
-  /* 1) 列表页 ItemList(前 2 页 ≈ 48 个最新活动) */
+  /* Starfield Labs 在 CollectionPage.mainEntity 提供最新活动。 */
   const seen = new Set();
-  for (let p = 1; p <= 2; p++) {
-    const html = await fetchPage(p === 1 ? `${BASE}/ai-hackathons` : `${BASE}/ai-hackathons?page=${p}`, 3, LABLAB_UA);
-    if (!html) break;
-    for (const node of extractJsonLd(html)) {
+  {
+    const html = await fetchPage(BASE+'/ai-hackathons', 3, LABLAB_UA);
+    if (!html) return comps;
+    for (const entry of extractJsonLd(html)) {
+      const node = entry.mainEntity || entry;
       if (node['@type'] !== 'ItemList' || !node.itemListElement) continue;
       for (const item of node.itemListElement) {
         const url = item.url || '';
+        if (!/^https:\/\/(?:starfieldlabs|lablab)\.ai\/ai-hackathons\/[a-z0-9-]+$/i.test(url)) continue;
         const slug = url.split('/ai-hackathons/')[1];
         if (!slug || seen.has(slug)) continue;
         seen.add(slug);
@@ -322,7 +337,7 @@ async function fetchLablab(today, knownIds) {
           location: 'Online', city: null, isChina: false, isOnline: true,
           prize: null, prizeValue: null,
           deadlineText: null, endsAt: null,
-          url, platform: 'Lablab.ai', slug,
+          url, platform: 'Starfield Labs', slug,
         });
       }
     }
@@ -330,9 +345,8 @@ async function fetchLablab(today, knownIds) {
   }
   console.log(`  [lablab] 列表页: ${comps.size} 个活动`);
 
-  /* 2) 进详情页补字段:新活动 + 已知但缺日期/奖金的(每天上限 6 个,控请求量) */
-  const fresh = [...comps.values()].filter(c =>
-    !knownIds.has(c.id) || (c.endsAt == null && c.prize == null)).slice(0, 6);
+  /* 2) 进详情页补字段:仅列表最前的活动(每天上限 6 个,控请求量) */
+  const fresh = [...comps.values()].slice(0, 6);
   for (const c of fresh) {
     const html = await fetchPage(c.url, 2, LABLAB_UA);
     if (!html) continue;
@@ -340,7 +354,7 @@ async function fetchLablab(today, knownIds) {
     if (ev) {
       if (ev.startDate) {
         const start = new Date(ev.startDate), end = ev.endDate ? new Date(ev.endDate) : null;
-        if (today < start) { c.endsAt = iso(start); c.deadlineText = `开始 ${iso(start)}`; }
+        if (today < start) { c.startsAt = iso(start); c.endsAt = end ? iso(end) : null; c.deadlineText = '开始 ' + c.startsAt; }
         else if (end && today <= end) { c.endsAt = iso(end); c.deadlineText = `进行中,结束 ${iso(end)}`; }
         else { c.endsAt = 'ended'; }
       }
@@ -362,9 +376,33 @@ async function fetchLablab(today, knownIds) {
 
 /* ================= 主流程 ================= */
 
+// Public contest list. AtCoder gives JST start times and duration, not an application deadline.
+async function fetchAtcoder(now) {
+ const html = await fetchPage('https://atcoder.jp/contests/?lang=en');
+ const out=[];
+ for(const table of (html||'').matchAll(/id="contest-table-(?:active|upcoming)"([\s\S]*?)<\/table>/g)){
+  for(const row of table[1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)){
+   const link=row[1].match(/href="\/contests\/([\w-]+)">([^<]+)<\/a>/);
+   const stamp=row[1].match(/<time[^>]*>([\d-]+) ([\d:]+)\+0900/);
+   const length=row[1].match(/<td[^>]*>(\d+):(\d+)<\/td>/);
+   if(!link||!stamp||!length)continue;
+   const start=Date.parse(stamp[1]+'T'+stamp[2]+'+09:00');
+   const end=start+(Number(length[1])*60+Number(length[2]))*60000;
+   if(!Number.isFinite(end)||end<=now.getTime())continue;
+   const local=ms=>new Date(ms+8*3600000).toISOString().slice(0,16).replace('T',' ');
+   out.push({id:'atcoder:'+link[1],source:'atcoder',platform:'AtCoder',
+    title:stripToSegments(link[2]).join(' '),category:'Algorithm',tags:['算法','AtCoder'],
+    location:'Online',isOnline:true,city:null,isChina:false,teams:null,prize:null,prizeValue:null,
+    startsAt:local(start).slice(0,10),startTime:local(start),endsAt:local(end).slice(0,10),endTime:new Date(end).toISOString(),
+    url:'https://atcoder.jp/contests/'+link[1],deadlineText:null});
+  }
+ }
+ return out;
+}
+
 async function main() {
   const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const today = new Date(iso(new Date(now.getTime() + 8 * 3600000)) + "T00:00:00Z");
   const todayIso = iso(today);
 
   const prevData = fs.existsSync(OUT) && !DRY
@@ -379,16 +417,31 @@ async function main() {
 
   console.log(`[${now.toISOString()}] 多源抓取开始...`);
   const ch = await fetchCompeteHub(today);
-  const lb = await fetchLablab(today, new Set([...ch.keys(), ...prevMap.keys()]));
+  const lb = await fetchLablab(today);
   console.log(`  源汇总: competehub ${ch.size} + lablab ${lb.size}`);
 
   /* 合并:competehub 优先(字段全);lablab 独有的补入;
      标题相似去重(competehub 会转收录 lablab 活动,如 AssemblyAI) */
   const normTitle = t => t.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]/g, '');
-  const chTitles = new Set([...ch.values()].map(c => normTitle(c.title)));
-  const merged = new Map(ch);
+  const chTitles = new Set();
+  const ac = await fetchAtcoder(now);
+  if (!ch.size && !lb.size && !ac.length) throw new Error("无有效来源，保留上次快照");
+  const merged = new Map(ac.map(c=>[c.id,c]));
+  for(const c of ch.values()){
+    const key = normTitle(c.title);
+    if (chTitles.has(key)) continue;
+    chTitles.add(key);
+    if (c.location === 'URLS') { c.location='待确认'; c.isOnline=null; }
+    merged.set(c.id,c);
+  }
   for (const c of lb.values()) {
-    if (!chTitles.has(normTitle(c.title))) merged.set(c.id, c);
+    if (!c.endsAt || c.endsAt === 'ended') continue;
+    const key = normTitle(c.title);
+    for(const other of merged.values()){
+      const alt=normTitle(other.title);
+      if(other.source==='competehub' && (alt===key || (key.length>12 && alt.startsWith(key+'with') && c.prizeValue && c.prizeValue===other.prizeValue))) merged.delete(other.id);
+    }
+    merged.set(c.id, c);
   }
   console.log(`  合并去重后: ${merged.size}(剔除与主源重复 ${lb.size + ch.size - merged.size})`);
 
@@ -400,20 +453,21 @@ async function main() {
     if (c.endsAt === 'ended' || (c.endsAt && c.endsAt < todayIso)) {
       dropped.push([c.title, '已结束']); continue;
     }
-    const type = classify(c.title, c.category, c.tags);
+    const type = c.source === 'atcoder' ? 'pure_coding' : classify(c.title, c.category, c.tags);
     if (!type) { dropped.push([c.title, `${c.category}/${c.tags[0] || '-'}`]); continue; }
     const old = prevMap.get(c.id);
     /* 字段级合并:本次为 null(未知)时保留历史值 —— lablab 列表骨架只有 name+url,
        直接覆盖会把详情页补过的奖金/日期清掉(2026-08-25 踩坑) */
     const rec = { ...old, ...c };
-    if (old) for (const k of Object.keys(old)) {
-      if (rec[k] == null && old[k] != null) rec[k] = old[k];
+    if (old && c.source !== "atcoder") for (const k of Object.keys(old)) {
+      if (k !== "isOnline" && rec[k] == null && old[k] != null) rec[k] = old[k];
     }
+    if (rec.endsAt && rec.endsAt < todayIso) continue;
     keep({ ...rec, type, firstSeen: old?.firstSeen || todayIso });
   }
   /* 历史保留:未再见到但未过期的(列表波动防闪失) */
   for (const old of prevMap.values()) {
-    if (seen.has(old.id)) continue;
+    if (old.source==='atcoder' || seen.has(old.id) || merged.has(old.id) || !old.endsAt || chTitles.has(normTitle(old.title)) || old.stale) continue;
     if (old.endsAt && old.endsAt < todayIso) continue;
     keep(old, true);
   }
@@ -428,10 +482,11 @@ async function main() {
   const offCount = kept.filter(c => !c.isOnline).length;
   console.log(`\n  地点分布: 线上 ${kept.length - offCount} | 线下 ${offCount}(其中中国城市 ${cnCount})`);
 
+  if (!kept.some(c => !c.stale && c.endsAt)) throw new Error("无有效赛事，保留旧数据");
   if (!DRY) {
     const out = {
       updatedAt: now.toISOString(),
-      source: 'AI赛事通(competehub.dev) + lablab.ai 多源聚合',
+      source: 'AI赛事通(competehub.dev) + Starfield Labs + AtCoder',
       sourceUrl: 'https://www.competehub.dev',
       license: '数据来自各源站公开页面,仅作引用聚合,每条附原文链接',
       totalScanned: merged.size,

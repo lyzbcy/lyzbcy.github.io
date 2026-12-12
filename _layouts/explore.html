@@ -1,0 +1,34 @@
+---
+---
+{% assign section = page.section | default: page.type | default: 'archives' %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ page.title | escape }} · 捞鱼的主页</title>
+<meta name="description" content="{{ page.description | default: '按分类和标签查找捞鱼的笔记、项目和生活记录。' | escape }}">
+<link rel="canonical" href="https://lyzbcy.github.io{{ page.url | escape }}">
+<link rel="icon" href="/assets/portal/celebrate.webp">
+<meta name="theme-color" content="#0b0c1e">
+<link rel="stylesheet" href="/assets/portal/home.css?v={{site.time | date: '%s'}}">
+<link rel="stylesheet" href="/assets/portal/explore.css?v={{site.time | date: '%s'}}">
+<script defer src="/assets/portal/offline.js"></script>
+</head>
+<body class="sub" data-section="{{ section | escape }}">
+<header class="wrap">
+<a class="brand" href="/"><img src="/assets/portal/celebrate.webp" alt="">捞鱼的主页</a>
+<nav aria-label="主导航"><a href="/archives/">笔记</a><a href="/ar/">AR 乐园</a><a href="/aicoding/">比赛</a><a href="/world/">捞鱼星球</a><a href="/about/">关于我</a></nav>
+<a class="cta" href="/#guest">留言 ↗</a>
+</header>
+<main class="wrap">
+{% case section %}
+{% when 'about' %}{% include profile.html %}
+{% when 'ar' %}{% include playground.html %}
+{% when 'aicoding' %}{% include aicoding-board.html %}
+{% else %}{% include notebook.html %}
+{% endcase %}
+</main>
+<footer class="wrap"><span>© {{site.time | date: '%Y'}} 捞鱼 · lyzbcy</span><a href="/">回到首页</a><a href="/software/">软件中心</a><a href="/corporate-website/">工作室 ↗</a></footer>
+<script defer src="/assets/portal/explore.js?v={{site.time | date: '%s'}}"></script>
+</body></html>

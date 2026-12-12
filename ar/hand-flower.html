@@ -5,7 +5,7 @@ layout: none
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>手势生花 - 手指艺术滤镜</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -40,7 +40,9 @@ canvas{position:fixed;top:0;left:0;width:100%;height:100%}
 #perm p{opacity:.6;max-width:300px}
 #perm button{background:linear-gradient(135deg,#f8cdda,#f093fb);border:none;color:#1a1a2e;padding:14px 32px;border-radius:30px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:20px}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<link rel="stylesheet" href="/assets/portal/camera.css">
+<link rel="icon" href="/assets/portal/celebrate.webp">
 </head>
 <body>
 <div id="loading">
@@ -59,7 +61,7 @@ canvas{position:fixed;top:0;left:0;width:100%;height:100%}
 </div>
 <div id="perm"><h2>需要摄像头权限</h2><p>手指艺术滤镜需要摄像头实时追踪手部与人体。</p><button onclick="startCam()">开启摄像头</button></div>
 <video id="video" autoplay playsinline muted></video>
-<div id="header"><a id="back-btn" href="ar-game-lobby.html">← 返回</a><div id="title">手势生花 · 艺术滤镜</div></div>
+<div id="header"><a id="back-btn" href="/ar/">← 返回</a><div id="title">手势生花 · 艺术滤镜</div></div>
 <div id="effects">
   <div class="eff off" id="eff-0"><span class="dot" style="background:#f8cdda"></span>拇指+食指 · 水彩</div>
   <div class="eff off" id="eff-1"><span class="dot" style="background:#4a3728"></span>中指+无名指 · 墨韵</div>
@@ -67,7 +69,11 @@ canvas{position:fixed;top:0;left:0;width:100%;height:100%}
 <div id="status">张开手指即可在身体上绘制艺术滤镜</div>
 <div id="hint">张开相邻手指构成平面 → 滤镜仅在身体上生效<br>手指间距控制平面大小 · 效果随手指运动实时变化</div>
 
+<div id="entry"><section><img src="/assets/portal/peek.webp" alt=""><h1>手势生花</h1><p id="stage-info">点击开始后会下载追踪模型并申请相机权限。画面在本机处理，退出时关闭相机。</p><button id="enter-ar">开始体验</button><a href="/ar/">← 回到星海鱼塘</a></section></div>
+<script src="/assets/portal/camera.js"></script>
 <script type="module">
+await window.arReady;
+const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
 // Sticker rain + loading bar
 (function stickerLoading(){
   const stickers=['🌸','🌺','🦞','🌷','💮','✨','🎨'];
@@ -186,28 +192,29 @@ vec3 fxInk(vec2 uv,float t){
 
 void main(){
   vec2 uv=vec2(1.0-vUv.x,vUv.y);
+  vec2 point=vec2(uv.x,1.0-uv.y);
   vec3 vid=texture2D(uVideo,uv).rgb;
-  float body=texture2D(uBody,uv).r;
+  float body=texture2D(uBody,vec2(uv.x,1.0-uv.y)).r;
   vec3 col=vid;
   float fx=0.0;
 
   for(int i=0;i<5;i++){
     float act=uPA[i];
     if(act<0.02)continue;
-    float iq=inQ2(vUv,uPC[i]);
+    float iq=inQ2(point,uPC[i]);
     if(iq<0.5)continue;
 
-    float sm=smoothstep(0.0,0.05,eDist(vUv,uPC[i]));
+    float sm=smoothstep(0.0,0.05,eDist(point,uPC[i]));
     float a=act*sm;
     vec3 ef=vid;
 
-    if(i==0) ef=fxWater(vUv,uTime);
-    else if(i==1) ef=fxInk(vUv,uTime);
+    if(i==0) ef=fxWater(uv,uTime);
+    else if(i==1) ef=fxInk(uv,uTime);
 
     float mask=smoothstep(0.25,0.55,body);
     col=mix(col,ef,a*mask*0.85);
 
-    float ed=eDist(vUv,uPC[i]);
+    float ed=eDist(point,uPC[i]);
     float bd=abs(body-0.5);
     float eg=exp(-ed*30.0)*exp(-bd*8.0)*act;
     float rip=sin(ed*80.0-uTime*4.0)*0.5+0.5;
@@ -227,9 +234,38 @@ const statusEl=document.getElementById('status');
 const scene=new THREE.Scene();
 const cam=new THREE.Camera();
 const ren=new THREE.WebGLRenderer({antialias:false});
-ren.setSize(innerWidth,innerHeight);
-ren.setPixelRatio(Math.min(devicePixelRatio,2));
+ren.setSize(video.videoWidth||640,video.videoHeight||480,false);
+ren.setPixelRatio(1);
+ren.domElement.style.objectFit='cover';
 document.body.appendChild(ren.domElement);
+const petals=document.createElement('canvas'),ctx=petals.getContext('2d'),trail=[];
+petals.style.pointerEvents='none';
+document.body.appendChild(petals);
+const bloom=location.pathname.includes('flower');
+function paintFingers(hands,now){
+  if(petals.width!==innerWidth||petals.height!==innerHeight){
+    petals.width=innerWidth;petals.height=innerHeight;
+  }
+  const zoom=Math.max(innerWidth/video.videoWidth,innerHeight/video.videoHeight);
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  for(const hand of hands||[]){
+    const p=hand[8],x=innerWidth/2+(.5-p.x)*video.videoWidth*zoom,y=innerHeight/2+(p.y-.5)*video.videoHeight*zoom;
+    if(!trail.some(f=>now-f.start<175&&Math.hypot(x-f.x,y-f.y)<25)){
+      trail.push({x,y,start:now,hue:(bloom?335:189)+Math.random()*55});
+    }
+  }
+  while(trail.length&&now-trail[0].start>1450)trail.shift();
+  for(const f of trail){
+    const age=(now-f.start)/1450;
+    ctx.save();ctx.translate(f.x,f.y-age*55);ctx.rotate(age*3+f.hue);
+    ctx.globalAlpha=1-age;ctx.fillStyle='hsl('+f.hue+' 95% 75%)';
+    ctx.shadowBlur=13;ctx.shadowColor=ctx.fillStyle;
+    for(let i=0;i<5;i++){
+      ctx.rotate(Math.PI*2/5);ctx.beginPath();ctx.ellipse(0,10, (bloom?7:2)*(1-age*.4),10,0,0,Math.PI*2);ctx.fill();
+    }
+    ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.fillStyle='#fff6af';ctx.fill();ctx.restore();
+  }
+}
 
 const pU={value:Array.from({length:5},()=>new THREE.Vector4(0,0,0,0))};
 const pA={value:new Float32Array(5)};
@@ -247,7 +283,14 @@ const mat=new THREE.ShaderMaterial({
 scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat));
 
 // Video texture
-const vTex=new THREE.Texture(video);
+const feed=document.createElement('canvas'),buffer=feed.getContext('2d',{alpha:false});
+function upload(){
+ if(feed.width!==video.videoWidth||feed.height!==video.videoHeight){
+   feed.width=video.videoWidth;feed.height=video.videoHeight;
+ }
+ buffer.drawImage(video,0,0);
+}
+const vTex=new THREE.CanvasTexture(feed);vTex.generateMipmaps=false;
 vTex.minFilter=THREE.LinearFilter;vTex.magFilter=THREE.LinearFilter;
 mat.uniforms.uVideo.value=vTex;
 
@@ -283,37 +326,31 @@ const SG=await ImageSegmenter.createFromOptions(fs,{
 });
 
 let lastMask=null;
-SG.setOptions({runningMode:"VIDEO",
-  resultCallback:(r)=>{
-    if(r.categoryMask){
-      const d=r.categoryMask.getAsFloat32Array();
-      const w=r.categoryMask.width||MS,h=r.categoryMask.height||MS;
-      for(let i=0;i<mData.length;i++){
-        const sx=i%MS,sy=(i/MS)|0;
-        const ox=Math.min((sx/MS*w)|0,w-1);
-        const oy=Math.min((sy/MS*h)|0,h-1);
-        mData[i]=Math.max(0,Math.min(255,(d[oy*w+ox]*255)|0));
-      }
-      bTex.needsUpdate=true;
-    }
-    r.close();
+function updateBody(result){
+  const mask=result.confidenceMasks?.[0];
+  if(!mask)return;
+  const data=mask.getAsFloat32Array();
+  for(let i=0;i<mData.length;i++){
+    const x=Math.floor((i%MS)*mask.width/MS),y=Math.floor(Math.floor(i/MS)*mask.height/MS);
+    mData[i]=Math.round(255*data[y*mask.width+x]);
   }
-});
+  bTex.needsUpdate=true;
+}
 
-// Camera
 async function initCam(){
   try{
-    const s=await navigator.mediaDevices.getUserMedia({
+    const s=await window.arRequest({
       video:{width:{ideal:1280},height:{ideal:720},facingMode:'user'}});
-    video.srcObject=s;
+    video.muted=true;video.srcObject=s;
     await video.play();
+    ren.setSize(video.videoWidth,video.videoHeight,false);
     loading.classList.add('hidden');
-    showStatus('张开手指即可在身体上绘制艺术滤镜');
+    showStatus('伸出食指画花，张开两指叠加滤镜');
     setTimeout(()=>statusEl.classList.remove('show'),3000);
     requestAnimationFrame(loop);
   }catch(e){
     loading.classList.add('hidden');
-    document.getElementById('perm').style.display='flex';
+    window.arProblem();
   }
 }
 
@@ -357,8 +394,8 @@ function computeP(pl,lm){
 
 function activateP(pl,lm){
   const e1=isExt(lm,pl.f1),e2=isExt(lm,pl.f2);
-  if(!e1||!e2){pl.target=0;return;}
-  pl.target=spread(lm,pl.f1,pl.f2)>0.06?1:0;
+  if(!e1||!e2)return;
+  if(spread(lm,pl.f1,pl.f2)>0.06)pl.target=1;
 }
 
 function smoothP(pl,dt){
@@ -378,10 +415,11 @@ function loop(ts){
   lt=ts;fc++;
 
   mat.uniforms.uTime.value=ts*0.001;
-  vTex.needsUpdate=true;
+  upload();vTex.needsUpdate=true;
 
   const t=performance.now();
   const hr=HL.detectForVideo(video,t);
+  paintFingers(hr.landmarks,t);
 
   for(const pl of planes)pl.target=0;
 
@@ -402,7 +440,7 @@ function loop(ts){
 
   // Body segmentation every 2 frames
   if(fc%2===0){
-    try{SG.segmentAsync(video,t);}catch(e){}
+    SG.segmentForVideo(video,t,updateBody);
   }
 
   // Zero texture when inactive
@@ -427,7 +465,7 @@ function showStatus(t){statusEl.textContent=t;statusEl.classList.add('show');}
 window.startCam=initCam;
 
 window.addEventListener('resize',()=>{
-  ren.setSize(innerWidth,innerHeight);
+  ren.setSize(video.videoWidth||640,video.videoHeight||480,false);
   mat.uniforms.uRes.value=innerWidth/innerHeight;
 });
 

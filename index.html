@@ -3,6 +3,10 @@ layout: portal
 title: 捞鱼的个人主页
 ---
 <details class="guest" id="guest">
-  <summary>留言板 <span>写下想法或建议 ↗</span></summary>
+  <summary>留言板 <span>展开留言区 ↓</span></summary>
+  <p>想提建议，或只是来打个招呼？可以用 GitHub 登录后公开留言，也可以直接发邮件给我。</p>
+  <div class="guest-links"><a href="https://github.com/lyzbcy/lyzbcy.github.io/discussions/5" target="_blank" rel="noopener">在 GitHub 留言 ↗</a><a href="mailto:lyzbcy@qq.com">写邮件给捞鱼 ↗</a></div>
+  <p id="guest-status" role="status"></p>
+  <button hidden id="guest-retry">重新加载留言板</button>
   <div class="giscus"></div>
 </details>

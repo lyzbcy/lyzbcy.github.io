@@ -19,7 +19,7 @@
 {"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"捞鱼","alternateName":"lyzbcy","url":"https://lyzbcy.github.io/","sameAs":["https://github.com/lyzbcy","https://space.bilibili.com/523537443"],"worksFor":{"@type":"Organization","name":"捞鱼工作室","url":"https://lyzbcy.github.io/corporate-website/"}}}
 </script>
 <script defer src="/assets/portal/offline.js"></script>
-</head>
+<script defer src="/assets/portal/guest.js?v={{ site.time | date: '%s' }}"></script></head>
 <body>
 {% assign catalog = site.data.software %}
 <header class="wrap">
@@ -45,6 +45,7 @@
    <div class="landing"><h2>捞鱼星球</h2><span>骑鲸追星，去灯塔读笔记</span></div><b aria-hidden="true">↗</b>
   </a>
  </div>
+ <div class="phone-links"><a href="/ar/">✦ AR 乐园</a><a href="/aicoding/">编程比赛</a><a href="/tags/">标签</a><a href="#guest">留言</a></div>
  <section id="tools">
   <div class="row"><h2><img src="/assets/portal/peek.webp" alt="">捞鱼软件中心</h2><a href="https://lyzbcy.top/">全部工具 ↗</a></div>
   <div class="tools">
@@ -61,10 +62,11 @@
    <div class="row"><h2><img src="/assets/portal/desk.webp" alt="">捞鱼的笔记</h2>
     <select id="sort" aria-label="笔记排序"><option value="updated">最近更新</option><option value="published">最近发布</option></select>
    </div>
+   <div class="hot" id="hot"><a href="/tags/">全部标签 ↗</a></div>
    <div class="panel list" id="list" data-page="{{ paginator.page | default: 1 }}" data-size="{{ site.paginate }}">
     {% for post in site.posts %}{% unless post.hidden %}
     {% assign changed = post.last_modified_at | default: post.date %}
-    <a class="note" href="{{ post.url | escape }}" data-tags="{{ post.tags | join: ' ' | escape }}" data-updated="{{ changed | date: '%Y-%m-%d' }}" data-published="{{ post.date | date: '%Y-%m-%d' }}">
+    <a class="note" href="{{ post.url | escape }}" data-topics="{{post.tags | join: '|' | escape}}" data-tags="{{ post.tags | join: ' ' | escape }}" data-updated="{{ changed | date: '%Y-%m-%d' }}" data-published="{{ post.date | date: '%Y-%m-%d' }}">
       <span>{{ post.categories | first | default: '随笔' | escape }}</span><strong>{{ post.title | escape }}{% if post.encrypted %} · 已加密{% endif %}</strong><time>{{ changed | date: '%Y-%m-%d' }}</time>
     </a>{% endunless %}{% endfor %}
    </div>
@@ -72,15 +74,19 @@
   </section>
   <aside>
    <div class="row"><h2><img src="/assets/portal/lucky.webp" alt="">随便逛逛</h2></div>
-   <div class="panel shortcuts"><a href="/categories/">文章分类</a><a href="/tags/">标签索引</a><a href="/calendar/">捞鱼日历</a><a href="/ar/">AR 体验</a><a href="/aicoding/">AI Coding</a><a href="/corporate-website/projects/">作品档案</a></div>
+   <div class="panel shortcuts"><a href="/categories/">文章分类</a><a href="/tags/">标签索引</a><a href="#guest">留言板</a><a href="/ar/">AR 乐园</a><a href="/aicoding/">编程比赛</a><a href="/corporate-website/projects/">作品档案</a></div>
    <a class="panel guide" href="/software/"><img src="/assets/portal/hello.webp" alt=""><span>软件中心指南<small>Windows 和 macOS 下载说明</small></span>↗</a>
   </aside>
  </div>
  {{ content }}
 </main>
-<footer class="wrap"><span>© {{ site.time | date: '%Y' }} 捞鱼 · lyzbcy</span><a href="https://space.bilibili.com/523537443">哔哩哔哩</a><a href="/feed.xml">RSS</a><a href="/about/">联系我</a></footer>
+<footer class="wrap"><span>© {{ site.time | date: '%Y' }} 捞鱼 · lyzbcy</span><a href="https://space.bilibili.com/523537443">哔哩哔哩</a><a href="/feed.xml">RSS</a><a href="#guest">留言板</a></footer>
 <dialog id="search" aria-label="搜索"><form method="dialog"><input type="search" id="query" placeholder="输入软件名、用途、文章或标签" aria-label="搜索词" autofocus><button>关闭</button></form>
  <div id="results" aria-live="polite">
+ <a href="/ar/" data-tags="相机 摄像头 体感 鱼塘 手势 小游戏">AR 乐园<small>互动</small></a>
+ <a href="/aicoding/" data-tags="算法 coding 比赛 黑客松 编程">AI Coding 比赛<small>赛程</small></a>
+ <a href="/tags/" data-tags="归档 标签 搜索">笔记分类与标签<small>笔记</small></a>
+ <a href="/#guest" data-tags="联系 建议 反馈">留言板<small>互动</small></a>
  {% for tool in catalog.products %}<a href="{{ tool.siteUrl }}" data-tags="{{ tool.summary | escape }} {{ tool.platform }} {{ tool.id }}">{{ tool.name }}<small>{{ tool.category }}</small></a>{% endfor %}
  </div><p hidden id="empty">没找到匹配项，试试“火花”或“健身”。</p>
 </dialog>

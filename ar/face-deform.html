@@ -5,7 +5,7 @@ layout: none
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>👹 面部变形 | Face Warp AR</title>
 <style>
 :root{--neon-pink:#ff2d95;--neon-cyan:#0ff;--neon-yellow:#ffe600;--neon-purple:#b44dff;--neon-green:#39ff14;--neon-orange:#ff6b35}
@@ -50,6 +50,8 @@ video { display: none; }
 #hand-indicator .dot { width: 8px; height: 8px; border-radius: 50%; background: #ff4444; transition: background 0.3s; }
 #hand-indicator .dot.active { background: #44ff44; }
 </style>
+<link rel="stylesheet" href="/assets/portal/camera.css">
+<link rel="icon" href="/assets/portal/celebrate.webp">
 </head>
 <body>
 <div id="loading">
@@ -75,7 +77,7 @@ video { display: none; }
 <canvas id="gl-canvas"></canvas>
 <canvas id="overlay-canvas"></canvas>
 <div id="header">
-  <a id="back-btn" href="/ar-game-lobby.html">← 返回游戏厅</a>
+  <a id="back-btn" href="/ar/">← 返回乐园</a>
   <div id="title">捏脸 AR</div>
 </div>
 <div id="hand-indicator">
@@ -89,8 +91,11 @@ video { display: none; }
   <button class="ctrl-btn" onclick="cycleStrength()">形变力度: 中</button>
 </div>
 
+<div id="entry"><section><img src="/assets/portal/peek.webp" alt=""><h1>捏脸实验室</h1><p id="stage-info">点击开始后会下载追踪模型并申请相机权限。画面在本机处理，退出时关闭相机。</p><button id="enter-ar">开始体验</button><a href="/ar/">← 回到星海鱼塘</a></section></div>
+<script src="/assets/portal/camera.js"></script>
 <script type="module">
-import { FaceLandmarker, HandLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/vision_bundle.mjs";
+await window.arReady;
+const { FaceLandmarker, HandLandmarker, FilesetResolver } = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/vision_bundle.mjs");
 
 // ====== DOM ======
 const video = document.getElementById('video');
@@ -270,27 +275,28 @@ async function init() {
     await startCamera();
   } catch (e) {
     console.error(e);
-    loading.innerHTML = '<p style="color:#ff6b6b">加载失败: ' + e.message + '</p>';
+    console.warn(e);window.arProblem();
   }
 }
 
 window.startCamera = async function() {
   document.getElementById('perm').style.display = 'none';
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({
+    const stream = await window.arRequest({
       video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }
     });
-    video.srcObject = stream;
-    video.onloadedmetadata = () => {
+    video.muted = true; video.srcObject = stream;
+    await video.play();
+    {
       const vw = video.videoWidth, vh = video.videoHeight;
       glCanvas.width = vw; glCanvas.height = vh;
       overlayCanvas.width = vw; overlayCanvas.height = vh;
       gl.viewport(0, 0, vw, vh);
       showStatus('用手在脸前推动即可形变面部');
       detect();
-    };
+    }
   } catch (e) {
-    document.getElementById('perm').style.display = 'flex';
+    window.arProblem();
   }
 };
 
@@ -388,12 +394,12 @@ function processHandDeform(faceRes, handRes) {
 function injectDisplacement(cx, cy, dx, dy, radius, maxOffset) {
   // 将归一化坐标转为位移场坐标
   const fieldCx = Math.floor(cx * DW);
-  const fieldCy = Math.floor(cy * DH);
+  const fieldCy = Math.floor((1-cy) * DH);
   const fieldR = Math.max(3, Math.floor(radius * Math.max(DW, DH)));
 
   // 将位移映射到 [0, 255] 范围
   const normDx = Math.max(-1, Math.min(1, dx / maxOffset));
-  const normDy = Math.max(-1, Math.min(1, dy / maxOffset));
+  const normDy = Math.max(-1, Math.min(1, -dy / maxOffset));
 
   for (let fy = Math.max(0, fieldCy - fieldR); fy < Math.min(DH, fieldCy + fieldR); fy++) {
     for (let fx = Math.max(0, fieldCx - fieldR); fx < Math.min(DW, fieldCx + fieldR); fx++) {
@@ -426,12 +432,20 @@ function decayDisplacement() {
 }
 
 // ====== WebGL 渲染 ======
+const feed=document.createElement('canvas'),buffer=feed.getContext('2d',{alpha:false});
+function upload(){
+ if(feed.width!==video.videoWidth||feed.height!==video.videoHeight){
+   feed.width=video.videoWidth;feed.height=video.videoHeight;
+ }
+ buffer.drawImage(video,0,0);
+}
 function renderFrame() {
+  upload();
   // 更新视频纹理
   gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D, videoTex);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, feed);
 
   // 更新位移场纹理
   gl.activeTexture(gl.TEXTURE1);

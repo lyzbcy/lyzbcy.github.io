@@ -1,0 +1,28 @@
+<section class="splash panel compact">
+<div class="label">FIELD NOTES &nbsp; / &nbsp; LYZBCY</div>
+<h1>捞鱼的笔记</h1>
+<p>按分类找方向，再点标签缩小范围。选中多个标签，能找到同时包含它们的文章。</p>
+<img class="portrait" src="/assets/portal/desk.webp" alt="">
+</section>
+<div id="notebook" data-term="{{page.title | escape}}">
+<div class="bar">
+ <input type="search" placeholder="搜标题、分类或标签" aria-label="搜索笔记" id="words">
+ <select id="order" aria-label="排序"><option value="updated">最近更新</option><option value="published">最近发布</option><option value="oldest">最早发布</option></select>
+</div>
+<div class="panel taxonomy">
+ <div class="switch" role="group" aria-label="筛选方式"><button id="byCategory">分类</button><button id="byTag">标签</button><button id="byYear">年份</button></div>
+ <div class="chips" id="terms"></div><button hidden id="expandTerms">展开全部</button>
+</div>
+<div class="bar chosen"><strong id="matches" aria-live="polite"></strong><div class="chips" id="active"></div><button id="clear">清空筛选</button></div>
+<div class="panel results" id="articles">
+ {% for post in site.posts %}{% unless post.hidden %}
+ {% assign changed = post.last_modified_at | default: post.date %}
+ <article class="record" data-published="{{post.date | date: '%Y-%m-%d'}}" data-updated="{{changed | date: '%Y-%m-%d'}}">
+ <div class="meta">{% for name in post.categories %}<button data-kind="cat">{{name | escape}}</button>{% endfor %}<time>{{post.date | date: '%Y-%m-%d'}}</time></div>
+ <a href="{{post.url | escape}}">{{post.title | escape}}{% if post.encrypted %} · 已加密{% endif %}</a>
+ <div class="keywords">{% for tag in post.tags %}<button data-kind="tag">{{tag | escape}}</button>{% endfor %}</div>
+ </article>
+ {% endunless %}{% endfor %}
+</div>
+<p class="empty panel" id="nothing" hidden>没找到符合全部条件的笔记。去掉一个标签或清空筛选试试。</p>
+</div>
