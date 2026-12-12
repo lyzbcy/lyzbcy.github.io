@@ -93,7 +93,7 @@ form{gap:10px}input{flex:1;min-width:0;font-size:16px;padding:10px}
  nav{order:5;width:100%;justify-content:space-between;font-size:14px;gap:4px}nav a{padding:6px 0}
  .intro{gap:13px}.hero{align-items:start;min-height:0}.copy{padding:25px 5% 21px;width:100%}
  .label{font-size:9px;letter-spacing:1.25px}h1{font-size:clamp(28px,6.9vw,38px);margin:15px 0 12px}.copy p{max-width:52%;font-size:13px}.copy br{display:none}
- .art{width:45%;height:66%;top:12%}.girl{width:64%;bottom:1%;left:6%}.boy{width:74%;top:4%}.art i{font-size:17px;top:7%;left:15%}.art b{height:9px}
+ .art{width:min(44%,220px);height:66%;top:12%}.girl{width:64%;bottom:1%;left:6%}.boy{width:69%;top:4%}.art i{font-size:17px;top:7%;left:15%}.art b{height:9px}
  .actions{gap:14px;margin-top:22px;font-size:14px}.cta{padding:11px 14px;gap:6px}
  .panel{border-radius:17px}.planet{min-height:120px}.planet b{font-size:18px;line-height:32px;width:34px}.landing span{font-size:12px}
  .tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tool{padding:13px}.tool img{position:static;margin-bottom:8px;width:39px;height:39px}

@@ -80,7 +80,7 @@
 <footer class="wrap"><span>© {{ site.time | date: '%Y' }} 捞鱼 · lyzbcy</span><a href="https://space.bilibili.com/523537443">哔哩哔哩</a><a href="/feed.xml">RSS</a><a href="/about/">联系我</a></footer>
 <dialog id="search" aria-label="搜索"><form method="dialog"><input type="search" id="query" placeholder="输入软件名、用途、文章或标签" aria-label="搜索词" autofocus><button>关闭</button></form>
  <div id="results" aria-live="polite">
- {% for tool in catalog.products %}<a href="{{ tool.siteUrl }}" data-tags="{{ tool.summary | escape }} {{ tool.platform }}">{{ tool.name }}<small>{{ tool.category }}</small></a>{% endfor %}
+ {% for tool in catalog.products %}<a href="{{ tool.siteUrl }}" data-tags="{{ tool.summary | escape }} {{ tool.platform }} {{ tool.id }}">{{ tool.name }}<small>{{ tool.category }}</small></a>{% endfor %}
  </div><p hidden id="empty">没找到匹配项，试试“火花”或“健身”。</p>
 </dialog>
 </body>

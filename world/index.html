@@ -291,7 +291,11 @@
     .exploring #guide{display:flex}
     #guide button{padding:11px 15px;background:#151632cc;font-size:14px;white-space:nowrap}
     #guide button:hover,#loading a:hover{background:#5445ad}
-    #dialog-box{max-height:86dvh;overflow:auto}
+    #dialog-box{max-height:86dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+    #dialog-box .close-btn{position:sticky;bottom:0;z-index:1;background:#211a45;color:white;border:1px solid #9887ce;box-shadow:0 4px 12px #20123a40}
+    #dialog-box .close-btn:hover{background:#42338a}
+    #dialog-box .articles{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+    @media(max-width:480px){#dialog-box{padding:21px 14px} .article-top{gap:5px}}
     #hud,#controls-hint{pointer-events:none}
     #canvas,#joystick-zone{touch-action:none}
     @media(max-width:800px),(pointer:coarse){
@@ -362,7 +366,7 @@
 
   <!-- Dialog overlay -->
   <div id="dialog-overlay">
-    <div id="dialog-box">
+    <div id="dialog-box" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
       <h2 id="dialog-title"></h2>
       <div id="dialog-meta">
         <span id="dialog-tag">Node</span>

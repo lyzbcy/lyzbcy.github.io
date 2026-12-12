@@ -74,7 +74,7 @@ function showToast(message) {
     toast.className = "share-toast show";
     setTimeout(function(){ 
         toast.className = toast.className.replace("show", ""); 
-    }, 2000); // Shorter duration for snappier feel
+    }, 2000);
 }
 
 function copyToClipboard(text, successMsg) {
@@ -83,7 +83,6 @@ function copyToClipboard(text, successMsg) {
             showToast(successMsg);
         }, function(err) {
             console.error('Could not copy text: ', err);
-            // Fallback for older browsers
             fallbackCopyTextToClipboard(text, successMsg);
         });
     } else {
@@ -106,7 +105,7 @@ function fallbackCopyTextToClipboard(text, successMsg) {
     document.body.removeChild(textArea);
 }
 
-var shareUrl = document.getElementById('share-url').innerText;
+var shareUrl = document.getElementById('share-url').textContent.trim();
 
 function handleCopyLink() {
     copyToClipboard(shareUrl, "复制成功");

@@ -103,6 +103,8 @@ export class NPCDialog {
     }
 
     this.overlay.classList.add('visible');
+    document.getElementById('dialog-box').scrollTop = 0;
+    this.closeBtn.focus({preventScroll:true});
 
     if (document.pointerLockElement) {
       document.exitPointerLock();

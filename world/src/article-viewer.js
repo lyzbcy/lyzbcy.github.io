@@ -128,7 +128,7 @@ export class ArticleViewer {
       this.overlay.classList.remove('visible');
       this.book.classList.remove('closing');
       setTimeout(() => {
-        this.iframe.src = 'about:blank';
+        if (!this.isOpen) this.iframe.src = 'about:blank';
       }, 300);
       window.dispatchEvent(new CustomEvent('article-viewer:close'));
       if (this._resolveClose) {

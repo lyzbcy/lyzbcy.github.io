@@ -1,0 +1,55 @@
+---
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>捞鱼软件中心 · 下载与产品目录 | 捞鱼工作室</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="canonical" href="https://lyzbcy.github.io/software/">
+<link rel="icon" href="/assets/portal/celebrate.webp">
+<link rel="stylesheet" href="/assets/portal/home.css?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="/assets/portal/library.css?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+{% assign catalog = site.data.software %}
+<header class="wrap">
+ <a class="brand" href="/"><img src="/assets/portal/celebrate.webp" alt="">捞鱼的主页</a>
+ <a href="/corporate-website/">捞鱼工作室 ↗</a>
+</header>
+<main class="wrap">
+ <section class="hero panel">
+  <div class="art" aria-hidden="true"><b></b><img class="boy" src="/assets/portal/celebrate.webp" alt=""><img class="girl" src="/assets/portal/cheer.webp" alt=""></div>
+  <div class="copy">
+   <div class="label">LAOYU SOFTWARE CENTER</div>
+   <h1>捞鱼软件中心</h1>
+   <p>在电脑上查找、安装、更新和打开捞鱼工作室的工具。</p>
+   <div class="actions"><a class="cta" href="{{ catalog.center.downloadUrl }}">下载软件中心 ↓</a><a href="https://lyzbcy.top/">浏览网页版 ↗</a></div>
+  </div>
+ </section>
+ <div class="help panel">{{ content }}</div>
+ <div class="row"><h2><img src="/assets/portal/peek.webp" alt="">产品目录</h2><span>共 {{ catalog.products.size }} 项</span></div>
+ {% assign groups = catalog.products | map: 'category' | uniq %}
+ <nav aria-label="跳至分类">{% for group in groups %}<a href="#section-{{ forloop.index }}">{{ group }}</a>{% endfor %}</nav>
+ {% for group in groups %}
+ <section class="shelf" id="section-{{ forloop.index }}">
+  <h3>{{ group }}</h3>
+  <div class="grid">
+   {% assign items = catalog.products | where: 'category', group %}
+   {% for item in items %}
+    <a href="{{ item.siteUrl }}" class="panel app">
+     {% if item.iconImage %}<img loading="lazy" alt="" src="/corporate-website/{{ item.iconImage }}">{% else %}<img alt="" src="/assets/portal/desk.webp">{% endif %}
+     <div><b>{{ item.name }} ↗</b><small>{{ item.platform }} · {{ item.stage }}</small><p>{{ item.summary }}</p></div>
+    </a>
+   {% endfor %}
+  </div>
+ </section>
+ {% endfor %}
+ <section class="shelf"><h3>更多作品</h3>
+ <nav aria-label="更多作品"><a href="/corporate-website/projects/">作品档案</a><a href="/world/">捞鱼星球</a><a href="https://lyzbcy.top/#project/noodle-ranking">方便面排名</a><a href="https://lyzbcy.top/#project/jnu-canteen-ranking">江南大学食堂排名</a></nav>
+ </section>
+</main>
+<footer class="wrap"><span>© {{ site.time | date: '%Y' }} 捞鱼工作室</span><a href="/">返回首页</a><a href="/about/">联系我</a></footer>
+</body>
+</html>

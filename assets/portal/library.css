@@ -1,0 +1,23 @@
+header{justify-content:space-between}
+header>a:last-child{color:var(--muted)}
+.hero{min-height:300px}
+.art{width:min(44%,415px);right:5%}
+.art .girl{width:53%}
+.art .boy{top:4%;width:63%}
+.copy p{max-width:100%}
+.help{padding:22px 26px;margin-top:18px;color:var(--muted);line-height:1.9}
+.help strong{color:white}
+.help a{color:var(--lime)}
+.help p+p{margin-top:8px}
+nav{margin:0;flex-wrap:wrap;gap:9px;justify-content:flex-start}
+nav a{padding:8px 14px;background:#ffffff0b;border:1px solid var(--line);border-radius:11px}
+.shelf{scroll-margin-top:15px}
+.shelf h3{margin:28px 0 13px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.app{display:flex;align-items:flex-start;gap:16px;padding:21px;border-radius:18px}
+.app b{font-size:17px}
+.app img{width:52px;height:52px;object-fit:contain;border-radius:12px}
+.app small{color:#9de9dc}
+.app p{font-size:14px;color:var(--muted);line-height:1.75;margin-top:10px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.art{right:0}.copy p{max-width:60%}}
+@media(max-width:690px){.grid{grid-template-columns:1fr}.art{top:13%;height:68%}.copy p{max-width:53%}.hero{min-height:0}.help,.app{padding:16px}.help{font-size:14px}.app img{width:44px;height:44px}.app b{font-size:16px}.app{gap:12px}header>a:last-child{font-size:13px}nav a{padding:9px 11px}.copy h1{font-size:clamp(25px,7vw,38px)}}
