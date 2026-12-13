@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T22:05:05.199876+08:00",
+  "generated_at": "2026-12-14T01:00:05.406998+08:00",
   "goals": {
     "calories": 1650,
     "water": 2000,
@@ -943,32 +943,12 @@
     }
   },
   "macros": {
-    "carbs_pct": 47,
-    "protein_pct": 21,
-    "fat_pct": 32,
-    "total_cal": 1743
+    "carbs_pct": 48,
+    "protein_pct": 22,
+    "fat_pct": 30,
+    "total_cal": 1635
   },
   "trend": [
-    {
-      "date": "2026-11-29",
-      "calories": 1660,
-      "protein": 113.0,
-      "carbs": 121.0,
-      "fat": 81.0,
-      "water": 1200,
-      "net_calories": 1660,
-      "has_fitness": false
-    },
-    {
-      "date": "2026-11-30",
-      "calories": 1696,
-      "protein": 126,
-      "carbs": 174,
-      "fat": 55,
-      "water": 1650,
-      "net_calories": 1696,
-      "has_fitness": false
-    },
     {
       "date": "2026-12-01",
       "calories": 1791,
@@ -3483,27 +3463,13 @@
   "status": {
     "has_today": false,
     "has_yesterday": false,
-    "today": "2026-12-12",
+    "today": "2026-12-14",
     "is_active": false,
     "is_training_day": false
   },
   "health_score": {
     "today": null,
     "history": [
-      {
-        "date": "2026-11-29",
-        "score": 53,
-        "grade": "⚠️ C",
-        "nutrition": "热量 1660/1644 kcal (20/20); 蛋白 113.0/150g (11/15); 饮水 1200/2000ml (9/15)",
-        "exercise": "今日无训练 (0/20); 组数 0 (0/10)"
-      },
-      {
-        "date": "2026-11-30",
-        "score": 58,
-        "grade": "😐 B",
-        "nutrition": "热量 1696/1646 kcal (20/20); 蛋白 126/150g (13/15); 饮水 1650/2000ml (12/15)",
-        "exercise": "今日无训练 (0/20); 组数 0 (0/10)"
-      },
       {
         "date": "2026-12-01",
         "score": 84,
@@ -3575,9 +3541,9 @@
         "exercise": "训练量 136kg (1/20); 组数 6 (7/10)"
       }
     ],
-    "range_start": "2026-11-29",
-    "range_end": "2026-12-12",
-    "exported_at": "2026-12-12T22:05:05.183205"
+    "range_start": "2026-12-01",
+    "range_end": "2026-12-14",
+    "exported_at": "2026-12-14T01:00:05.390120"
   },
   "food_library": {
     "items": [
