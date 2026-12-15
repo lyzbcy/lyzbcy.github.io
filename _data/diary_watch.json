@@ -1,5 +1,53 @@
 [
   {
+    "date": "2026-12-15",
+    "sleep_minutes": 404,
+    "sleep_score": 87,
+    "steps": null,
+    "exercise_minutes": null,
+    "strength_minutes": null
+  },
+  {
+    "date": "2026-12-14",
+    "sleep_minutes": 379,
+    "sleep_score": 85,
+    "steps": 3918,
+    "exercise_minutes": 25,
+    "strength_minutes": 13
+  },
+  {
+    "date": "2026-12-13",
+    "sleep_minutes": 452,
+    "sleep_score": 66,
+    "steps": 1907,
+    "exercise_minutes": 3,
+    "strength_minutes": 0
+  },
+  {
+    "date": "2026-12-12",
+    "sleep_minutes": 505,
+    "sleep_score": 88,
+    "steps": 6266,
+    "exercise_minutes": 23,
+    "strength_minutes": 0
+  },
+  {
+    "date": "2026-12-11",
+    "sleep_minutes": 421,
+    "sleep_score": 92,
+    "steps": 6598,
+    "exercise_minutes": 31,
+    "strength_minutes": 12
+  },
+  {
+    "date": "2026-12-10",
+    "sleep_minutes": 405,
+    "sleep_score": 93,
+    "steps": 2437,
+    "exercise_minutes": 13,
+    "strength_minutes": 0
+  },
+  {
     "date": "2026-12-09",
     "steps": null,
     "exercise_minutes": null,

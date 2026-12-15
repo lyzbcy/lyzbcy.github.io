@@ -2285,8 +2285,8 @@
     {
       "group": "lats",
       "label": "背阔",
-      "total_volume": 15445.0,
-      "percentage": 6.3
+      "total_volume": 15935.8,
+      "percentage": 6.5
     },
     {
       "group": "hamstrings",
@@ -2327,8 +2327,8 @@
     {
       "group": "unknown",
       "label": "unknown",
-      "total_volume": 5740.2,
-      "percentage": 2.3
+      "total_volume": 5249.4,
+      "percentage": 2.1
     },
     {
       "group": "inner_thigh",
@@ -4583,9 +4583,9 @@
     }
   ],
   "nutrition_link": {
-    "avg_calories": 1724,
-    "avg_protein": 87,
-    "days": 1,
+    "avg_calories": 1969,
+    "avg_protein": 108,
+    "days": 6,
     "targets": {
       "calories": 1800,
       "protein": 150
@@ -4595,6 +4595,31 @@
         "date": "2026-12-09",
         "calories": 1724,
         "protein": 87
+      },
+      {
+        "date": "2026-12-10",
+        "calories": 1704,
+        "protein": 98
+      },
+      {
+        "date": "2026-12-11",
+        "calories": 2060,
+        "protein": 85
+      },
+      {
+        "date": "2026-12-12",
+        "calories": 2717,
+        "protein": 145
+      },
+      {
+        "date": "2026-12-13",
+        "calories": 1425,
+        "protein": 72
+      },
+      {
+        "date": "2026-12-14",
+        "calories": 2182,
+        "protein": 162
       }
     ]
   },
