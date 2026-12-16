@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-14T13:26:26+08:00",
+  "generated_at": "2026-12-16T13:28:11+08:00",
   "overview": {
-    "total_sessions": 69,
+    "total_sessions": 70,
     "total_sessions_recent_4w": 11,
     "avg_sessions_per_week": 2.5,
-    "total_sets": 718,
+    "total_sets": 725,
     "total_volume": 245693.8,
     "date_range": {
       "first": "2026-05-31",
-      "last": "2026-12-14"
+      "last": "2026-12-16"
     },
     "preferences": {
       "warmupSets": 2,
@@ -23,6 +23,21 @@
     "fun_fact": "相当于举起了 1.6 头蓝鲸 🐋"
   },
   "sessions": [
+    {
+      "date": "2026-12-16",
+      "split": "pull",
+      "split_label": "拉日",
+      "total_sets": 7,
+      "total_volume": 0.0,
+      "exercises": [
+        "绳索二头弯举",
+        "绳索侧平举",
+        "自重引体向上",
+        "高位下拉"
+      ],
+      "duration_min": 14,
+      "note": ""
+    },
     {
       "date": "2026-12-14",
       "split": "pull",
@@ -2535,7 +2550,7 @@
     {
       "week": "2026-W51",
       "volume": 136.1,
-      "sessions": 4,
+      "sessions": 11,
       "is_current": true,
       "is_latest": true
     }
@@ -2553,12 +2568,12 @@
     },
     {
       "name": "自重引体向上",
-      "total_sets": 25,
+      "total_sets": 27,
       "max_weight": 74.61,
       "max_reps": 10.0,
-      "last_date": "2026-12-14",
+      "last_date": "2026-12-16",
       "last_weight": 0,
-      "last_reps": 10.0,
+      "last_reps": 7.0,
       "total_volume": 1119.2
     },
     {
@@ -2622,6 +2637,16 @@
       "total_volume": 6756.0
     },
     {
+      "name": "绳索侧平举",
+      "total_sets": 15,
+      "max_weight": 15.8,
+      "max_reps": 20,
+      "last_date": "2026-12-16",
+      "last_weight": 0,
+      "last_reps": 8.0,
+      "total_volume": 1271.8
+    },
+    {
       "name": "坐姿哑铃推肩",
       "total_sets": 14,
       "max_weight": 20,
@@ -2672,16 +2697,6 @@
       "total_volume": 0.0
     },
     {
-      "name": "绳索侧平举",
-      "total_sets": 13,
-      "max_weight": 15.8,
-      "max_reps": 20,
-      "last_date": "2026-12-02",
-      "last_weight": 15.75,
-      "last_reps": 10.0,
-      "total_volume": 1271.8
-    },
-    {
       "name": "蝴蝶机反向飞鸟",
       "total_sets": 12,
       "max_weight": 61,
@@ -2712,6 +2727,16 @@
       "total_volume": 5750.0
     },
     {
+      "name": "高位下拉",
+      "total_sets": 11,
+      "max_weight": 75,
+      "max_reps": 15,
+      "last_date": "2026-12-16",
+      "last_weight": 0,
+      "last_reps": 15.0,
+      "total_volume": 4595.5
+    },
+    {
       "name": "哑铃飞鸟（肩中束）",
       "total_sets": 10,
       "max_weight": 22.6796185,
@@ -2720,16 +2745,6 @@
       "last_weight": 11.33980925,
       "last_reps": 12.0,
       "total_volume": 2018.3
-    },
-    {
-      "name": "高位下拉",
-      "total_sets": 9,
-      "max_weight": 75,
-      "max_reps": 15,
-      "last_date": "2026-12-11",
-      "last_weight": 0,
-      "last_reps": 15.0,
-      "total_volume": 4595.5
     },
     {
       "name": "坐姿推胸",
@@ -3180,6 +3195,16 @@
       "last_weight": 20.0,
       "last_reps": 15.0,
       "total_volume": 780.0
+    },
+    {
+      "name": "绳索二头弯举",
+      "total_sets": 3,
+      "max_weight": 15.8,
+      "max_reps": 15.0,
+      "last_date": "2026-12-16",
+      "last_weight": 0,
+      "last_reps": 7.0,
+      "total_volume": 314.8
     },
     {
       "name": "后仰上推肩(靠背60°,分体式)",
@@ -3730,16 +3755,6 @@
       "last_weight": 0,
       "last_reps": 10.0,
       "total_volume": 490.8
-    },
-    {
-      "name": "绳索二头弯举",
-      "total_sets": 2,
-      "max_weight": 15.8,
-      "max_reps": 15.0,
-      "last_date": "2026-11-25",
-      "last_weight": 15.8,
-      "last_reps": 15.0,
-      "total_volume": 314.8
     },
     {
       "name": "轨迹深蹲(斜着约30°,挂片式)",
@@ -4583,19 +4598,14 @@
     }
   ],
   "nutrition_link": {
-    "avg_calories": 1969,
-    "avg_protein": 108,
-    "days": 6,
+    "avg_calories": 2018,
+    "avg_protein": 112,
+    "days": 5,
     "targets": {
       "calories": 1800,
       "protein": 150
     },
     "recent": [
-      {
-        "date": "2026-12-09",
-        "calories": 1724,
-        "protein": 87
-      },
       {
         "date": "2026-12-10",
         "calories": 1704,
