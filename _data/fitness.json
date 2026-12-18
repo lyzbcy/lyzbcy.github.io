@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-16T13:28:11+08:00",
+  "generated_at": "2026-12-18T13:29:32+08:00",
   "overview": {
-    "total_sessions": 70,
-    "total_sessions_recent_4w": 11,
+    "total_sessions": 71,
+    "total_sessions_recent_4w": 12,
     "avg_sessions_per_week": 2.5,
-    "total_sets": 725,
+    "total_sets": 728,
     "total_volume": 245693.8,
     "date_range": {
       "first": "2026-05-31",
-      "last": "2026-12-16"
+      "last": "2026-12-18"
     },
     "preferences": {
       "warmupSets": 2,
@@ -23,6 +23,19 @@
     "fun_fact": "相当于举起了 1.6 头蓝鲸 🐋"
   },
   "sessions": [
+    {
+      "date": "2026-12-18",
+      "split": "pull",
+      "split_label": "拉日",
+      "total_sets": 3,
+      "total_volume": 0.0,
+      "exercises": [
+        "绳索下压",
+        "自重引体向上"
+      ],
+      "duration_min": 14,
+      "note": ""
+    },
     {
       "date": "2026-12-16",
       "split": "pull",
@@ -2550,12 +2563,22 @@
     {
       "week": "2026-W51",
       "volume": 136.1,
-      "sessions": 11,
+      "sessions": 14,
       "is_current": true,
       "is_latest": true
     }
   ],
   "exercises": [
+    {
+      "name": "自重引体向上",
+      "total_sets": 29,
+      "max_weight": 74.61,
+      "max_reps": 10.0,
+      "last_date": "2026-12-18",
+      "last_weight": 0,
+      "last_reps": 6.0,
+      "total_volume": 1119.2
+    },
     {
       "name": "史密斯卧推",
       "total_sets": 28,
@@ -2565,16 +2588,6 @@
       "last_weight": 60.0,
       "last_reps": 12.0,
       "total_volume": 10665.0
-    },
-    {
-      "name": "自重引体向上",
-      "total_sets": 27,
-      "max_weight": 74.61,
-      "max_reps": 10.0,
-      "last_date": "2026-12-16",
-      "last_weight": 0,
-      "last_reps": 7.0,
-      "total_volume": 1119.2
     },
     {
       "name": "坐姿器械推肩",
@@ -2817,6 +2830,16 @@
       "total_volume": 1597.5
     },
     {
+      "name": "绳索下压",
+      "total_sets": 7,
+      "max_weight": 55,
+      "max_reps": 12,
+      "last_date": "2026-12-18",
+      "last_weight": 0,
+      "last_reps": 12.0,
+      "total_volume": 1095.0
+    },
+    {
       "name": "站姿龙门架卷腹",
       "total_sets": 7,
       "max_weight": 52.5,
@@ -2865,16 +2888,6 @@
       "last_weight": 0,
       "last_reps": 11.0,
       "total_volume": 596.9
-    },
-    {
-      "name": "绳索下压",
-      "total_sets": 6,
-      "max_weight": 55,
-      "max_reps": 12,
-      "last_date": "2026-12-11",
-      "last_weight": 0,
-      "last_reps": 9.0,
-      "total_volume": 1095.0
     },
     {
       "name": "辅助引体向上",
@@ -4598,24 +4611,14 @@
     }
   ],
   "nutrition_link": {
-    "avg_calories": 2018,
-    "avg_protein": 112,
-    "days": 5,
+    "avg_calories": 2108,
+    "avg_protein": 126,
+    "days": 3,
     "targets": {
       "calories": 1800,
       "protein": 150
     },
     "recent": [
-      {
-        "date": "2026-12-10",
-        "calories": 1704,
-        "protein": 98
-      },
-      {
-        "date": "2026-12-11",
-        "calories": 2060,
-        "protein": 85
-      },
       {
         "date": "2026-12-12",
         "calories": 2717,
