@@ -1,11 +1,43 @@
 [
   {
+    "date": "2026-12-19",
+    "sleep_minutes": 630,
+    "sleep_score": 94,
+    "steps": 8739,
+    "exercise_minutes": 137,
+    "strength_minutes": 132
+  },
+  {
+    "date": "2026-12-18",
+    "sleep_minutes": 396,
+    "sleep_score": 92,
+    "steps": 3877,
+    "exercise_minutes": 33,
+    "strength_minutes": 24
+  },
+  {
+    "date": "2026-12-17",
+    "sleep_minutes": 409,
+    "sleep_score": 94,
+    "steps": 3639,
+    "exercise_minutes": 10,
+    "strength_minutes": 0
+  },
+  {
+    "date": "2026-12-16",
+    "sleep_minutes": 376,
+    "sleep_score": 89,
+    "steps": 3868,
+    "exercise_minutes": 25,
+    "strength_minutes": 15
+  },
+  {
     "date": "2026-12-15",
     "sleep_minutes": 404,
     "sleep_score": 87,
-    "steps": null,
-    "exercise_minutes": null,
-    "strength_minutes": null
+    "steps": 3655,
+    "exercise_minutes": 8,
+    "strength_minutes": 0
   },
   {
     "date": "2026-12-14",

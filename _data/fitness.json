@@ -19,7 +19,7 @@
       "adjustmentNote": "训练状态比PR数据弱，推荐重量需适当下调"
     },
     "muscle_groups_count": 17,
-    "exercises_count": 212,
+    "exercises_count": 209,
     "fun_fact": "相当于举起了 1.7 头蓝鲸 🐋"
   },
   "sessions": [
@@ -33,18 +33,17 @@
         "分体式卧推",
         "分体式高位下拉",
         "器械卷腹",
-        "器械斜上推",
+        "器械斜上推(60°,分体挂片式)",
+        "器械臀桥(插片式)",
         "坐姿器械推胸",
         "坐姿器械腿弯举",
         "坐姿器械髋外展",
-        "坐姿髋外展",
         "引体向上",
-        "滑轨式深蹲",
-        "牧师凳二头弯举",
+        "牧师凳二头弯举(W杠)",
         "站姿器械胸飞鸟",
-        "类蝴蝶机夹胸",
-        "臀桥",
-        "躺姿器械卷腹",
+        "类蝴蝶机夹胸(靠背会后倒)",
+        "躺姿器械卷腹(插片式)",
+        "轨迹深蹲(斜着约30°,挂片式)",
         "高位下拉"
       ],
       "duration_min": 118,
@@ -130,8 +129,8 @@
       "exercises": [
         "史密斯卧推",
         "坐姿器械推肩",
+        "坐姿器械髋外展",
         "坐姿蹬腿",
-        "坐姿髋外展",
         "蝴蝶机反向飞鸟",
         "辅助引体向上",
         "高位下拉"
@@ -595,9 +594,9 @@
       "total_sets": 7,
       "total_volume": 3681,
       "exercises": [
+        "坐姿器械髋外展",
         "坐姿蹬腿训练器（插片式）",
         "坐姿髋内收",
-        "坐姿髋外展",
         "牧师凳二头弯举（插片式）",
         "站姿W杠二头弯举",
         "站姿器械飞鸟",
@@ -644,8 +643,8 @@
         "倒蹬机",
         "坐姿器械腿弯举（插片式）",
         "坐姿器械蹬腿机（插片式）",
-        "坐姿髋内收",
-        "坐姿髋外展"
+        "坐姿器械髋外展",
+        "坐姿髋内收"
       ],
       "duration_min": 66,
       "note": "腿日开始，饥饿感足"
@@ -788,11 +787,11 @@
       "exercises": [
         "史密斯臀桥",
         "器械悬垂举腿",
+        "坐姿器械髋外展",
         "坐姿腿举",
         "坐姿腿弯举",
         "坐姿蹬腿机",
         "坐姿髋内收",
-        "坐姿髋外展",
         "罗马椅侧腹",
         "自重深蹲"
       ],
@@ -849,9 +848,9 @@
         "俯卧腿弯举",
         "史密斯臀桥",
         "器械悬垂举腿",
+        "坐姿器械髋外展",
         "坐姿蹬腿训练器",
         "坐姿髋内收",
-        "坐姿髋外展",
         "自重深蹲"
       ],
       "duration_min": 75,
@@ -1053,9 +1052,9 @@
         "卷腹",
         "反向哈克深蹲",
         "器械悬垂举腿",
+        "坐姿器械髋外展",
         "坐姿腿弯举",
-        "坐姿髋内收",
-        "坐姿髋外展"
+        "坐姿髋内收"
       ],
       "duration_min": 32,
       "note": "腿日，反向哈克为主"
@@ -1155,9 +1154,9 @@
       "exercises": [
         "史密斯臀桥",
         "器械悬垂举腿",
+        "坐姿器械髋外展",
         "坐姿腿弯举",
         "坐姿髋内收",
-        "坐姿髋外展",
         "正向哈克深蹲"
       ],
       "duration_min": 61,
@@ -2304,20 +2303,20 @@
     {
       "group": "chest",
       "label": "胸",
-      "total_volume": 50217.5,
-      "percentage": 19.8
+      "total_volume": 51640.5,
+      "percentage": 20.2
     },
     {
       "group": "quads",
       "label": "股四头肌",
-      "total_volume": 32206.0,
-      "percentage": 12.6
+      "total_volume": 32696.0,
+      "percentage": 12.8
     },
     {
       "group": "glutes",
       "label": "臀",
-      "total_volume": 21430.0,
-      "percentage": 8.4
+      "total_volume": 23195.0,
+      "percentage": 9.1
     },
     {
       "group": "mid_back",
@@ -2346,8 +2345,8 @@
     {
       "group": "hamstrings",
       "label": "腘绳肌",
-      "total_volume": 13244.5,
-      "percentage": 5.2
+      "total_volume": 14264.5,
+      "percentage": 5.6
     },
     {
       "group": "triceps",
@@ -2358,26 +2357,20 @@
     {
       "group": "shoulders",
       "label": "肩前束",
-      "total_volume": 12085.5,
-      "percentage": 4.7
+      "total_volume": 12445.5,
+      "percentage": 4.9
     },
     {
       "group": "core",
       "label": "核心",
-      "total_volume": 10132.4,
-      "percentage": 4.0
-    },
-    {
-      "group": "unknown",
-      "label": "unknown",
-      "total_volume": 10049.4,
-      "percentage": 3.9
+      "total_volume": 10649.5,
+      "percentage": 4.2
     },
     {
       "group": "biceps",
       "label": "肱二头肌",
-      "total_volume": 9562.9,
-      "percentage": 3.7
+      "total_volume": 10117.7,
+      "percentage": 4.0
     },
     {
       "group": "rear_delt",
@@ -2386,22 +2379,28 @@
       "percentage": 3.3
     },
     {
+      "group": "unknown",
+      "label": "unknown",
+      "total_volume": 4459.6,
+      "percentage": 1.7
+    },
+    {
       "group": "inner_thigh",
       "label": "大腿内侧",
       "total_volume": 2975.0,
       "percentage": 1.2
     },
     {
-      "group": "legs",
-      "label": "legs",
-      "total_volume": 1620.0,
-      "percentage": 0.6
-    },
-    {
       "group": "upper_chest",
       "label": "上胸",
       "total_volume": 1423.0,
       "percentage": 0.6
+    },
+    {
+      "group": "legs",
+      "label": "legs",
+      "total_volume": 1080.0,
+      "percentage": 0.4
     }
   ],
   "volume_trend": [
@@ -2707,6 +2706,16 @@
       "total_volume": 1848.5
     },
     {
+      "name": "坐姿器械髋外展",
+      "total_sets": 14,
+      "max_weight": 65,
+      "max_reps": 22,
+      "last_date": "2026-12-19",
+      "last_weight": 65.0,
+      "last_reps": 15.0,
+      "total_volume": 7385.0
+    },
+    {
       "name": "坐姿髋内收",
       "total_sets": 14,
       "max_weight": 60.0,
@@ -2785,16 +2794,6 @@
       "last_weight": 11.33980925,
       "last_reps": 12.0,
       "total_volume": 2018.3
-    },
-    {
-      "name": "坐姿髋外展",
-      "total_sets": 9,
-      "max_weight": 65,
-      "max_reps": 12,
-      "last_date": "2026-12-19",
-      "last_weight": 65.0,
-      "last_reps": 12.0,
-      "total_volume": 4090.0
     },
     {
       "name": "坐姿推胸",
@@ -2977,16 +2976,6 @@
       "total_volume": 416.0
     },
     {
-      "name": "坐姿器械髋外展",
-      "total_sets": 5,
-      "max_weight": 55.0,
-      "max_reps": 22,
-      "last_date": "2026-12-19",
-      "last_weight": 55.0,
-      "last_reps": 15.0,
-      "total_volume": 3295.0
-    },
-    {
       "name": "哑铃侧平举",
       "total_sets": 5,
       "max_weight": 22.6796185,
@@ -3137,6 +3126,26 @@
       "total_volume": 952.5
     },
     {
+      "name": "类蝴蝶机夹胸(靠背会后倒)",
+      "total_sets": 4,
+      "max_weight": 52.16312255,
+      "max_reps": 12.0,
+      "last_date": "2026-12-19",
+      "last_weight": 52.16312255,
+      "last_reps": 6.0,
+      "total_volume": 1358.5
+    },
+    {
+      "name": "轨迹深蹲(斜着约30°,挂片式)",
+      "total_sets": 4,
+      "max_weight": 80.0,
+      "max_reps": 14.0,
+      "last_date": "2026-12-19",
+      "last_weight": 40.0,
+      "last_reps": 14.0,
+      "total_volume": 2520.0
+    },
+    {
       "name": "悍马分动式高位下拉",
       "total_sets": 3,
       "max_weight": 30,
@@ -3275,16 +3284,6 @@
       "last_weight": 40.0,
       "last_reps": 9.0,
       "total_volume": 800.0
-    },
-    {
-      "name": "类蝴蝶机夹胸(靠背会后倒)",
-      "total_sets": 3,
-      "max_weight": 45.359237,
-      "max_reps": 12.0,
-      "last_date": "2026-11-28",
-      "last_weight": 45.359237,
-      "last_reps": 12.0,
-      "total_volume": 1045.5
     },
     {
       "name": "牧师凳二头弯举（杠型未知）",
@@ -3807,16 +3806,6 @@
       "total_volume": 490.8
     },
     {
-      "name": "轨迹深蹲(斜着约30°,挂片式)",
-      "total_sets": 2,
-      "max_weight": 80.0,
-      "max_reps": 13.0,
-      "last_date": "2026-11-28",
-      "last_weight": 80.0,
-      "last_reps": 13.0,
-      "total_volume": 1480.0
-    },
-    {
       "name": "龙门架绳索直臂下压(直杆)",
       "total_sets": 2,
       "max_weight": 49.5,
@@ -3827,17 +3816,7 @@
       "total_volume": 985.5
     },
     {
-      "name": "滑轨式深蹲",
-      "total_sets": 2,
-      "max_weight": 40.0,
-      "max_reps": 14.0,
-      "last_date": "2026-12-19",
-      "last_weight": 40.0,
-      "last_reps": 14.0,
-      "total_volume": 1040.0
-    },
-    {
-      "name": "臀桥",
+      "name": "器械臀桥(插片式)",
       "total_sets": 2,
       "max_weight": 45.0,
       "max_reps": 15.0,
@@ -3847,7 +3826,7 @@
       "total_volume": 1215.0
     },
     {
-      "name": "躺姿器械卷腹",
+      "name": "躺姿器械卷腹(插片式)",
       "total_sets": 2,
       "max_weight": 45.359237,
       "max_reps": 12.0,
@@ -4667,17 +4646,7 @@
       "total_volume": 800.0
     },
     {
-      "name": "类蝴蝶机夹胸",
-      "total_sets": 1,
-      "max_weight": 52.16312255,
-      "max_reps": 6.0,
-      "last_date": "2026-12-19",
-      "last_weight": 52.16312255,
-      "last_reps": 6.0,
-      "total_volume": 313.0
-    },
-    {
-      "name": "器械斜上推",
+      "name": "器械斜上推(60°,分体挂片式)",
       "total_sets": 1,
       "max_weight": 30.0,
       "max_reps": 12.0,
@@ -4687,7 +4656,7 @@
       "total_volume": 360.0
     },
     {
-      "name": "牧师凳二头弯举",
+      "name": "牧师凳二头弯举(W杠)",
       "total_sets": 1,
       "max_weight": 20.0,
       "max_reps": 12.0,
@@ -4718,23 +4687,43 @@
     }
   ],
   "nutrition_link": {
-    "avg_calories": 1804,
-    "avg_protein": 117,
-    "days": 2,
+    "avg_calories": 1879,
+    "avg_protein": 105,
+    "days": 6,
     "targets": {
       "calories": 1800,
       "protein": 150
     },
     "recent": [
       {
-        "date": "2026-12-13",
-        "calories": 1425,
-        "protein": 72
-      },
-      {
         "date": "2026-12-14",
         "calories": 2182,
         "protein": 162
+      },
+      {
+        "date": "2026-12-15",
+        "calories": 1810,
+        "protein": 111
+      },
+      {
+        "date": "2026-12-16",
+        "calories": 1520,
+        "protein": 96
+      },
+      {
+        "date": "2026-12-17",
+        "calories": 2089,
+        "protein": 84
+      },
+      {
+        "date": "2026-12-18",
+        "calories": 1840,
+        "protein": 101
+      },
+      {
+        "date": "2026-12-19",
+        "calories": 1832,
+        "protein": 76
       }
     ]
   },
