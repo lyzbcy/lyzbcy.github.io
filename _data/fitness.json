@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-19T22:51:44+08:00",
+  "generated_at": "2026-12-20T21:01:42+08:00",
   "overview": {
-    "total_sessions": 72,
-    "total_sessions_recent_4w": 13,
+    "total_sessions": 73,
+    "total_sessions_recent_4w": 14,
     "avg_sessions_per_week": 2.5,
-    "total_sets": 748,
-    "total_volume": 255101.8,
+    "total_sets": 764,
+    "total_volume": 259953.1,
     "date_range": {
       "first": "2026-05-31",
-      "last": "2026-12-19"
+      "last": "2026-12-20"
     },
     "preferences": {
       "warmupSets": 2,
@@ -18,11 +18,30 @@
       "currentStatus": "上班后训练频率和强度下降，训练前无补剂（肌酸/氮泵/咖啡均已停用）",
       "adjustmentNote": "训练状态比PR数据弱，推荐重量需适当下调"
     },
-    "muscle_groups_count": 17,
-    "exercises_count": 193,
+    "muscle_groups_count": 24,
+    "exercises_count": 198,
     "fun_fact": "相当于举起了 1.7 头蓝鲸 🐋"
   },
   "sessions": [
+    {
+      "date": "2026-12-20",
+      "split": "push",
+      "split_label": "推日",
+      "total_sets": 16,
+      "total_volume": 4851.2,
+      "exercises": [
+        "分体式划船",
+        "哑铃二头弯举",
+        "器械卧推",
+        "坐姿器械推肩",
+        "坐姿器械飞鸟",
+        "爬坡走",
+        "站姿卷腹",
+        "龙门架绳索夹胸"
+      ],
+      "duration_min": 234,
+      "note": ""
+    },
     {
       "date": "2026-12-19",
       "split": "full",
@@ -2303,103 +2322,145 @@
       "group": "chest",
       "label": "胸",
       "total_volume": 51640.5,
-      "percentage": 20.1
+      "percentage": 19.9
     },
     {
       "group": "quads",
       "label": "股四头肌",
       "total_volume": 32696.0,
-      "percentage": 12.8
+      "percentage": 12.6
     },
     {
       "group": "glutes",
       "label": "臀",
       "total_volume": 23195.0,
-      "percentage": 9.1
+      "percentage": 8.9
     },
     {
       "group": "mid_back",
       "label": "中背",
       "total_volume": 18952.5,
-      "percentage": 7.4
+      "percentage": 7.3
     },
     {
       "group": "lats",
       "label": "背阔",
       "total_volume": 17303.8,
-      "percentage": 6.8
+      "percentage": 6.7
     },
     {
       "group": "back",
       "label": "背",
       "total_volume": 16984.0,
-      "percentage": 6.7
+      "percentage": 6.5
     },
     {
       "group": "lateral_delt",
       "label": "肩中束",
       "total_volume": 15936.0,
-      "percentage": 6.2
+      "percentage": 6.1
     },
     {
       "group": "hamstrings",
       "label": "腘绳肌",
       "total_volume": 14264.5,
-      "percentage": 5.6
+      "percentage": 5.5
     },
     {
       "group": "triceps",
       "label": "肱三头肌",
       "total_volume": 12844.9,
-      "percentage": 5.0
+      "percentage": 4.9
     },
     {
       "group": "shoulders",
       "label": "肩前束",
       "total_volume": 11651.7,
-      "percentage": 4.6
+      "percentage": 4.5
     },
     {
       "group": "core",
       "label": "核心",
       "total_volume": 10704.5,
-      "percentage": 4.2
+      "percentage": 4.1
     },
     {
       "group": "biceps",
       "label": "肱二头肌",
       "total_volume": 10372.7,
-      "percentage": 4.1
+      "percentage": 4.0
     },
     {
       "group": "rear_delt",
       "label": "肩后束",
       "total_volume": 9876.3,
-      "percentage": 3.9
+      "percentage": 3.8
     },
     {
       "group": "unknown",
       "label": "unknown",
       "total_volume": 3201.3,
-      "percentage": 1.3
+      "percentage": 1.2
     },
     {
       "group": "inner_thigh",
       "label": "大腿内侧",
       "total_volume": 2975.0,
-      "percentage": 1.2
+      "percentage": 1.1
+    },
+    {
+      "group": "背",
+      "label": "背",
+      "total_volume": 1440.0,
+      "percentage": 0.6
     },
     {
       "group": "upper_chest",
       "label": "上胸",
       "total_volume": 1423.0,
-      "percentage": 0.6
+      "percentage": 0.5
     },
     {
       "group": "legs",
       "label": "legs",
       "total_volume": 1080.0,
       "percentage": 0.4
+    },
+    {
+      "group": "腹",
+      "label": "腹",
+      "total_volume": 1010.0,
+      "percentage": 0.4
+    },
+    {
+      "group": "肩前束",
+      "label": "肩前束",
+      "total_volume": 940.0,
+      "percentage": 0.4
+    },
+    {
+      "group": "肩中束",
+      "label": "肩中束",
+      "total_volume": 680.0,
+      "percentage": 0.3
+    },
+    {
+      "group": "胸",
+      "label": "胸",
+      "total_volume": 541.2,
+      "percentage": 0.2
+    },
+    {
+      "group": "二头",
+      "label": "二头",
+      "total_volume": 240.0,
+      "percentage": 0.1
+    },
+    {
+      "group": "有氧",
+      "label": "有氧",
+      "total_volume": 0.0,
+      "percentage": 0.0
     }
   ],
   "volume_trend": [
@@ -2587,8 +2648,8 @@
     },
     {
       "week": "2026-W51",
-      "volume": 9544.2,
-      "sessions": 34,
+      "volume": 14395.4,
+      "sessions": 50,
       "is_current": true,
       "is_latest": true
     }
@@ -2616,13 +2677,23 @@
     },
     {
       "name": "坐姿器械推肩",
-      "total_sets": 21,
+      "total_sets": 25,
       "max_weight": 45,
       "max_reps": 22,
-      "last_date": "2026-12-06",
+      "last_date": "2026-12-20",
       "last_weight": 30.0,
-      "last_reps": 10.0,
-      "total_volume": 4763.5
+      "last_reps": 12.0,
+      "total_volume": 5703.5
+    },
+    {
+      "name": "坐姿器械飞鸟",
+      "total_sets": 19,
+      "max_weight": 47,
+      "max_reps": 20,
+      "last_date": "2026-12-20",
+      "last_weight": 20.0,
+      "last_reps": 12.0,
+      "total_volume": 7436.0
     },
     {
       "name": "坐姿腿弯举",
@@ -2683,16 +2754,6 @@
       "last_weight": 45.0,
       "last_reps": 12.0,
       "total_volume": 10434.0
-    },
-    {
-      "name": "坐姿器械飞鸟",
-      "total_sets": 16,
-      "max_weight": 47,
-      "max_reps": 20,
-      "last_date": "2026-10-06",
-      "last_weight": 34.0,
-      "last_reps": 20,
-      "total_volume": 6756.0
     },
     {
       "name": "分体式高位下拉",
@@ -3255,6 +3316,16 @@
       "total_volume": 840.0
     },
     {
+      "name": "哑铃二头弯举",
+      "total_sets": 3,
+      "max_weight": 20.0,
+      "max_reps": 12.0,
+      "last_date": "2026-12-20",
+      "last_weight": 20.0,
+      "last_reps": 12.0,
+      "total_volume": 548.7
+    },
+    {
       "name": "分体式上斜推胸（史密斯挂片）",
       "total_sets": 3,
       "max_weight": 20.0,
@@ -3303,6 +3374,16 @@
       "last_weight": 40.0,
       "last_reps": 9.0,
       "total_volume": 800.0
+    },
+    {
+      "name": "分体式划船",
+      "total_sets": 3,
+      "max_weight": 40.0,
+      "max_reps": 12.0,
+      "last_date": "2026-12-20",
+      "last_weight": 40.0,
+      "last_reps": 12.0,
+      "total_volume": 1440.0
     },
     {
       "name": "牧师凳二头弯举（杠型未知）",
@@ -3645,16 +3726,6 @@
       "total_volume": 1080.0
     },
     {
-      "name": "哑铃二头弯举",
-      "total_sets": 2,
-      "max_weight": 18.1436948,
-      "max_reps": 12.0,
-      "last_date": "2026-11-09",
-      "last_weight": 18.1436948,
-      "last_reps": 12.0,
-      "total_volume": 308.7
-    },
-    {
       "name": "坐姿器械三头下压（挂杠铃片）",
       "total_sets": 2,
       "max_weight": 40.0,
@@ -3733,6 +3804,16 @@
       "last_weight": 45.359237,
       "last_reps": 12.0,
       "total_volume": 517.1
+    },
+    {
+      "name": "站姿卷腹",
+      "total_sets": 2,
+      "max_weight": 50.0,
+      "max_reps": 12.0,
+      "last_date": "2026-12-20",
+      "last_weight": 50.0,
+      "last_reps": 12.0,
+      "total_volume": 1010.0
     },
     {
       "name": "反向山羊挺身静态支撑",
@@ -4523,6 +4604,36 @@
       "last_weight": 25.0,
       "last_reps": 11.0,
       "total_volume": 275.0
+    },
+    {
+      "name": "龙门架绳索夹胸",
+      "total_sets": 1,
+      "max_weight": 21.25,
+      "max_reps": 9.0,
+      "last_date": "2026-12-20",
+      "last_weight": 21.25,
+      "last_reps": 9.0,
+      "total_volume": 191.2
+    },
+    {
+      "name": "器械卧推",
+      "total_sets": 1,
+      "max_weight": 50.0,
+      "max_reps": 7.0,
+      "last_date": "2026-12-20",
+      "last_weight": 50.0,
+      "last_reps": 7.0,
+      "total_volume": 350.0
+    },
+    {
+      "name": "爬坡走",
+      "total_sets": 1,
+      "max_weight": 0,
+      "max_reps": 0.0,
+      "last_date": "2026-12-20",
+      "last_weight": 0,
+      "last_reps": 0.0,
+      "total_volume": 0.0
     }
   ],
   "nutrition_link": {
