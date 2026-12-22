@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://lyzbcy.github.io/pods.html">
-<title>捞鱼Pods管家 · Laoyu Pods | Windows 蓝牙耳机一键回连</title>
-<meta name="description" content="捞鱼Pods管家（Laoyu Pods）帮助你把已配对的蓝牙耳机从手机切回 Windows 电脑。一键发起连接或断开，多副耳机可设置优先级。基础连接免费，支持 Windows x64。">
-<meta property="og:title" content="捞鱼Pods管家 · Laoyu Pods | Windows 蓝牙耳机一键回连">
-<meta property="og:description" content="捞鱼Pods管家（Laoyu Pods）帮助你把已配对的蓝牙耳机从手机切回 Windows 电脑。一键发起连接或断开，多副耳机可设置优先级。基础连接免费，支持 Windows x64。">
+<title>捞鱼Pods管家 · Laoyu Pods | Windows 蓝牙耳机一键免费回连</title>
+<meta name="description" content="捞鱼Pods管家（Laoyu Pods）是一款基本免费的 Windows 蓝牙耳机管理工具。配对一次，以后一键免费回连。日常连接、断开不用开会员，不扣积分，听歌不限时。支持的 Pro 功能可用签到积分体验。">
+<meta property="og:title" content="捞鱼Pods管家 · Laoyu Pods | Windows 蓝牙耳机一键免费回连">
+<meta property="og:description" content="捞鱼Pods管家（Laoyu Pods）是一款基本免费的 Windows 蓝牙耳机管理工具。配对一次，以后一键免费回连。日常连接、断开不用开会员，不扣积分，听歌不限时。支持的 Pro 功能可用签到积分体验。">
 <meta property="og:image" content="https://lyzbcy.github.io/assets/img/airpods-buddy/star-budding-192.png">
 <meta property="og:image:alt" content="星星布丁 · 捞鱼Pods管家">
 <link rel="icon" type="image/png" href="assets/img/airpods-buddy/star-budding-192.png">
@@ -66,7 +66,7 @@
   .fr-toast.show{opacity:1;transform:translate(-50%,0)}
 
   /* ===== hero ===== */
-  header{padding:88px 0 56px;text-align:center;position:relative}
+  header.wrap{padding-block:54px 44px;text-align:center;position:relative}
   .logo{width:104px;height:104px;border-radius:28px;box-shadow:var(--shadow-l);
     border:4px solid #fff;margin-bottom:24px;animation:bounceIn .7s cubic-bezier(.25,.9,.3,1.2)}
   @keyframes bounceIn{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
@@ -106,15 +106,13 @@
     html{scroll-behavior:auto}
   }
 
-  /* ===== 对比表 ===== */
-  table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);
-    border-radius:var(--r-m);overflow:hidden;box-shadow:var(--shadow-m);font-size:14.5px}
-  th{background:linear-gradient(180deg,#FBF4E7,#F6EEDD);text-align:left;padding:14px 18px;font-weight:700;color:var(--ink);font-size:13.5px}
-  td{padding:14px 18px;border-top:1px solid var(--line-2);color:var(--sub);vertical-align:top}
-  td:first-child{color:var(--ink);font-weight:700;width:96px;white-space:nowrap}
-  td.good{color:var(--sage);font-weight:600}
-  td.good::before{content:"✓ ";font-weight:800}
-  th .win{opacity:.55;font-weight:600}
+  .intro{margin:14px auto 0;max-width:38em;font-size:15px;color:var(--sub);line-height:1.8;text-wrap:pretty}
+  .faq{margin:28px auto 0;max-width:760px;background:#fff;border:1px solid var(--line);
+    border-radius:var(--r-m);padding:0 clamp(18px,4vw,32px);box-shadow:var(--shadow-m)}
+  .faq dt{font-weight:700;padding-top:18px;font-size:16px}
+  .faq dd{margin:6px 0 0;color:var(--sub);font-size:15px;line-height:1.8;padding-bottom:18px}
+  .faq dd:not(:last-child){border-bottom:1px solid var(--line-2)}
+  .faq strong{color:var(--ink)}
 
   /* ===== 宠物演示（桌面 mock） ===== */
   .desk{position:relative;border-radius:var(--r-l);overflow:hidden;border:1px solid var(--line);
@@ -273,8 +271,10 @@
 
   @media (max-width:720px){
     h1{font-size:31px}
-    table{font-size:12.5px}
-    th,td{padding:11px 12px}
+    .chips{max-width:260px;margin-inline:auto}
+    .intro{text-wrap:balance}
+    .tagline b{display:inline-block}
+    .logo{width:82px;height:82px;margin-bottom:16px}
     .duo{grid-template-columns:1fr;justify-items:center}
     .desk{height:400px}
     .fr-widget{right:10px;top:10px}
@@ -299,10 +299,11 @@
 <header class="wrap">
   <img class="logo" src="assets/img/airpods-buddy/star-budding-192.png" alt="星星布丁 · 捞鱼Pods管家">
   <h1>捞鱼Pods管家<span class="en">Laoyu Pods</span></h1>
-  <p class="tagline">耳机刚连过手机？<b>一键切回 Windows。</b></p>
+  <p class="tagline">耳机刚连过手机？<wbr><b>一键免费回连 Windows。</b></p>
+  <p class="intro">配对一次，以后点「连接耳机」就能回连。<br>回连、断开都免费，不用会员，听歌不限时。</p>
   <div class="chips">
-    <span class="chip">🍪 解压即用</span><span class="chip">🔓 免安装</span>
-    <span class="chip">🔒 默认本地运行</span><span class="chip">🆓 基础连接免费</span>
+    <span class="chip">🆓 基本免费</span><span class="chip">🔓 免安装</span>
+    <span class="chip">🔒 默认本地运行</span><span class="chip">📦 解压即用</span>
   </div>
   <div class="cta-row">
     <a class="cta" href="https://github.com/lyzbcy/AirPods-Windows/releases/download/v1.9.112/AirPodsBuddy-Windows.zip">⬇️ 下载 v1.9.112</a>
@@ -312,17 +313,18 @@
 </header>
 
 <section class="wrap rv">
-  <span class="eyebrow">WHY · 为什么需要它</span>
-  <h2>iPhone 是弹窗，Windows 是翻箱倒柜</h2>
-  <p class="sub">已配对的耳机，<b>点一下就能发起回连</b>。如果手机还占着耳机，先在手机上断开。</p>
-  <table>
-    <tr><th></th><th><span class="win">Windows 原生</span></th><th>捞鱼Pods管家</th></tr>
-    <tr><td>连接</td><td>设置 → 蓝牙 → 找设备 → 点连接（4~5 步）</td><td class="good">单击托盘图标 / 点一下大圆钮（1 步）</td></tr>
-    <tr><td>多副耳机</td><td>每次自己找哪个是哪个</td><td class="good">按你的优先级自动挑（▲▼ 排序）</td></tr>
-    <tr><td>断开</td><td>再进设置点断开</td><td class="good">右键托盘 → 一键断开全部</td></tr>
-    <tr><td>声音</td><td>显示已连接，也可能仍从扬声器播放</td><td class="good">切换前预检播放端点；请以实际试听为准</td></tr>
-    <tr><td>常驻</td><td>无</td><td class="good">托盘常驻 + 开机自启</td></tr>
-  </table>
+  <span class="eyebrow">FAQ · 下载前常见问题</span>
+  <h2>基本免费，怎么用？</h2>
+  <dl class="faq">
+    <dt>耳机刚连过手机，怎么切回电脑？</dt>
+    <dd>第一次在 Windows 里打开「设置 → 蓝牙和设备 → 添加设备」，让耳机进入配对模式并选中它。配好后，在捞鱼Pods管家点「连接耳机」，或右键托盘图标选「一键连接」。如果手机仍占着耳机，先在手机上断开，再试一次。</dd>
+    <dt>不买会员，听歌会限时吗？</dt>
+    <dd><strong>不会。</strong>日常连接和断开不用登录、签到或消耗积分。积分用完也能继续听。捞鱼Pods管家不提供音乐曲库，音乐平台的订阅和试听规则仍由平台决定。</dd>
+    <dt>签到积分是听歌时长吗？</dt>
+    <dd>不是，积分用于体验 Pro 功能。登录<a href="https://pods.lyzbcy.top/">会员中心</a>，每天签到可领 2400 积分，余额可累积。非订阅用户点「使用积分体验」后每秒扣 2 分，点「暂停扣分」即可停止。一次签到可换 <strong>20 分钟 Pro 体验</strong>，不是每日上限。订阅有效期内使用 Pro 不扣积分。具体功能取决于耳机和蓝牙适配器。</dd>
+    <dt>电脑显示已连接，声音怎么还在外放？</dt>
+    <dd>打开 Windows「设置 → 系统 → 声音」，在「输出」里选中这副耳机，调低音量试听。如果只有会议里没声音，再检查会议软件的扬声器设置。</dd>
+  </dl>
 </section>
 
 <section class="wrap rv">
@@ -362,7 +364,7 @@
 <section class="wrap rv">
   <span class="eyebrow">LOOK · 长这样</span>
   <h2>奶油黄白界面 · 三态托盘图标</h2>
-  <p class="sub">Apple 风的克制质感，托盘图标会替你<b>「看脸色」</b>。</p>
+  <p class="sub">看托盘图标，就知道耳机是<b>未连接、连接中，还是已连接</b>。</p>
   <div class="duo">
     <figure class="win">
       <div class="win-bar"><span>捞鱼Pods管家</span><span class="glyphs"><span>─</span><span>▢</span><span>✕</span></span></div>
@@ -423,7 +425,7 @@
   <h2>解压即用，连接过程看得见</h2>
   <p class="sub">设备操作默认在本地完成。登录、签到、验证授权与结算积分需要连接会员站，检查更新和主动提交反馈也需要联网。</p>
   <div class="grid">
-    <div class="f"><div class="ico">🚀</div><b>一键连接 / 断开</b><p>左键单击托盘直接切换；界面大圆钮一点即连。</p></div>
+    <div class="f"><div class="ico">🚀</div><b>一键连接 / 断开</b><p>在主界面点「连接耳机」或「断开连接」，也可以右键托盘图标选「一键连接」。</p></div>
     <div class="f"><div class="ico">🥇</div><b>设备优先级</b><p>配过多副耳机？用 ▲▼ 调整顺序，让常用的那副排在前面。</p></div>
     <div class="f"><div class="ico">🧚</div><b>星星布丁小宠物</b><p>连接时星星布丁追着耳机跑、转身，确认连接后才抓住戴上；确认断开后才摘下。</p></div>
     <div class="f"><div class="ico">🎨</div><b>充电盒界面</b><p>整个窗口就是一只奶油黄白的充电盒：合上只有一枚连接键，连上后盒盖沿转轴打开，露出耳机的真实状态。</p></div>
@@ -437,7 +439,7 @@
   <div class="note">
     <b>ℹ️ v1.9.112 使用提示：</b>整个窗口现在就是一只充电盒：合上时只有一枚「连接耳机」，连接后盒盖沿转轴打开，显示当前耳机的真实状态；已连接却没声音时，点「重连」会先对同一副耳机断开并核实，再连接。
     本机安装版已确认听音正常。本版未重跑五轮耳机测试。<b>已知问题</b>包括历史测试中出现的延迟断开异常。少数 Windows 蓝牙环境下可能连接或断开较慢，或显示已连接但无声。请先检查系统默认输出，再手动断开并重连目标耳机。
-    <br><b>账号和积分</b>　登录<a href="https://pods.lyzbcy.top/">会员站</a>后，每日可签到领 2400 积分。原余额保留。非订阅用户主动使用积分体验 Pro 时每秒扣 2 分，暂停后停止计费。当前未开放收款。
+    <br><b>账号和积分</b>　普通连接无需登录。v1.9.112 发布时尚未开放收款，最新状态请查看<a href="https://pods.lyzbcy.top/">会员中心</a>。
     <br>普通连接无需安装驱动。高级控制的耳机与适配器兼容性仍需实测，使用耳机麦克风可能影响音质。ZIP 约 59.4 MB。更新失败时请退出旧版并保留设置，下载解压后手动替换程序。
     遇到问题请使用左栏“遇到问题反馈”（可选附脱敏日志），或复制 Agent 排障提示词让自己的 Agent 排查；修复验证后可代交 PR，合并由维护者审核。日志会先脱敏设备名、地址和路径，附日志前仍请确认。
     <a href="https://github.com/lyzbcy/AirPods-Windows/releases/tag/v1.9.112">查看完整发布说明</a>。
@@ -446,21 +448,19 @@
 
 <section class="wrap rv">
   <div class="note">
-    <b>ℹ️ 关于降噪/通透切换：</b>Windows 用户态无法访问 Apple 的控制通道（需要内核驱动，
-    可用 <a href="https://github.com/steam3d/MagicPods-Windows">MagicPods</a> 方案），
-    菜单内已诚实说明并指路。<b>Mac 版</b>不存在此限制——防自动跳走看门狗开发中。
+    <b>降噪和通透切换：</b>请先确认耳机和蓝牙适配器是否支持。能正常听歌不代表能切换模式，请以设备实际响应为准。
   </div>
 </section>
 
 <section class="wrap rv" style="text-align:center">
   <span class="eyebrow">READY · 准备好了吗</span>
-  <h2>三步上手，一劳永逸</h2>
+  <h2>三步上手</h2>
   <div class="steps">
     <div class="step"><span class="n">1</span><b>⬇️ 下载</b><p>从 GitHub 下载 v1.9.112 ZIP</p></div>
     <div class="step"><span class="n">2</span><b>📂 解压双击</b><p>免安装，即刻常驻托盘</p></div>
     <!-- SmartScreen 提示 -->
-    <div class="step" style="grid-column:1/-1;background:#FFF9EC"><span class="n" style="background:#8A9BB8">🛡</span><b>首次运行提示？</b><p>若 Windows 弹蓝色「已保护你的电脑」：点<b>更多信息</b> → <b>仍要运行</b> 即可（开源软件，代码全部可审计）</p></div>
-    <div class="step"><span class="n">3</span><b>🎧 点一下就连</b><p>从此告别翻设置</p></div>
+    <div class="step" style="grid-column:1/-1;background:#FFF9EC"><span class="n" style="background:#8A9BB8">🛡</span><b>首次运行提示？</b><p>请从本页或 GitHub 正式发布页下载。首次运行如遇系统提示，请先核对下载来源、版本和文件信息；来源不明时先不要运行。</p></div>
+    <div class="step"><span class="n">3</span><b>🎧 一键免费回连</b><p>配对后点「连接耳机」</p></div>
   </div>
   <div class="dl-row">
     <a class="cta" href="https://github.com/lyzbcy/AirPods-Windows/releases/download/v1.9.112/AirPodsBuddy-Windows.zip">⬇️ 下载捞鱼Pods管家 v1.9.112</a>
@@ -482,7 +482,7 @@
 <footer class="wrap">
   <p>由 <span class="hearts">捞鱼 &amp; 星星布丁</span> 用爱发电 💕 ·
     <a href="https://github.com/lyzbcy/AirPods-Windows">GitHub</a></p>
-  <p class="fine">致谢：ChromuSx/BluetoothDeviceConnector · thqby/WebView2-AHK · librepods</p>
+  <p class="fine"><a href="https://github.com/lyzbcy/AirPods-Windows/blob/main/CREDITS.md">技术致谢与第三方声明</a></p>
 </footer>
 
 <script>
@@ -490,11 +490,12 @@
    规则：每次改页面必须更新 PAGE_VER。
    打开页面时核对远端版本号，不一致则本会话内自动强刷一次；
    用 sessionStorage 防重复刷新（刷完仍不一致就不再刷，杜绝死循环）。 */
-const PAGE_VER="2.2.13";
+const PAGE_VER="2.2.14";
 const PAGE_LOG=[
+  {v:"2.2.14",d:"12-22",t:"更新基本免费与一键免费回连说明。"},
   {v:"2.2.13",d:"12-22",t:"统一中英文名称为捞鱼Pods管家和 Laoyu Pods，更新产品介绍。"},
   {v:"2.2.12",d:"12-14",t:"应用 v1.9.112 新增账号与桌面授权、签到积分和主动体验，改进高缩放显示，补充联网范围与已知问题。"},
-  {v:"2.2.11",d:"11-30",t:"应用 v1.9.77：修复精确蓝牙配对匹配、V4 追逐抓戴动画、默认反馈服务、签名 USB/IP 驱动内嵌且移除完整 WPods 依赖。高级控制与高音质通话仍在研究。"},
+  {v:"2.2.11",d:"11-30",t:"应用 v1.9.77：修复精确蓝牙配对匹配、V4 追逐抓戴动画、默认反馈服务、签名 USB/IP 驱动内嵌并精简依赖。高级控制与高音质通话仍在研究。"},
   {v:"2.2.10",d:"11-29",t:"应用 v1.9.72：整窗充电盒界面，盒盖沿转轴立体开合；已连接没声音时可「重连」；通话麦克风合并为一个选择器；「遇到问题反馈」成为一级入口，托盘快捷弹层与新小精灵动作。发布机的蓝牙适配器待恢复，本版未做真机连接、听音和通话测试，历史已知问题保留。"},
 {v:"2.2.9",d:"10-22",t:"应用 v1.9.24：反馈与 Agent 排障双窗口并排显示，提示词同步与复制；让 Agent 代交 PR，参与项目贡献。统一无边框奶油黄主题。蓝牙和音频沿用 v1.9.21，本轮无蓝牙未做听音，历史已知问题保留。"},
   {v:"2.2.8",d:"09-27",t:"应用 v1.9.21 正式版：连接与断开时星星布丁持续陪伴，展示当前阶段与已等待时间；下载入口和已知问题说明同步到新版。"},
@@ -502,7 +503,7 @@ const PAGE_LOG=[
   {v:"2.2.6",d:"09-27",t:"应用 v1.9.20 正式版：连接/断开阶段和等待原因可见，减少无声时误报可播放；首页统一问题反馈并可由用户确认附日志。偶发 Windows 蓝牙连接/播放异常及 部分新型号未完整验证已公开说明；应用不再自动关开整机蓝牙。"},
   {v:"2.2.4",d:"09-21",t:"应用 v1.9.12 上线：曾加入蓝牙自动自救、麦克风切换和断开核实；自动关开整机蓝牙的旧行为已在 v1.9.20 取消。"},
   {v:"2.2.3",d:"09-21",t:"应用 v1.9.10 上线：全新「问题反馈」（选类型+说明，完整日志文件直达开发者群）与「提意见」分家；新型号蓝牙耳机连接指引；二维码点击放大；弹窗滚动；设置保存修复"},
-  {v:"2.2.2",d:"09-06",t:"新增 SmartScreen 首次运行提示说明（更多信息→仍要运行）；应用 v1.9.5 带设置项上线"},
+  {v:"2.2.2",d:"09-06",t:"新增 SmartScreen 首次运行提示说明；应用 v1.9.5 带设置项上线"},
   {v:"2.2.1",d:"08-27",t:"修复：一次误发布把本页覆盖成了简化版（静态截图），已整体回滚——恢复可交互应用界面模拟演示（连接三态/优先级排序/宠物动画/托盘演示）"},
   {v:"2.2.0",d:"08-26",t:"关于入口改为本软件专属子页（专属风格+专属反馈讨论区，通用推广页下线）"},
   {v:"2.1.0",d:"08-26",t:"应用界面改为前端模拟演示（原真实截图含真实设备名，已删除）；界面可点击：连接三态流转 + 优先级排序"},
