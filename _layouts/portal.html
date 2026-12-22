@@ -50,7 +50,7 @@
   <div class="row"><h2><img src="/assets/portal/peek.webp" alt="">捞鱼软件中心</h2><a href="https://lyzbcy.top/">全部工具 ↗</a></div>
   <div class="tools">
   {% assign picks = 'airpods-buddy,xuhuohua,laoyu-sync,laoyu-usage-sprite,laoyu-video-quality,handdrawn-kline' | split: ',' %}
-  {% assign blurbs = '一键回连蓝牙耳机|管理抖音火花|多设备同步文件|查看 AI 剩余额度|复盘短视频表现|画行情，让 AI 交易' | split: '|' %}
+  {% assign blurbs = '一键免费回连耳机|管理抖音火花|多设备同步文件|查看 AI 剩余额度|复盘短视频表现|画行情，让 AI 交易' | split: '|' %}
   {% for key in picks %}
    {% assign tool = catalog.products | where: 'id', key | first %}
    {% if tool %}<a class="tool panel" href="{{ tool.siteUrl }}"><img src="/assets/portal/{{ key }}.webp" alt=""><b>{% if key == 'handdrawn-kline' %}手绘 K 线{% else %}{{ tool.name }}{% endif %}</b><small>{{ blurbs[forloop.index0] }}</small></a>{% endif %}
