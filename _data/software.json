@@ -52,12 +52,13 @@
     },
     {
       "id": "airpods-buddy",
-      "name": "AirPods 小助手",
-      "summary": "在 Windows 上快捷连接和管理 AirPods。",
+      "name": "捞鱼Pods管家",
+      "searchAlias": "Laoyu Pods",
+      "summary": "在 Windows 上快捷回连已配对的蓝牙耳机。",
       "category": "桌面效率",
       "kind": "desktop",
       "stage": "正式版",
-      "siteUrl": "https://lyzbcy.top/#project/airpods-buddy",
+      "siteUrl": "https://lyzbcy.github.io/pods.html",
       "platform": "Windows",
       "iconImage": "assets/img/software-center/airpods-buddy.png"
     },

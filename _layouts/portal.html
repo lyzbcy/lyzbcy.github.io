@@ -50,7 +50,7 @@
   <div class="row"><h2><img src="/assets/portal/peek.webp" alt="">捞鱼软件中心</h2><a href="https://lyzbcy.top/">全部工具 ↗</a></div>
   <div class="tools">
   {% assign picks = 'airpods-buddy,xuhuohua,laoyu-sync,laoyu-usage-sprite,laoyu-video-quality,handdrawn-kline' | split: ',' %}
-  {% assign blurbs = '连接耳机，查看电量|管理抖音火花|多设备同步文件|查看 AI 剩余额度|复盘短视频表现|画行情，让 AI 交易' | split: '|' %}
+  {% assign blurbs = '一键回连蓝牙耳机|管理抖音火花|多设备同步文件|查看 AI 剩余额度|复盘短视频表现|画行情，让 AI 交易' | split: '|' %}
   {% for key in picks %}
    {% assign tool = catalog.products | where: 'id', key | first %}
    {% if tool %}<a class="tool panel" href="{{ tool.siteUrl }}"><img src="/assets/portal/{{ key }}.webp" alt=""><b>{% if key == 'handdrawn-kline' %}手绘 K 线{% else %}{{ tool.name }}{% endif %}</b><small>{{ blurbs[forloop.index0] }}</small></a>{% endif %}
@@ -87,7 +87,7 @@
  <a href="/aicoding/" data-tags="算法 coding 比赛 黑客松 编程">AI Coding 比赛<small>赛程</small></a>
  <a href="/tags/" data-tags="归档 标签 搜索">笔记分类与标签<small>笔记</small></a>
  <a href="/#guest" data-tags="联系 建议 反馈">留言板<small>互动</small></a>
- {% for tool in catalog.products %}<a href="{{ tool.siteUrl }}" data-tags="{{ tool.summary | escape }} {{ tool.platform }} {{ tool.id }}">{{ tool.name }}<small>{{ tool.category }}</small></a>{% endfor %}
+ {% for tool in catalog.products %}<a href="{{ tool.siteUrl }}" data-tags="{{ tool.summary | escape }} {{ tool.platform }} {{ tool.searchAlias | default: tool.id | escape }}">{{ tool.name }}<small>{{ tool.category }}</small></a>{% endfor %}
  </div><p hidden id="empty">没找到匹配项，试试“火花”或“健身”。</p>
 </dialog>
 </body>
