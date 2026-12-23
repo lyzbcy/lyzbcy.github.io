@@ -14,6 +14,7 @@
 <meta property="og:image" content="https://lyzbcy.github.io/assets/portal/celebrate.webp">
 <link rel="alternate" type="application/atom+xml" title="捞鱼的笔记" href="/feed.xml">
 <link rel="stylesheet" href="/assets/portal/home.css?v={{ site.time | date: '%s' }}">
+<script defer src="/assets/portal/geo-reader.js?v={{ site.time | date: '%s' }}"></script>
 <script defer src="/assets/portal/home.js?v={{ site.time | date: '%s' }}"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"捞鱼","alternateName":"lyzbcy","url":"https://lyzbcy.github.io/","sameAs":["https://github.com/lyzbcy","https://space.bilibili.com/523537443"],"worksFor":{"@type":"Organization","name":"捞鱼工作室","url":"https://lyzbcy.github.io/corporate-website/"}}}
@@ -62,6 +63,7 @@
    <div class="row"><h2><img src="/assets/portal/desk.webp" alt="">捞鱼的笔记</h2>
     <select id="sort" aria-label="笔记排序"><option value="updated">最近更新</option><option value="published">最近发布</option></select>
    </div>
+   {% include geo-reader.html %}
    <div class="hot" id="hot"><a href="/tags/">全部标签 ↗</a></div>
    <div class="panel list" id="list" data-page="{{ paginator.page | default: 1 }}" data-size="{{ site.paginate }}">
     {% for post in site.posts %}{% unless post.hidden %}

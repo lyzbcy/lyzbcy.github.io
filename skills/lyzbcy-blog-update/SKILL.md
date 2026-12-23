@@ -63,3 +63,8 @@ description: 更新 lyzbcy.github.io 博客(方便面排名、外卖排名、健
 
 踩坑速查表与技术栈见仓库 `docs/INDEX.md`(必查坑速查,命中就读对应 pitfalls 文档)。
 推送链路见 `docs/howto/push-pipeline.md`(铁律:走服务器 ubuntu 身份 push,别本地直连)。
+
+
+## GEO 文章的标记与读者选择
+
+以 GEO 为目的的每篇博客文章均须在 front matter 的 `tags` 数组中加上大写 `GEO`，在正文说明 AI 辅助整理与核验来源。日期、版本、费用和限制附可打开的出处，不把未实测写成实测。普通文章保持原标签，不把“无 GEO 标签”等同于“全部是人工写作”。发布后无登录核对文章、`/tags/geo/`、首页和归档的隐藏及恢复，并确认普通文章仍可阅读。

@@ -9,6 +9,7 @@
  <input type="search" placeholder="搜标题、分类或标签" aria-label="搜索笔记" id="words">
  <select id="order" aria-label="排序"><option value="updated">最近更新</option><option value="published">最近发布</option><option value="oldest">最早发布</option></select>
 </div>
+{% include geo-reader.html %}
 <div class="panel taxonomy">
  <div class="switch" role="group" aria-label="筛选方式"><button id="byCategory">分类</button><button id="byTag">标签</button><button id="byYear">年份</button></div>
  <div class="chips" id="terms"></div><button hidden id="expandTerms">展开全部</button>
