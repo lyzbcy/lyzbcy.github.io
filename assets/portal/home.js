@@ -1,14 +1,17 @@
 const get = id => document.getElementById(id);
 const list = get('list'), sort = get('sort'), notes = [...list.children];
 const limit = Number(list.dataset.size) || 10;
-const total = Math.max(1, Math.ceil(notes.length / limit));
-let current = Math.min(total, Number(list.dataset.page) || 1);
+const hidesGeo = window.blogGeoReader(get('omit-geo'), () => { show(1); filter(); });
+const isGeo = n => (n.dataset.topics || '').split('|').includes('GEO');
+let current = Number(list.dataset.page) || 1;
 function show(page) {
+  const total = Math.max(1, Math.ceil(notes.filter(n => !hidesGeo() || !isGeo(n)).length / limit));
+  let index = 0;
   current = Math.max(1, Math.min(total, page));
   const field = sort.value;
   notes.sort((a, b) => b.dataset[field].localeCompare(a.dataset[field]));
-  notes.forEach((note, i) => {
-    note.hidden = Math.floor(i / limit) !== current - 1;
+  notes.forEach(note => {
+    note.hidden = (hidesGeo() && isGeo(note)) || Math.floor(index++ / limit) !== current - 1;
     note.querySelector('time').textContent = note.dataset[field];
     list.append(note);
   });
@@ -30,6 +33,7 @@ for (const note of notes) {
   a.href = note.href;
   a.textContent = note.querySelector('strong').textContent;
   a.dataset.tags = note.dataset.tags;
+  a.dataset.topics = note.dataset.topics;
   const label = document.createElement('small');
   label.textContent = note.querySelector('span').textContent;
   a.append(label);
@@ -39,14 +43,14 @@ const normalize = text => text.toLowerCase().replace(/\s+/g, '');
 function filter() {
   let count = 0;
   for (const link of results.children) {
-    link.hidden = !normalize(link.textContent + link.dataset.tags).includes(normalize(input.value));
+    link.hidden = (hidesGeo() && isGeo(link)) || !normalize(link.textContent + link.dataset.tags).includes(normalize(input.value));
     if (!link.hidden) count++;
   }
   get('empty').hidden = count !== 0;
   results.scrollTop = 0;
 }
 input.oninput = filter;
-get('find').onclick = () => { search.showModal(); input.select(); };
+get('find').onclick = () => { filter(); search.showModal(); input.select(); };
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && search.open) {
     event.preventDefault();

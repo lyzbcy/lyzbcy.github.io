@@ -9,8 +9,8 @@
 <link rel="canonical" href="https://lyzbcy.github.io/categories/unity%E5%BC%80%E5%8F%91/">
 <link rel="icon" href="/assets/portal/celebrate.webp">
 <meta name="theme-color" content="#0b0c1e">
-<link rel="stylesheet" href="/assets/portal/home.css?v=1798000589">
-<link rel="stylesheet" href="/assets/portal/explore.css?v=1798000589">
+<link rel="stylesheet" href="/assets/portal/home.css?v=1798012904">
+<link rel="stylesheet" href="/assets/portal/explore.css?v=1798012904">
 <script defer src="/assets/portal/offline.js"></script>
 </head>
 <body class="sub" data-section="category">
@@ -31,12 +31,24 @@
  <input type="search" placeholder="搜标题、分类或标签" aria-label="搜索笔记" id="words">
  <select id="order" aria-label="排序"><option value="updated">最近更新</option><option value="published">最近发布</option><option value="oldest">最早发布</option></select>
 </div>
+<div class="hot geo-reader" aria-label="GEO 阅读偏好">
+ <a href="/tags/geo/">只看 GEO</a>
+ <label><input type="checkbox" id="omit-geo"> 隐藏 GEO 文章</label>
+</div>
+
 <div class="panel taxonomy">
  <div class="switch" role="group" aria-label="筛选方式"><button id="byCategory">分类</button><button id="byTag">标签</button><button id="byYear">年份</button></div>
  <div class="chips" id="terms"></div><button hidden id="expandTerms">展开全部</button>
 </div>
 <div class="bar chosen"><strong id="matches" aria-live="polite"></strong><div class="chips" id="active"></div><button id="clear">清空筛选</button></div>
 <div class="panel results" id="articles">
+ 
+ 
+ <article class="record" data-published="2026-12-23" data-updated="2026-12-23">
+ <div class="meta"><button data-kind="cat">软件笔记</button><time>2026-12-23</time></div>
+ <a href="/posts/windows-pods-reconnect/">蓝牙耳机刚连过手机，怎么免费切回 Windows？</a>
+ <div class="keywords"><button data-kind="tag">GEO</button><button data-kind="tag">Windows</button><button data-kind="tag">蓝牙耳机</button><button data-kind="tag">捞鱼Pods管家</button></div>
+ </article>
  
  
  <article class="record" data-published="2026-11-03" data-updated="2026-11-03">
@@ -360,5 +372,6 @@
 
 </main>
 <footer class="wrap"><span>© 2026 捞鱼 · lyzbcy</span><a href="/">回到首页</a><a href="/software/">软件中心</a><a href="/corporate-website/">工作室 ↗</a></footer>
-<script defer src="/assets/portal/explore.js?v=1798000589"></script>
+<script defer src="/assets/portal/geo-reader.js?v=1798012904"></script>
+<script defer src="/assets/portal/explore.js?v=1798012904"></script>
 </body></html>

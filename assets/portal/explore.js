@@ -17,6 +17,7 @@
       text: [node.querySelector('a').textContent, ...cat, ...tag, ...year].join(' ').toLowerCase(),
     };
   });
+  const hidesGeo = window.blogGeoReader($('omit-geo'), () => render());
   const counts = {};
   for (const kind of ['cat', 'tag', 'year']) {
     const freq = new Map();
@@ -80,7 +81,7 @@
       words = $('words').value.trim().toLowerCase().split(/\s+/);
     const active = Object.entries(terms).flatMap(([k, s]) => Array.from(s, (name) => [k, name]));
     const fit = records.filter(
-      (r) => words.every((w) => r.text.includes(w)) && active.every(([k, n]) => r[k].includes(n)),
+      (r) => (!hidesGeo() || terms.tag.has('GEO') || !r.tag.includes('GEO')) && words.every((w) => r.text.includes(w)) && active.every(([k, n]) => r[k].includes(n)),
     );
     chosen.replaceChildren(...active.map(([k, n]) => button(n + ' ×', () => toggle(k, n))));
     for (const k in tabs) tabs[k].setAttribute('aria-pressed', String(k === mode));
@@ -99,7 +100,7 @@
       b.setAttribute('aria-pressed', String(selected));
       box.append(b);
     }
-    $('matches').textContent = fit.length + ' 篇笔记';
+    $('matches').textContent = fit.length + ' 篇笔记' + (hidesGeo() && terms.tag.has('GEO') ? ' · 已为本次主动选择显示 GEO' : '');
     $('nothing').hidden = fit.length > 0;
     $('articles').hidden = !fit.length;
     const sort = $('order').value,
